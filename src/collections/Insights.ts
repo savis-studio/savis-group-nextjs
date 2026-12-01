@@ -9,6 +9,7 @@ import { validateSlug } from "../lib/slug";
 import { draftOnlyForMcp, keepHtmlBlocks } from "../mcp";
 import { auditChange, auditDelete } from "./audit";
 import { fillSlug } from "./fill-slug";
+import { notifyDraft } from "./notify-draft";
 
 const purge = (slug?: string, context?: Record<string, unknown>) => {
   if (context?.disableRevalidate) return;
@@ -42,7 +43,7 @@ export const Insights: CollectionConfig = {
   versions: { drafts: { validate: true }, maxPerDoc: 25 },
   // What an internal link needs to know about the article it points at (not its whole body).
   defaultPopulate: { slug: true, title: true, _status: true },
-  hooks: { beforeOperation: [draftOnlyForMcp], beforeChange: [keepHtmlBlocks, placeFirst], afterChange: [afterChange, auditChange], afterDelete: [afterDelete, auditDelete] },
+  hooks: { beforeOperation: [draftOnlyForMcp], beforeChange: [keepHtmlBlocks, placeFirst], afterChange: [afterChange, auditChange, notifyDraft], afterDelete: [afterDelete, auditDelete] },
   fields: [
     { name: "title", type: "text", required: true },
     {

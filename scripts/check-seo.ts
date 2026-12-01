@@ -87,3 +87,16 @@ const hits: string[] = [];
 const body = { children: [{ type: "link", fields: { url: "/insights" }, children: [{ text: "Part one: " }, { text: "the case" }] }, { type: "link", fields: { url: "/insights" }, children: [{ text: "All insights" }] }, { fields: { text: "See [**Part one: the case**](/insights).", html: '<a href="/insights">Part one: the case</a>' } }] };
 const linked = JSON.stringify(relink(body, (w) => (targets.has(w) ? "/resources/reports/a-2026" : undefined), hits));
 eq("report links changed", [hits.length, linked.split("/resources/reports/a-2026").length - 1, linked.split('"/insights"').length - 1], [3, 3, 1]);
+
+// Teams notice for article drafts
+import { draftCard, draftEvent, teamsWebhook } from "../src/lib/teams";
+eq("new draft is announced", draftEvent("create", "draft", undefined, false), "new");
+eq("assistant draft over a published article", draftEvent("update", "draft", "published", true), "revision");
+eq("later saves of a draft are quiet", draftEvent("update", "draft", "draft", true), null);
+eq("a person editing a published article is quiet", draftEvent("update", "draft", "published", false), null);
+eq("publishing is quiet", [draftEvent("create", "published", undefined, true), draftEvent("update", "published", "draft", false)], [null, null]);
+const card = draftCard({ event: "new", title: "[click](https://evil.example) **x**", summary: "", type: "news", category: "Regulation", author: "AI (a@b.c)", url: "https://savis-group.com/admin/collections/insights/1" }).attachments[0].content;
+eq("card text is never Markdown", [...new Set(card.body.map((b) => b.type))], ["RichTextBlock"]);
+eq("card names the section", (card.body[2] as any).inlines[0].text, "News & Regulation · Regulation · AI (a@b.c)");
+eq("card opens the admin", card.actions[0].url, "https://savis-group.com/admin/collections/insights/1");
+eq("webhook must be https", [teamsWebhook("https://x.example/hook?sig=1"), teamsWebhook("http://x.example/hook"), teamsWebhook("nonsense"), teamsWebhook("")], ["https://x.example/hook?sig=1", undefined, undefined, undefined]);
