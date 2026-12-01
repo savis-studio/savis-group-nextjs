@@ -178,6 +178,23 @@ Thu hồi: **Revoke API key** hoặc xoá key trong admin, và thu hồi service
 
 Plugin MCP dựng schema bằng API JavaScript của TypeScript, nên giữ `typescript` dưới phiên bản 7 và để trong `dependencies`. Phiên bản `@payloadcms/plugin-mcp` phải trùng với `payload`.
 
+## Thông báo Teams khi có bản nháp
+
+Khi `TEAMS_WEBHOOK_URL` có giá trị, website gửi một thẻ vào kênh Teams lúc:
+
+- một bài mới được lưu nháp (AI qua MCP, hoặc người trong admin);
+- AI lưu bản nháp đè lên một bài đang đăng (chỉ báo lần đầu, các lần sửa tiếp theo của bản nháp đó không báo).
+
+Thẻ ghi tiêu đề, mục, chuyên mục, người tạo, tóm tắt và nút **Mở trong admin**. Gửi lỗi thì bài vẫn được lưu, log app ghi `Teams notice failed`.
+
+Bật:
+
+1. Trong Teams, mở kênh nhận thông báo → **⋯** → **Workflows** → mẫu gửi vào kênh khi nhận được webhook (trigger **When a Teams webhook request is received**; mục "Who can trigger" chọn **Anyone**) → lưu và chép URL.
+2. URL này là bí mật. Trên VPS, tự thêm vào `~/savis/.env`: `TEAMS_WEBHOOK_URL='<URL>'` (giữ dấu nháy đơn vì URL có ký tự `&`).
+3. Chép `docker-compose.yml` mới lên VPS nếu chưa có, rồi `docker compose up -d app`.
+
+Tắt: xoá dòng đó và chạy lại `docker compose up -d app`, hoặc tắt workflow trong Teams.
+
 ## Việc thường xuyên
 
 - Backup hằng ngày chạy tự động và đẩy lên Google Drive (mục Backup định kỳ). Chưa có cảnh báo khi lỗi: xem `~/savis/backups/backup.log`. Thử khôi phục định kỳ.
