@@ -1,12 +1,21 @@
 #!/usr/bin/env bash
-# Deploys one image tag on the VPS: back up, pull, migrate, restart.
-# Usage:   ./deploy.sh <git-sha>      (the 7-character tag GitHub Actions pushed to GHCR)
+# Deploys one image tag on the VPS: back up, pull, migrate, (import articles), restart.
+# Usage:   ./deploy.sh <git-sha> [--import-articles]   (the 7-character tag GitHub Actions pushed to GHCR)
+#          UPDATE=press ./deploy.sh <git-sha> --import-articles   also overwrites those articles (see DEPLOY.md)
 # Rollback: ./deploy.sh "$(cat .deploy-previous)"   (code only; see DEPLOY.md if a migration must be undone)
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TAG="${1:?usage: ./deploy.sh <git-sha>}"
+USAGE="usage: ./deploy.sh <git-sha> [--import-articles]"
+TAG="${1:?$USAGE}"
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "Invalid tag: $TAG" >&2; exit 1; }
+IMPORT=0
+if (( $# == 2 )) && [[ "$2" == "--import-articles" ]]; then
+  IMPORT=1
+elif (( $# > 1 )); then
+  echo "$USAGE" >&2
+  exit 1
+fi
 [[ -f .env ]] || { echo ".env is missing. Copy .env.example and fill it in." >&2; exit 1; }
 
 CURRENT="$(cat .deploy-current 2>/dev/null || true)"
@@ -48,6 +57,16 @@ wait_healthy postgres 90
 echo "Running migrations..."
 docker compose run --rm tools npx payload migrate
 
+# New articles go in before the new version starts, so it never keeps a "page not found" for one of them.
+IMPORT_FAILED=0
+if (( IMPORT )); then
+  echo "Importing articles..."
+  if ! docker compose run --rm -e UPDATE="${UPDATE:-}" tools npm run import:insights; then
+    IMPORT_FAILED=1
+    echo "The article import reported an error. The new version still starts." >&2
+  fi
+fi
+
 # 4. Start the new version.
 docker compose up -d app cloudflared
 if ! wait_healthy app 120; then
@@ -64,3 +83,7 @@ ls -1t backups/*.dump 2>/dev/null | tail -n +15 | xargs -r rm --
 docker image prune -f >/dev/null
 
 echo "Deployed ${TAG}."
+if (( IMPORT_FAILED )); then
+  echo "Check the import messages above, then run: docker compose run --rm tools npm run import:insights" >&2
+  exit 1
+fi

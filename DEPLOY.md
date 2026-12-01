@@ -45,15 +45,15 @@ Mẫu ở `.env.example`. Không commit file này.
    - `check`: kiểm tra kiểu (`tsc`) và `npm run check`.
    - `audit`: build hai image, migrate một Postgres trống, khởi động, gọi API đọc database, quét các trang trong sitemap.
 4. Nhánh phải cập nhật theo `main` mới merge được (`gh pr update-branch`, chờ check chạy lại). Rồi squash merge.
-5. Chờ run trên `main` xanh: `check` và `audit` chạy lại, sau đó job `images` đẩy image lên GHCR.
+5. Chờ run trên `main` xanh: `check` chạy lại, sau đó job `images` đẩy image lên GHCR. `audit` không chạy lại (hiện "skipped"): nhánh đã cập nhật theo `main` và đạt `audit` ở pull request, nên mã sau squash merge chính là mã đã quét.
 6. Nếu bản này đổi `docker-compose.yml`, `deploy.sh` hoặc `backup.sh`: chép file mới lên `~/savis`.
-7. Trên VPS: `./deploy.sh <mã-commit>`, với mã là 7 ký tự đầu của commit **trên `main`** (không phải commit của nhánh). Mỗi lúc chỉ một người deploy.
-8. Nếu bản này mang theo bài viết: làm mục "Bài viết và ảnh đi kèm bản phát hành". Nếu đổi cách viết trong `src/lib/wording.ts` và nội dung trong CMS cũng phải đổi: `./backup.sh`, `docker compose run --rm tools npm run wording:cms` để xem trước, rồi chạy lại với `-e WRITE=1`.
+7. Trên VPS: `./deploy.sh <mã-commit>`, với mã là 7 ký tự đầu của commit **trên `main`** (không phải commit của nhánh). Mỗi lúc chỉ một người deploy. Nếu bản này mang theo bài viết thì không chạy lệnh này, mà làm theo mục "Bài viết và ảnh đi kèm bản phát hành".
+8. Nếu đổi cách viết trong `src/lib/wording.ts` và nội dung trong CMS cũng phải đổi: `./backup.sh`, `docker compose run --rm tools npm run wording:cms` để xem trước, rồi chạy lại với `-e WRITE=1`.
 9. Mở website và `/admin`. Ở máy dev chạy `npm run audit -- https://savis-group.com`.
 
 Audit trong CI chỉ thấy nội dung đóng gói sẵn trong mã: không kiểm tra nội dung trên CMS, form, `/admin` hay giao diện.
 
-`deploy.sh` làm theo thứ tự: chụp `pg_dump` vào `backups/` → kéo image → chạy migration → khởi động lại → chờ `healthy` → ghi tag đang chạy (`.deploy-current`) và tag trước đó (`.deploy-previous`). Giữ 14 bản backup gần nhất.
+`deploy.sh` làm theo thứ tự: chụp `pg_dump` vào `backups/` → kéo image → chạy migration → nhập bài (chỉ khi có `--import-articles`) → khởi động lại → chờ `healthy` → ghi tag đang chạy (`.deploy-current`) và tag trước đó (`.deploy-previous`). Giữ 14 bản backup gần nhất.
 
 ### Khi khẩn cấp
 
@@ -66,7 +66,7 @@ gh api -X DELETE repos/savis-studio/savis-group-nextjs/branches/main/protection/
 gh api -X POST   repos/savis-studio/savis-group-nextjs/branches/main/protection/enforce_admins   # bật lại
 ```
 
-Việc này không tạo ra image: job `images` vẫn chờ `check` và `audit` đạt. Check báo sai thì sửa check đó trong một pull request.
+Chú ý: trên `main`, job `images` chỉ chờ `check`, vì `audit` đã chạy ở pull request. Thay đổi đưa thẳng vào `main` theo cách này sẽ ra image mà **chưa qua `audit`**; trước khi deploy, chạy `audit` cho nó bằng tay (`gh workflow run build.yml --ref main`) và chờ xanh. Check báo sai thì sửa check đó trong một pull request.
 
 ## Thêm hoặc đổi schema
 
@@ -88,14 +88,16 @@ Bài viết và ảnh nằm trong Payload (database và volume `media`), nên de
 scp -r src/data/insight-media <vps>:~/savis/
 ```
 
-2. Trên VPS, sau `deploy.sh` (cần `docker-compose.yml` bản mới để container `tools` thấy ảnh và ghi được vào volume `media`):
+2. Trên VPS, bài được nhập **trong lúc deploy**, trước khi bản web mới khởi động (nhập sau khi đã khởi động thì vài trang mới báo 404 trong một, hai phút):
 
 ```
 ./backup.sh
-docker compose run --rm -e DRY=1 -e UPDATE=press tools npm run import:insights  # xem trước
-docker compose run --rm -e UPDATE=press tools npm run import:insights           # tạo bài chưa có, ghi đè các bài press
-rm -rf ~/savis/insight-media                                                    # ảnh đã nằm trong Payload
+SAVIS_IMAGE_TAG=<mã-commit> docker compose run --rm -e DRY=1 tools npm run import:insights  # xem trước bằng image mới
+./deploy.sh <mã-commit> --import-articles                                                   # deploy và tạo bài chưa có
+rm -rf ~/savis/insight-media                                                                # ảnh đã nằm trong Payload
 ```
+
+Để ghi đè cả bài đã có, thêm `-e UPDATE=press` vào lệnh xem trước và đặt `UPDATE=press` trước `./deploy.sh`. Bản phát hành có migration thì lệnh xem trước có thể lỗi vì database chưa đổi: bỏ qua bước đó. Nhập báo lỗi thì bản web mới vẫn khởi động và `deploy.sh` kết thúc với mã lỗi. Chạy riêng sau khi đã deploy: `docker compose run --rm tools npm run import:insights`.
 
 Không đặt `UPDATE` thì chỉ tạo bài chưa có. `UPDATE` nhận danh sách slug, `press` hoặc `all`. Bài đã được sửa hoặc xoá trong admin (theo audit log) được bỏ qua; `FORCE=1` bỏ qua bảo vệ này. Thiếu file ảnh thì bài được nhập không kèm ảnh đó; chạy lại với `UPDATE` sau khi bổ sung. Trang tự làm mới sau khoảng 1 phút.
 
@@ -200,7 +202,9 @@ Máy Windows dùng Docker Engine trong WSL (distro `Ubuntu-24.04`, đổi bằng
 | `npm run staging:down` / `staging:reset` | Dừng staging (giữ dữ liệu) / xoá luôn dữ liệu staging. |
 | `npm run docker:stop` | Dừng mọi container ở máy và cho WSL tắt. |
 
-Trước khi mở pull request: sửa mã → `npm run dev` hoặc `dev:pg` → nếu đổi schema thì `db:migration` → `npm run lint` và `npm run check` → thay đổi lớn thì thêm `npm run staging` và `staging:check`. Các bước sau đó ở mục Phát hành.
+Trước khi mở pull request: sửa mã → `npm run dev` hoặc `dev:pg` → nếu đổi schema thì `db:migration` → `npm run lint` và `npm run check`. Các bước sau đó ở mục Phát hành.
+
+Không bắt buộc chạy staging ở máy trước khi phát hành: check `audit` trên GitHub build và quét bằng đúng các lệnh `staging` và `staging:check`. Nó dùng database trống, nên không thử nội dung CMS, bước nhập bài hay giao diện; cần xem những thứ đó thì chạy staging ở máy.
 
 Khác với prod: không có Cloudflare Tunnel và Access (`CF_ACCESS_ENFORCE=off`), không gửi HubSpot, image được build ở máy thay vì lấy từ GHCR. Mật khẩu staging nằm trong `.env.staging.local`, tự tạo, không commit. Lần đầu mở `/admin` của staging thì tạo tài khoản admin riêng cho máy.
 
