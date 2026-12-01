@@ -1,5 +1,345 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-01",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "1 December 2026",
+  "iso": "2026-12-01",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 1 Dec 2026: Greece notifies GReID, Germany's i-Kfz license, Entrust fraud data",
+  "sum": "Greece has notified its GReID mobile eID under eIDAS ahead of an early-2027 launch, Germany will put driving licenses in the i-Kfz app from mid-December, and Entrust reports a 462% jump in deepfake attacks in Europe.",
+  "tags": [
+   "EU Digital Identity Radar",
+   "GReID Greece",
+   "eIDAS notification",
+   "digital driving license Germany",
+   "i-Kfz",
+   "identity fraud deepfakes"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update – Greece GReID",
+    "url": "https://www.biometricupdate.com/202611/greece-plans-early-2027-launch-for-digital-id-that-works-across-eu-borders"
+   },
+   {
+    "name": "Biometric Update – Germany i-Kfz driving license",
+    "url": "https://www.biometricupdate.com/202611/digital-driving-license-to-debut-in-germanys-i-kfz-app-in-december"
+   },
+   {
+    "name": "THINK Digital Partners – Digital Identity Global Roundup 296",
+    "url": "https://www.thinkdigitalpartners.com/news/2026/11/30/digital-identity-global-roundup-296/"
+   }
+  ],
+  "body": [
+   "<p>The last days of November brought two national steps towards mobile identity in Europe, a month before the 24 December 2026 deadline for member states to offer EUDI Wallets, and fresh data on how identity fraud is shifting towards deepfakes.</p>",
+   "<p>Greece has formally notified its GReID mobile eID scheme under eIDAS, while Germany's Federal Motor Transport Authority is preparing to show driving licenses in its i-Kfz app ahead of the d-you wallet launch on 2 January 2027.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Greece · National eID (27 Nov):</b> Greece notified GReID under eIDAS on 4 November at levels of assurance Substantial and High, according to SpearIT, which helped develop it. GReID runs in the GOV.GR Wallet app, is bound to the user's phone, and at LoA High combines mobile credentials with a remote qualified signature creation device (QSCD) and a separate PIN. Citizens enroll with the biometric ID card or a Greek passport. It is meant to replace the TAXISnet username-and-password login, and a public launch is expected in early 2027. <a href=\"https://www.biometricupdate.com/202611/greece-plans-early-2027-launch-for-digital-id-that-works-across-eu-borders\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Germany · Mobile driving license (27 Nov):</b> Drivers will be able to show their license in the KBA's i-Kfz app from mid-December 2026. It will be valid only in Germany at first, and because the app cannot yet show the holder's photo, drivers must still carry an ID card or passport. No date has been given for adding the license to the d-you EUDI Wallet. <a href=\"https://www.biometricupdate.com/202611/digital-driving-license-to-debut-in-germanys-i-kfz-app-in-december\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Europe · Identity fraud (30 Nov):</b> Entrust's 2027 Identity Fraud Report finds government was the fastest-growing sector for identity fraud in 2026, with fraud rates rising from 1.1% in 2024 to 4.1%. Europe had the lowest document fraud rate of the regions studied (1.7%), but deepfake attacks there rose 462% year on year. Physical counterfeits made up 64.2% of European document fraud, and national ID cards were the most targeted document, ahead of driving licenses and passports. <a href=\"https://www.thinkdigitalpartners.com/news/2026/11/30/digital-identity-global-roundup-296/\" target=\"_blank\" rel=\"noopener\">THINK Digital Partners</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>High-assurance mobile eIDs such as GReID depend on remote qualified signing and strong device binding, while the Entrust data shows attackers moving from forged documents to synthetic faces. Both point to demand for <a href=\"#p-remote-signing\">remote signing</a>, <a href=\"#p-national-eid-trust\">national eID trust infrastructure</a> and <a href=\"#p-liveness-deepfake\">liveness and deepfake detection</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/greece-plans-early-2027-launch-for-digital-id-that-works-across-eu-borders\" target=\"_blank\" rel=\"noopener\">Biometric Update (27 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/digital-driving-license-to-debut-in-germanys-i-kfz-app-in-december\" target=\"_blank\" rel=\"noopener\">Biometric Update (27 Nov 2026)</a>; <a href=\"https://www.thinkdigitalpartners.com/news/2026/11/30/digital-identity-global-roundup-296/\" target=\"_blank\" rel=\"noopener\">THINK Digital Partners (30 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "cat": "Insight",
+  "type": "insight",
+  "date": "30 November 2026",
+  "iso": "2026-11-30",
+  "id": "behavioral-biometrics-coached-scam-victim",
+  "scene": "bank",
+  "pub": "2026-11-30T20:00:00+07:00",
+  "title": "After Black Friday: behavioral biometrics that spot a coached scam victim",
+  "sum": "In the busiest shopping weeks of the year, the most expensive fraud is a genuine customer sending money on a scammer's instructions. Behavioral signals can show that the person at the keyboard is being coached, even when every credential is correct.",
+  "tags": [
+   "behavioral biometrics",
+   "scam detection",
+   "authorized push payment fraud",
+   "APP fraud",
+   "social engineering",
+   "bank impersonation scam"
+  ],
+  "sources": [
+   {
+    "name": "FTC - People reported losing $3.5 billion to imposter scams in 2025 (June 2026)",
+    "url": "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   },
+   {
+    "name": "PSR - Payment fraud falls by £73m following reimbursement scheme (July 2026)",
+    "url": "https://www.psr.org.uk/news-and-updates/latest-news/news/payment-fraud-falls-by-73m-following-psr-reimbursement-scheme/"
+   },
+   {
+    "name": "PSR - One year on: impact of APP reimbursement on victims (October 2025)",
+    "url": "https://www.psr.org.uk/news-and-updates/latest-news/news/one-year-on-impact-of-app-reimbursement-on-victims/"
+   },
+   {
+    "name": "Google - Android expands pilot for in-call scam protection for financial apps (December 2025)",
+    "url": "https://blog.google/security/android-expands-pilot-in-call-scam-protection-financial-apps/?hl=en"
+   }
+  ],
+  "body": [
+   "<div class=\"af-key\"><b>In brief.</b> A coached victim logs in with their own phone, face and PIN, so authentication succeeds. What changes is how they behave: long pauses, unfamiliar navigation, a payee typed slowly as if dictated, an active phone call, and a session that ignores warnings. Behavioral biometrics turn those patterns into a risk signal, so the bank can interrupt the scam at the moment of payment instead of reimbursing it afterward.</div>",
+   "<h2 class=\"af-h\">Why this matters now</h2>",
+   "<div class=\"af-stats\"><div><b>About $16bn</b><span>fraud losses reported to the US FTC in 2025, the highest on record</span></div><div><b>$3.5bn</b><span>lost to imposter scams in 2025, the most-reported fraud category</span></div><div><b>97%</b><span>of in-scope APP scam claims reimbursed by UK payment firms</span></div></div>",
+   "In the FTC's 2025 data, bank impersonators caused the highest losses among business impersonation scams, and some of the costliest cases start with a fake bank security alert that convinces people to move their money to keep it safe. In the UK, firms now reimburse almost all in-scope authorized push payment (APP) scam claims, and an independent review published by the Payment Systems Regulator in July 2026 estimated the policy cut APP fraud losses by about £73 million a year. When the sending bank carries the loss, spotting the scam before the money leaves becomes a business priority, not only a customer-care one.",
+   "<h2 class=\"af-h\">What a coached session looks like</h2>",
+   "The remote-access playbook we described on 22 November relies on malware or screen sharing. Coaching needs neither: the scammer stays on the phone and the victim does the typing. The signals are behavioral, not technical.",
+   "<div class=\"af-grid g3\"><div class=\"af-c\"><b>Hesitation</b><p>Long pauses before key steps, as the victim waits for the next instruction.</p></div><div class=\"af-c\"><b>Dictated input</b><p>Account numbers and references typed slowly, in chunks, unlike the customer's usual rhythm.</p></div><div class=\"af-c\"><b>Unfamiliar navigation</b><p>Menus explored as if for the first time; limits raised or new features opened just before a payment.</p></div><div class=\"af-c\"><b>Pressure and urgency</b><p>Warnings dismissed quickly, confirmation screens skipped, several attempts in a short time.</p></div><div class=\"af-c\"><b>Call in progress</b><p>An active voice call, often with a number not in the contacts, during a high-value payment.</p></div><div class=\"af-c\"><b>Out of pattern</b><p>A first payment to a new payee, at an unusual time or amount, from an account that rarely transfers.</p></div></div>",
+   "<h2 class=\"af-h\">From signals to an intervention</h2>",
+   "<div class=\"af-flow\"><div class=\"af-st\"><span class=\"af-n\">1</span><b>Profile</b><p>Learn how each customer normally types, swipes and navigates, without storing what they type.</p></div><div class=\"af-st\"><span class=\"af-n\">2</span><b>Score</b><p>Compare the live session with the profile and with known scam patterns, alongside device and payment context.</p></div><div class=\"af-st\"><span class=\"af-n\">3</span><b>Interrupt</b><p>At high risk, pause the payment and ask scam-specific questions, not a generic warning.</p></div><div class=\"af-st\"><span class=\"af-n\">4</span><b>Resolve</b><p>Offer a call-back from a verified number, a cooling-off period or a branch visit for large transfers.</p></div></div>",
+   "Interruptions work best when they break the scammer's script. Google's in-call scam protection for financial apps, piloted with banks in the UK and expanded to Brazil, India and the United States, warns users who open a banking app while sharing their screen during a call with an unknown number, and adds a 30-second pause. The same principle applies inside the bank's own app: slow down the moment that matters, and make it easy to hang up.",
+   "<h2 class=\"af-h\">Design rules</h2>",
+   "<div class=\"af-grid g3\"><div class=\"af-c\"><b>Explainable</b><ul><li>Give analysts the reasons behind a score</li><li>Keep a record of what the customer was shown</li></ul></div><div class=\"af-c\"><b>Proportionate</b><ul><li>Add friction only to risky payments</li><li>Measure false positives on genuine customers</li></ul></div><div class=\"af-c\"><b>Privacy-aware</b><ul><li>Process behavior, never the content typed</li><li>Define purposes and retention for behavioral data</li></ul></div></div>",
+   "<h2 class=\"af-h\">How SAVIS helps</h2>",
+   "<a href=\"#p-device-intelligence\">Device Intelligence</a> adds behavioral and session analytics to device risk, and <a href=\"#p-fraud-prevention\">Fraud Prevention & Risk Management</a> combines them with payee, amount and history to decide whether to allow, step up, hold or block a payment, with reason codes analysts can review. Related reading: our posts on remote-access scams and on device fingerprinting versus device intelligence.",
+   "<div class=\"af-key\"><b>Go deeper with SAVIS Research.</b> Free whitepapers: <a href=\"#report-fr-decisioning-2026\">Know the device, understand the context, decide the risk</a> · <a href=\"#report-ta-impact-2026\">What the mobile fraud shift means for banks, financial services, government and telecom</a></div>"
+  ]
+ },
+ {
+  "id": "pacific-building-digital-trust-workshop-commonwealth-unctad-cyberlaw",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "30 November 2026",
+  "iso": "2026-11-30",
+  "scene": "gov",
+  "title": "Pacific: Commonwealth and UNCTAD workshop targets digital trust and cyberlaw gaps in island states",
+  "sum": "A Commonwealth Secretariat and UNCTAD workshop in Suva on 30 November looks at gaps in Pacific cyber and e-transaction laws, opening the Pacific E-Commerce Symposium that runs to 4 December.",
+  "tags": [
+   "Pacific digital trust",
+   "cyberlaw Pacific islands",
+   "UNCTAD",
+   "Commonwealth Model Law on Digital Trade",
+   "Pacific e-commerce strategy",
+   "Fiji"
+  ],
+  "sources": [
+   {
+    "name": "PACNEWS Two, 27 November 2026 (Islands Business)",
+    "url": "https://islandsbusiness.com/pacnews/pacnews-two-27-november-2026/"
+   }
+  ],
+  "body": [
+   "<p>The Commonwealth Secretariat and UNCTAD scheduled a joint workshop, \"Building Digital Trust in the Pacific: Strengthening Foundations for Digital Economy Development\", for 30 November 2026 at the Pacific Islands Forum Secretariat in Suva. It forms part of the Pacific E-Commerce Symposium on Digital Economy Development, which runs from 30 November to 4 December.</p>",
+   "<p>The agenda covers UNCTAD's gap analysis of cyber laws in Pacific Small Island Developing States, including the legal frameworks needed for secure and trusted digital transactions. The Commonwealth Model Law on Digital Trade will be introduced, along with findings from the report \"Paperless Trade 2.0: Quantifying the Commonwealth's Trade Advantage\". A moderated panel will compare national experiences and regional priorities.</p>",
+   "<p>Outcomes are expected to feed the review and renewal of the Pacific Regional E-commerce Strategy and Roadmap. The wider symposium brings together governments, development partners, donors, the private sector and civil society to review progress across the seven priority areas of UNCTAD's eTrade for all approach, with legal and regulatory frameworks among them.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Organizers: Commonwealth Secretariat and UNCTAD</li><li>Date and venue: 30 November 2026, Pacific Islands Forum Secretariat, Suva</li><li>Part of the Pacific E-Commerce Symposium, 30 November–4 December 2026</li><li>Topics: cyberlaw gap analysis for Pacific SIDS, Commonwealth Model Law on Digital Trade, \"Paperless Trade 2.0\"</li><li>Results to inform the renewed Pacific Regional E-commerce Strategy and Roadmap</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Many Pacific island states still lack complete laws on electronic transactions, signatures and cybercrime. Closing those gaps is the first step towards trusted <a href=\"#p-signing-server\">e-signatures</a>, <a href=\"#p-national-pki\">national PKI</a> and secure cross-border paperless trade in the region.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://islandsbusiness.com/pacnews/pacnews-two-27-november-2026/\" target=\"_blank\" rel=\"noopener\">PACNEWS Two, Islands Business (27 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-anz-pacific-2026-11-29",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "29 November 2026",
+  "iso": "2026-11-29",
+  "scene": "globe",
+  "title": "ANZ & Pacific Digital Trust Radar, 29 Nov 2026: BioCatch Trust NZ, SevisPass at NCSL, Ofcom–eSafety pact",
+  "sum": "New Zealand's four largest banks join a real-time fraud intelligence network, PNG's SevisPass and SevisWallet move into a savings and loan society, and Australia's eSafety Commissioner agrees to cooperate with the UK's Ofcom.",
+  "tags": [
+   "New Zealand bank fraud",
+   "BioCatch Trust New Zealand",
+   "SevisPass",
+   "Papua New Guinea digital ID",
+   "eSafety Commissioner",
+   "mule accounts"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/biocatch-supports-new-intelligence-sharing-network-for-four-biggest-nz-banks"
+   },
+   {
+    "name": "PNG Department of ICT",
+    "url": "https://www.ict.gov.pg/dict-ncsl-sign-partnership-for-customer-onboarding-and-authentication-with-sevispass/"
+   },
+   {
+    "name": "ID Tech Digest",
+    "url": "https://idtechwire.com/id-tech-digest-november-27-2026/"
+   }
+  ],
+  "body": [
+   "<p>Alongside Australia's new Digital Duty of Care law, three smaller developments this past fortnight show anti-scam defenses, national digital ID and online-safety enforcement moving forward across Australia, New Zealand and the Pacific.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>New Zealand · Fraud intelligence (23 Nov):</b> ANZ NZ, ASB, BNZ and Westpac NZ have joined BioCatch Trust New Zealand, a planned real-time network that combines behavioral biometrics, device intelligence and selected payment and account data. If the network flags a receiving account, it alerts the sending bank before money moves. BioCatch says it will take several months to go live; the Australian equivalent now covers 11 banks and assessed more than 1.3 billion transactions in 2026 to the end of September. <a href=\"https://www.biometricupdate.com/202611/biocatch-supports-new-intelligence-sharing-network-for-four-biggest-nz-banks\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Papua New Guinea · SevisPass (19 Nov):</b> The Department of ICT signed a three-year MoU with Nasfund Contributors Savings and Loan Society (NCSL), which has about 180,000 members, to use SevisPass for eKYC and authentication and SevisWallet for credentials, including NCSL digital bank cards that support QR and NFC transactions. NCSL will train branch staff before planning the rollout, and DICT is arranging compliance talks with the Financial Analysis and Supervision Unit. <a href=\"https://www.ict.gov.pg/dict-ncsl-sign-partnership-for-customer-onboarding-and-authentication-with-sevispass/\" target=\"_blank\" rel=\"noopener\">PNG DICT</a></li><li><b>Australia · Online safety cooperation (27 Nov):</b> eSafety Commissioner Julie Inman Grant and Ofcom chief executive Melanie Dawes agreed in Sydney to sign an MoU to share enforcement insights ahead of Britain's under-16 social media ban and to tackle online harms targeting women and girls. <a href=\"https://idtechwire.com/id-tech-digest-november-27-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Shared mule-account detection is spreading from Australia to New Zealand, which raises the bar for every bank's <a href=\"#p-fraud-prevention\">fraud prevention</a> and <a href=\"#p-device-intelligence\">device intelligence</a> stack. In PNG, SevisPass is moving beyond government into financial services, the relying-party pattern that <a href=\"#p-trustonboard\">digital onboarding</a> platforms are built for.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/biocatch-supports-new-intelligence-sharing-network-for-four-biggest-nz-banks\" target=\"_blank\" rel=\"noopener\">Biometric Update (23 Nov 2026)</a>; <a href=\"https://www.ict.gov.pg/dict-ncsl-sign-partnership-for-customer-onboarding-and-authentication-with-sevispass/\" target=\"_blank\" rel=\"noopener\">PNG DICT (20 Nov 2026)</a>; <a href=\"https://idtechwire.com/id-tech-digest-november-27-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest (27 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-eu-digital-id-2026-11-29",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "29 November 2026",
+  "iso": "2026-11-29",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 29 Nov 2026: Bulgaria wallet bill clears committee, Equifax One Login deal, Hopae",
+  "sum": "Bulgaria's wallet bill clears a parliamentary committee, Equifax wins a GOV.UK One Login fraud-check contract, Hopae makes the case for EUDI Wallet intermediaries in bank onboarding, and BTS and Veridas pair telecom signals with biometrics.",
+  "tags": [
+   "EUDI Wallet",
+   "Bulgaria digital identity wallet",
+   "GOV.UK One Login",
+   "Equifax",
+   "QEAA",
+   "eIDAS 2.0"
+  ],
+  "sources": [
+   {
+    "name": "BTA",
+    "url": "https://www.bta.bg/en/news/bulgaria/1254910-innovation-and-digital-transformation-committee-approves-european-digital-identi"
+   },
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/equifax-wins-5-2-million-gov-uk-one-login-fraud-checks-contract-iproov-deal-names-veriff-as-subcontractor/"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/hopae-pitches-eudi-wallet-intermediaries-for-bank-onboarding"
+   },
+   {
+    "name": "ID Tech Digest",
+    "url": "https://idtechwire.com/id-tech-digest-november-26-2026/"
+   }
+  ],
+  "body": [
+   "<p>A quieter end to the week in European digital identity brought one legislative step, one UK contract award and two private-sector moves aimed at the December 2027 deadline for relying parties to accept EUDI Wallets.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Bulgaria · EUDI Wallet law (26 Nov):</b> Parliament's Innovation and Digital Transformation Committee approved the European Digital Identity Wallet Bill 14–1 at an extraordinary meeting, eight days after cabinet approval. The wallet will be voluntary and free, the ministry aims to launch it in early 2027, and the draft 2027 budget sets aside €1.4 million for the wallet and a single digital services portal. MPs plan to refine wording between the first and second readings. <a href=\"https://www.bta.bg/en/news/bulgaria/1254910-innovation-and-digital-transformation-committee-approves-european-digital-identi\" target=\"_blank\" rel=\"noopener\">BTA</a></li><li><b>United Kingdom · GOV.UK One Login (26 Nov):</b> The Government Digital Service has awarded Equifax a contract worth up to £5.18 million to run identity fraud checks, covering 28 October 2026 to 27 October 2029 with an optional fourth year. The contract published for iProov's biometric verification award names Veriff as subcontractor for optical document checks. <a href=\"https://idtechwire.com/equifax-wins-5-2-million-gov-uk-one-login-fraud-checks-contract-iproov-deal-names-veriff-as-subcontractor/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a></li><li><b>EU / Luxembourg · Wallet intermediaries (27 Nov):</b> A 17-page briefing written for Hopae by lawyer Richard Oliphant argues that intermediaries can help banks request and verify EUDI Wallet attributes during remote account opening, ahead of AMLR applying from 10 July 2027 and the 24 December 2027 wallet acceptance deadline. Hopae aims to register as a QTSP in Luxembourg in Q1 2027 to issue address QEAAs. <a href=\"https://www.biometricupdate.com/202611/hopae-pitches-eudi-wallet-intermediaries-for-bank-onboarding\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Spain · IDV partnership (26 Nov):</b> Telecom provider BTS and biometrics vendor Veridas signed a reciprocal global partnership combining mobile network signals with document and biometric checks across Europe and the Americas. <a href=\"https://idtechwire.com/id-tech-digest-november-26-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>With national wallet laws still going through parliaments and banks facing the 2027 acceptance deadline, demand is shifting to the relying-party side: <a href=\"#p-eidas-readiness\">eIDAS readiness</a>, attribute attestations from qualified providers, and layered <a href=\"#p-id-verification\">identity verification</a> that adds network and <a href=\"#p-fraud-prevention\">fraud</a> signals to document and face checks.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.bta.bg/en/news/bulgaria/1254910-innovation-and-digital-transformation-committee-approves-european-digital-identi\" target=\"_blank\" rel=\"noopener\">BTA (26 Nov 2026)</a>; <a href=\"https://idtechwire.com/equifax-wins-5-2-million-gov-uk-one-login-fraud-checks-contract-iproov-deal-names-veriff-as-subcontractor/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (26 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/hopae-pitches-eudi-wallet-intermediaries-for-bank-onboarding\" target=\"_blank\" rel=\"noopener\">Biometric Update (27 Nov 2026)</a>; <a href=\"https://idtechwire.com/id-tech-digest-november-26-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest (26 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-africa-digital-id-2026-11-29",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "29 November 2026",
+  "iso": "2026-11-29",
+  "scene": "globe",
+  "title": "Africa Digital ID Radar, 29 Nov 2026: Nigeria e-passport plant, travel-system API flaws, Zambia ID budget",
+  "sum": "Nigeria breaks ground on a $70 million e-passport plant, a researcher finds API flaws in travel systems in four African countries, Zambia budgets $17.8 million for digital ID, and Ghana Card checks move to PIN and selfie.",
+  "tags": [
+   "Africa digital ID",
+   "Nigeria e-passport",
+   "Zambia digital ID",
+   "Ghana Card",
+   "CRVS Cameroon",
+   "Kenya election technology"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/nigeria-breaks-ground-on-70m-e-passport-factory"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/security-flaws-put-traveler-identity-records-at-risk-across-six-countries"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/kenya-court-asked-to-block-smartmatic-election-tech-award"
+   },
+   {
+    "name": "Africa Briefing",
+    "url": "https://africabriefing.com/zambia-accelerates-national-digital-id-plans/"
+   },
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/sumsub-launches-ghana-card-checks-by-pin-and-selfie-as-biometric-verification-rules-take-hold/"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/cameroon-urged-to-strengthen-birth-registration-law-and-womens-role-in-legal-identity"
+   }
+  ],
+  "body": [
+   "<p>Africa's identity news this week covered domestic document production, security gaps in online travel systems, new budget lines for digital ID, and the shift to live biometric checks for ID card verification.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Nigeria · e-passports (25 Nov):</b> Work has started in Abuja on a $70 million National Passport Booklet Manufacturing Center, built with Iris Smart Technologies and without direct government funding. It is due to open in May 2027 with capacity for six million chip-enabled booklets a year, rising to 10 million. <a href=\"https://www.biometricupdate.com/202611/nigeria-breaks-ground-on-70m-e-passport-factory\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Nigeria, Ethiopia, Zambia, Ghana · Travel-system security (27 Nov):</b> Researcher Eaton Zveare reported API flaws in online passport, visa and immigration systems in six countries, four of them African. Some flaws let users approve or deny applications. Most have since been fixed, Nigeria moved quickly on about a dozen issues, and several national CERTs did not reply. He presents the findings at Black Hat Europe on 10 December. <a href=\"https://www.biometricupdate.com/202611/security-flaws-put-traveler-identity-records-at-risk-across-six-countries\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Kenya · Election technology (26 Nov):</b> The High Court will review on 30 November a petition to stop the IEBC awarding a KSh 17.6 billion (about $136 million) election technology contract to Smartmatic. Petitioners point to price and integrity concerns. <a href=\"https://www.biometricupdate.com/202611/kenya-court-asked-to-block-smartmatic-election-tech-award\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Zambia · Digital ID budget (25 Nov):</b> The proposed 2027 budget sets aside ZK367.8 million ($17.8 million) for the national digital ID system, out of ZK1.71 billion for digitizing public services. UNDP and SMART Zambia Institute signed an MoU on shared digital infrastructure on 20 November. So far 572 of 1,578 public services are integrated. <a href=\"https://africabriefing.com/zambia-accelerates-national-digital-id-plans/\" target=\"_blank\" rel=\"noopener\">Africa Briefing</a></li><li><b>Ghana · IDV (24 Nov):</b> Sumsub launched Ghana Card verification by PIN plus a live selfie matched against NIA records, with no card image. This follows L.I. 2523, whose transition ended on 2 November and which no longer accepts photos or scans of the card. <a href=\"https://idtechwire.com/sumsub-launches-ghana-card-checks-by-pin-and-selfie-as-biometric-verification-rules-take-hold/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a></li><li><b>Cameroon · CRVS (24 Nov):</b> A Yaoundé workshop urged amendments to Sections 56–57 of the 2024 civil registration law and faster digitization. Only about 60 of 432 principal registration centers are computerized, 168,677 birth certificate applications are pending, and BUNEC reports a funding gap of more than FCFA 50 billion ($85 million). <a href=\"https://www.biometricupdate.com/202611/cameroon-urged-to-strengthen-birth-registration-law-and-womens-role-in-legal-identity\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>African identity programs are spending on credentials, registries and verification at the same time, while the API findings show that back-office security is falling behind. Governments and banks will need secure <a href=\"#p-savis-crvs\">civil registration</a>, <a href=\"#p-national-eid-trust\">national eID trust infrastructure</a> and database-backed <a href=\"#p-id-verification\">identity verification</a> with liveness.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/nigeria-breaks-ground-on-70m-e-passport-factory\" target=\"_blank\" rel=\"noopener\">Biometric Update (25 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/security-flaws-put-traveler-identity-records-at-risk-across-six-countries\" target=\"_blank\" rel=\"noopener\">Biometric Update (27 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/kenya-court-asked-to-block-smartmatic-election-tech-award\" target=\"_blank\" rel=\"noopener\">Biometric Update (26 Nov 2026)</a>; <a href=\"https://africabriefing.com/zambia-accelerates-national-digital-id-plans/\" target=\"_blank\" rel=\"noopener\">Africa Briefing (25 Nov 2026)</a>; <a href=\"https://idtechwire.com/sumsub-launches-ghana-card-checks-by-pin-and-selfie-as-biometric-verification-rules-take-hold/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (24 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/cameroon-urged-to-strengthen-birth-registration-law-and-womens-role-in-legal-identity\" target=\"_blank\" rel=\"noopener\">Biometric Update (24 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "uk-home-affairs-committee-policing-technology-facial-recognition-inquiry",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "27 November 2026",
+  "iso": "2026-11-27",
+  "scene": "cyber",
+  "title": "UK Home Affairs Committee opens inquiry into police technology and live facial recognition",
+  "sum": "MPs will examine how police adopt technology such as live facial recognition, including the White Paper plan to buy it centrally through a new National Police Service. Evidence is due by 3 February 2027.",
+  "tags": [
+   "live facial recognition",
+   "UK policing",
+   "Home Affairs Committee",
+   "biometrics governance",
+   "National Police Service",
+   "facial recognition"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/live-facial-recognition-procurement-under-scrutiny-in-uk-policing-inquiry"
+   }
+  ],
+  "body": [
+   "<p>The House of Commons Home Affairs Committee has launched an inquiry into technology in policing. It follows the January Police Reform White Paper, <i>From local to national: a new model for policing</i>, which said forces in England and Wales were not adopting new tools such as live facial recognition (LFR) effectively.</p>",
+   "<p>The committee wants evidence on how well police use technology and what holds adoption back, which safeguards are needed for data security and system resilience, and what governance would keep use proportionate and keep public confidence. It will also look at the balance between national direction and local flexibility, lessons from past national IT purchases, and whether government plans will save money.</p>",
+   "<p>The White Paper sets aside more than £26 million to develop a national facial recognition system and £11.6 million to buy and coordinate LFR capability nationally. It proposes that a new National Police Service buy advanced technology centrally, saying police currently buy technology and equipment in 43 different ways.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Inquiry: Home Affairs Committee, technology in policing, launched in late November 2026.</li><li>Written evidence due by 3 February 2027.</li><li>White Paper funding: more than £26 million for a national facial recognition system; £11.6 million for national LFR capability.</li><li>Proposed model: central technology buying through a National Police Service for England and Wales.</li><li>The Police Efficiency and Collaboration Program is projected to save about £350 million by 2029.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Moving from 43 separate buyers to one national program would change how facial recognition is specified, tested and governed in the UK. Suppliers will be judged on accuracy and on accountability features such as audit trails, <a href=\"#p-liveness-deepfake\">deepfake and spoof resistance</a> and secure <a href=\"#p-savis-abis\">biometric matching</a> infrastructure.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/live-facial-recognition-procurement-under-scrutiny-in-uk-policing-inquiry\" target=\"_blank\" rel=\"noopener\">Biometric Update (27 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "kenya-ecitizen-740gb-data-breach-claim-investigation",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "27 November 2026",
+  "iso": "2026-11-27",
+  "scene": "cyber",
+  "title": "Kenya investigates hacker's claim of 740GB eCitizen data theft, including KYC documents and SSO access",
+  "sum": "Kenya's Interior Ministry is investigating a claim that a hacker stole about 740GB from the eCitizen government services platform, including KYC identity documents and access to its OAuth and single sign-on systems; no breach has been confirmed.",
+  "tags": [
+   "Kenya eCitizen",
+   "data breach",
+   "single sign-on",
+   "KYC documents",
+   "Kenya Data Protection Act",
+   "government cybersecurity"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/kenya-probes-740gb-ecitizen-data-breach-claim"
+   }
+  ],
+  "body": [
+   "<p>Kenya's Ministry of Interior and National Administration says its technical and security teams are investigating a claim that a hacker stole about 740GB of data from eCitizen, the country's main portal for government services. A user calling themselves ByteToBreach posted the claim on an underground forum on 22 November. They say the haul includes about 600GB of KYC identity documents, 100GB of government database records and 40GB of source code.</p>",
+   "<p>The hacker also claims access to eCitizen's OAuth and single sign-on systems, which connect services such as the Social Health Authority, the Directorate of Criminal Investigations and the National Police Service. The claimed route in was a weakness in a file-upload function, followed by a web shell. As of 27 November the government had not confirmed unauthorized access. The State Department for Immigration and Citizen Services said eCitizen remains operational and urged users to change reused passwords and watch for phishing.</p>",
+   "<p>Section 43 of Kenya's Data Protection Act requires notifying the Data Commissioner within 72 hours where personal data has been accessed without authorization and there is a real risk of harm. Officials have not said whether that threshold has been met. eCitizen had more than 13.67 million registered users in August 2025 and now offers about 24,000 services.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Claim posted 22 Nov 2026 by \"ByteToBreach\": ~740GB in total (600GB KYC documents, 100GB database records, 40GB source code).</li><li>Claimed access to the OAuth/SSO used by SHA, DCI and the National Police Service; not confirmed by any agency.</li><li>Claimed entry point: a file-upload vulnerability, then a web shell.</li><li>Legal duty: 72-hour notice to the Data Commissioner under Section 43 of the Data Protection Act where the threshold is met.</li><li>Scale: more than 13.67 million users (Aug 2025); about 24,000 services (2026).</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>When one sign-on gateway fronts health, police and identity services, a single web-application flaw can expose both identity documents and credentials. Government platforms need <a href=\"#p-zero-trust-gateway\">zero-trust access</a>, phishing-resistant <a href=\"#p-iam-ciam\">IAM and SSO</a>, and continuous monitoring from a <a href=\"#p-savis-soc\">security operations center</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/kenya-probes-740gb-ecitizen-data-breach-claim\" target=\"_blank\" rel=\"noopener\">Biometric Update (27 Nov 2026)</a></p>"
+  ]
+ },
+ {
   "cat": "Insight",
   "type": "insight",
   "date": "26 November 2026",
@@ -45,6 +385,163 @@
    "<h2 class=\"af-h\">How SAVIS helps</h2>",
    "<a href=\"#p-digital-id-wallet\">Digital ID Wallet</a> supports hardware-protected credentials and selective disclosure. <a href=\"#p-zero-trust-gateway\">Zero Trust Gateway Appliance</a> checks identity, device health and policy on every request, and <a href=\"#p-device-intelligence\">Device Intelligence</a> adds live device risk to each presentation.",
    "<div class=\"af-key\"><b>Go deeper with SAVIS Research.</b> Free whitepapers: <a href=\"#report-zt-architecture-2026\">One control plane, three enforcement planes: zero trust for digital public services</a> · <a href=\"#report-nd-wallet-2026\">National digital identity wallets: architecture, credentials and qualified signatures</a></div>"
+  ]
+ },
+ {
+  "id": "australia-digital-duty-of-care-law-passes-parliament",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "26 November 2026",
+  "iso": "2026-11-26",
+  "scene": "gov",
+  "title": "Australia passes Digital Duty of Care law with fines of up to 5% of global turnover",
+  "sum": "Australia's Parliament has passed the Online Safety Amendment (Digital Duty of Care) Bill 2026, obliging platforms to prevent foreseeable online harms, with penalties of up to 5% of global turnover or A$109 million and a 12-month transition period.",
+  "tags": [
+   "Australia Digital Duty of Care",
+   "Online Safety Act",
+   "eSafety Commissioner",
+   "age assurance",
+   "platform regulation",
+   "online safety"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/australia-passes-digital-duty-of-care-with-fines-tied-to-global-revenue"
+   },
+   {
+    "name": "ID Tech Digest",
+    "url": "https://idtechwire.com/id-tech-digest-november-27-2026/"
+   }
+  ],
+  "body": [
+   "<p>Australia's Parliament has passed the Online Safety Amendment (Digital Duty of Care) Bill 2026, the follow-up to the bill SAVIS covered when it was debated earlier this month. The Senate approved it 36–23 on 25 November with Labor and Greens support while the Coalition voted against, and the House of Representatives then accepted the Senate's amended version 97–43. The House had first passed the bill 96–38 in October.</p>",
+   "<p>The law adds a duty of care to the Online Safety Act: online services must take reasonable steps to prevent foreseeable harms arising from content, conduct and platform features, including design choices, recommender systems and AI. Amendments accepted to win Greens support raised the maximum penalty to 5% of global turnover or A$109 million, whichever is higher, added a private right of action, and named infinite scroll, autoplay and gamification as safety risks.</p>",
+   "<p>A \"My Feed, My Way\" provision lets Australians switch off personalized recommendations in default social media feeds, and platforms must answer complaints made directly to them within 24 hours instead of 48. Communications Minister Anika Wells called it the most significant online safety reform yet. Industry group DIGI said the process was rushed and the law too vague, and Google warned it could lead to age checks on email and file storage. The obligations take effect after a 12-month transition.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Votes: Senate 36–23 (25 Nov 2026); House 97–43 on the amended bill.</li><li>Penalty: up to 5% of global turnover or A$109 million, whichever is higher.</li><li>New rights: private right of action; opt-out of personalized feeds; 24-hour complaint handling.</li><li>Design risks named: infinite scroll, autoplay, gamification.</li><li>Transition: 12 months before obligations apply.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>A duty of care covering platform design and recommender systems will push more services to know who their users are, and in particular how old they are. During the transition, platforms will look for privacy-preserving <a href=\"#p-id-verification\">identity verification</a>, <a href=\"#p-liveness-deepfake\">liveness and deepfake detection</a> and reusable credentials in a <a href=\"#p-digital-id-wallet\">digital ID wallet</a> rather than collecting documents themselves.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/australia-passes-digital-duty-of-care-with-fines-tied-to-global-revenue\" target=\"_blank\" rel=\"noopener\">Biometric Update (26 Nov 2026)</a>; <a href=\"https://idtechwire.com/id-tech-digest-november-27-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest (27 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "czech-valetka-eudi-wallet-wultra-consortium-award",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "26 November 2026",
+  "iso": "2026-11-26",
+  "scene": "gov",
+  "title": "Czech Republic awards EUDI Wallet concession to Wultra-led consortium; Valetka wallet due by end of 2027",
+  "sum": "The Czech Digital and Information Agency has awarded the concession to build and run Valetka, the national EU Digital Identity Wallet, to a consortium led by Wultra with iProov, Signicat, youniqx Identity and Partners Bank.",
+  "tags": [
+   "Czech Republic EUDI Wallet",
+   "Valetka",
+   "Wultra",
+   "eIDAS 2.0",
+   "digital identity wallet",
+   "iProov"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://biometricupdate.com/202611/wultra-led-consortium-wins-czech-eudi-wallet-concession-valetka-due-by-end-of-2027"
+   },
+   {
+    "name": "Wultra via PR Newswire",
+    "url": "https://www.prnewswire.com/de/pressemitteilungen/wultra-led-consortium-wins-tender-to-deliver-and-operate-the-czech-european-digital-identity-wallet-302950397.html"
+   },
+   {
+    "name": "youniqx Identity via GlobeNewswire",
+    "url": "https://globenewswire.com/news-release/2026/11/25/3410110/0/en/youniqx-identity-delivers-key-components-for-future-czech-republic-eudi-wallet.html"
+   }
+  ],
+  "body": [
+   "<p>The Czech Digital and Information Agency (DIA) announced on 24 November 2026 that a consortium led by Prague-based Wultra has won the concession to deliver, operate and drive adoption of Valetka, the country's European Digital Identity Wallet. Wultra confirmed the award in a release on 26 November. Consortium members are iProov, Signicat, youniqx Identity and Partners Bank, with Amdocs as a subcontractor.</p>",
+   "<p>The procurement, now awarded, is structured as a performance-based concession: the operator is paid according to service quality and results, and earns less if targets are missed. The targets are more than four million users and 1,500 participating businesses by 2032. Valetka is now expected at the end of 2027, later than the early-2027 launch DIA had pointed to in February 2026. DIA plans to sign the contract by the end of November and publish it in the public contracts register; value and duration have not been disclosed.</p>",
+   "<p>Onboarding will not be app-only: more than 200 assisted WalletPoints will run with Czech Post, and home onboarding is offered to people with limited mobility. youniqx Identity, which said on 25 November that it will supply key components including the wallet SDK, also recently won work on Germany's EUDI Wallet infrastructure.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Buyer: Czech Digital and Information Agency (DIA); award announced 24 November 2026.</li><li>Consortium: Wultra (lead), iProov, Signicat, youniqx Identity, Partners Bank; Amdocs as subcontractor.</li><li>Targets: 4 million+ users and 1,500 businesses by 2032; Valetka due by end of 2027.</li><li>Payment model: performance-based concession; value and duration not disclosed.</li><li>200+ WalletPoints with Czech Post, plus home onboarding.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Czechia has handed both the build and long-term operation of its EUDI Wallet to a private consortium paid on outcomes, and its end-2027 date means the country will not have Valetka live by the end-2026 wallet deadline. Assisted onboarding, biometric binding and relying-party uptake are written into the targets, which is where <a href=\"#p-digital-id-wallet\">Digital ID Wallet</a>, <a href=\"#p-liveness-deepfake\">Liveness &amp; Deepfake Detection</a> and <a href=\"#p-eidas-readiness\">eIDAS Readiness</a> capabilities come into play.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://biometricupdate.com/202611/wultra-led-consortium-wins-czech-eudi-wallet-concession-valetka-due-by-end-of-2027\" target=\"_blank\" rel=\"noopener\">Biometric Update (24 Nov 2026)</a>; <a href=\"https://www.prnewswire.com/de/pressemitteilungen/wultra-led-consortium-wins-tender-to-deliver-and-operate-the-czech-european-digital-identity-wallet-302950397.html\" target=\"_blank\" rel=\"noopener\">Wultra via PR Newswire (26 Nov 2026)</a>; <a href=\"https://globenewswire.com/news-release/2026/11/25/3410110/0/en/youniqx-identity-delivers-key-components-for-future-czech-republic-eudi-wallet.html\" target=\"_blank\" rel=\"noopener\">youniqx Identity via GlobeNewswire (25 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-eu-digital-id-2026-11-26",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "26 November 2026",
+  "iso": "2026-11-26",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 26 Nov 2026: UK stays out of EUDI Wallet, £45M One Login deal, Moldova wallet bill",
+  "sum": "The UK confirms it will not join the EU Digital Identity Wallet, iProov wins a GOV.UK One Login biometric contract worth up to £45 million, Moldova and Italy move on wallet and SPID rules, and Daon plans EUDI Wallet support in TrustX.",
+  "tags": [
+   "EU Digital Identity Radar",
+   "EUDI Wallet",
+   "GOV.UK One Login",
+   "SPID",
+   "Moldova digital wallet",
+   "Daon TrustX"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update – UK and EUDI Wallet",
+    "url": "https://www.biometricupdate.com/202611/uk-rules-out-joining-eu-digital-identity-wallet-as-digital-partnership-takes-shape"
+   },
+   {
+    "name": "ID Tech Digest, 26 Nov 2026",
+    "url": "https://idtechwire.com/id-tech-digest-november-26-2026/"
+   },
+   {
+    "name": "Biometric Update – Daon TrustX",
+    "url": "https://biometricupdate.com/202611/daon-plans-to-combine-eu-digital-wallets-and-biometric-verification-in-trustx"
+   }
+  ],
+  "body": [
+   "<p>A busy few days for European digital identity outside the Czech wallet award: London ruled out joining the EUDI Wallet while signing up to a broader digital partnership with Brussels, the UK government picked a biometric supplier for One Login, and two more countries adjusted their national identity rules.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>United Kingdom · EUDI Wallet (23 Nov):</b> Prime Minister Andy Burnham told the Commons that the UK is not joining the EU Digital Identity Wallet. The 20 November UK–EU summit statement instead announced an intended Digital Partnership from early 2027 covering wallets and credentials, trust services, AI, quantum and online safety. <a href=\"https://www.biometricupdate.com/202611/uk-rules-out-joining-eu-digital-identity-wallet-as-digital-partnership-takes-shape\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>United Kingdom · GOV.UK One Login (26 Nov):</b> iProov was selected for biometric verification in a contract worth up to £45 million over an initial three years, with a one-year option. <a href=\"https://idtechwire.com/id-tech-digest-november-26-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest</a></li><li><b>Moldova · Digital wallet (26 Nov):</b> A bill for a free, voluntary digital identity wallet built on the EVO app passed its first reading in Parliament. <a href=\"https://idtechwire.com/id-tech-digest-november-26-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest</a></li><li><b>Italy · SPID (26 Nov):</b> The Cabinet gave preliminary approval to a decree updating the Digital Administration Code that would limit each citizen to one personal SPID identity. <a href=\"https://idtechwire.com/id-tech-digest-november-26-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest</a></li><li><b>Industry · EUDI Wallet acceptance (26 Nov):</b> Daon plans to add EUDI Wallet and national eID support to TrustX, combined with face matching and liveness, plus NFC chip-based identity proofing for qualified electronic signatures. Its xProof service is already certified against ETSI TS 119 461 V2.1.1. <a href=\"https://biometricupdate.com/202611/daon-plans-to-combine-eu-digital-wallets-and-biometric-verification-in-trustx\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>The UK will cooperate on trust services and credential interoperability without adopting the EU wallet, so cross-Channel services will need to accept both ecosystems. Meanwhile vendors are preparing for the end-2027 obligation on regulated private-sector relying parties to accept EUDI Wallets, which puts <a href=\"#p-eidas-readiness\">eIDAS Readiness</a>, <a href=\"#p-id-verification\">ID Verification</a> and <a href=\"#p-remote-signing\">Remote Signing</a> on the same roadmap.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/uk-rules-out-joining-eu-digital-identity-wallet-as-digital-partnership-takes-shape\" target=\"_blank\" rel=\"noopener\">Biometric Update (24 Nov 2026)</a>; <a href=\"https://idtechwire.com/id-tech-digest-november-26-2026/\" target=\"_blank\" rel=\"noopener\">ID Tech Digest (26 Nov 2026)</a>; <a href=\"https://biometricupdate.com/202611/daon-plans-to-combine-eu-digital-wallets-and-biometric-verification-in-trustx\" target=\"_blank\" rel=\"noopener\">Biometric Update (26 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "kenya-eu-digital-dialogue-digital-id-interoperability",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital government",
+  "region": "International",
+  "date": "26 November 2026",
+  "iso": "2026-11-26",
+  "scene": "gov",
+  "title": "Kenya and the EU agree a DPI roadmap built on EUDI Wallet interoperability at Brussels Digital Dialogue",
+  "sum": "At the EU–Kenya Digital Dialogue in Brussels on 23–24 November, the two sides agreed a joint roadmap on digital public infrastructure, data protection, AI and digital trade, using the EU interoperability framework as the reference.",
+  "tags": [
+   "Kenya digital ID",
+   "EU–Kenya Digital Dialogue",
+   "Maisha Namba",
+   "digital public infrastructure",
+   "EUDI Wallet interoperability"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/kenya-eu-pursue-digital-id-interoperability-under-new-dpi-collaboration"
+   }
+  ],
+  "body": [
+   "<p>Kenya and the European Union held their Digital Dialogue in Brussels on 23–24 November 2026, following its launch in Nairobi in March. Kenya is the first African country with a formal Digital Dialogue with the EU. The Kenyan delegation was led by John Tanui, Principal Secretary for ICT and the Digital Economy.</p>",
+   "<p>The two sides agreed a joint roadmap covering Kenya's digital public infrastructure rollout, artificial intelligence, data protection, online safety and digital trade. The EU interoperability framework, drawing on the EU Digital Identity Wallet and trust services, is the reference point for digital identity work. Kenya's foundational ID is Maisha Namba.</p>",
+   "<p>Kenya is also set to receive support from the EU's Global Gateway pipeline for connectivity to schools, health centers and digital hubs. Negotiations on a data adequacy arrangement for mutual data transfers have concluded but have not yet been formally adopted.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>EU–Kenya Digital Dialogue, Brussels, 23–24 November 2026.</li><li>Joint roadmap: DPI, AI, data protection, online safety, digital trade.</li><li>Digital ID reference: EU interoperability framework, EUDI Wallet and trust services.</li><li>Data adequacy talks concluded, formal adoption pending.</li><li>Global Gateway support for connectivity to schools, health centers and digital hubs.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Aligning Maisha Namba and Kenya's wider DPI with EU wallet and trust-service standards could make Kenyan credentials easier to recognize in Europe and set a template for other African countries. It raises demand for standards-based <a href=\"#p-national-eid-trust\">National eID &amp; Trust</a>, <a href=\"#p-digital-id-wallet\">Digital ID Wallet</a> and <a href=\"#p-national-pki\">National PKI</a> components.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/kenya-eu-pursue-digital-id-interoperability-under-new-dpi-collaboration\" target=\"_blank\" rel=\"noopener\">Biometric Update (26 Nov 2026)</a></p>"
   ]
  },
  {
@@ -95,6 +592,41 @@
    "<h2 class=\"af-h\">How SAVIS helps</h2>",
    "<a href=\"#p-digital-id-wallet\">Digital ID Wallet</a> supports issuing and presenting verifiable credentials. <a href=\"#p-trustca-ekyc-biometric\">TrustCA eKYC Biometric</a> and <a href=\"#p-trustonboard\">SAVIS TrustOnboard</a> cover biometric binding and document-based fallback, while <a href=\"#p-device-intelligence\">Device Intelligence</a> checks the phone behind each session.",
    "<div class=\"af-key\"><b>Go deeper with SAVIS Research.</b> Free whitepapers: <a href=\"#report-ip-proofing-2026\">Remote identity proofing for qualified certificates: a blueprint aligned with ETSI TS 119 461</a> · <a href=\"#report-eu-readiness-2026\">eIDAS 2.0 for banks, telecoms and enterprises: obligations, credentials and a five-step readiness plan</a></div>"
+  ]
+ },
+ {
+  "id": "ethiopia-world-bank-eardip-joint-review",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital government",
+  "region": "International",
+  "date": "25 November 2026",
+  "iso": "2026-11-25",
+  "scene": "gov",
+  "title": "Ethiopia and World Bank agree joint review of Eastern Africa Regional Digital Integration Project",
+  "sum": "Ethiopia's Ministry of Innovation and Technology and the World Bank will jointly review EARDIP to realign and speed up its activities, and discussed closing the Ethiopia Digital Foundations Project.",
+  "tags": [
+   "Ethiopia",
+   "World Bank",
+   "EARDIP",
+   "digital public infrastructure",
+   "Ethiopia Digital Foundations Project",
+   "Africa digital government"
+  ],
+  "sources": [
+   {
+    "name": "TechAfrica News",
+    "url": "https://techafricanews.com/2026/11/25/ethiopia-world-bank-review-regional-digital-integration-project/"
+   }
+  ],
+  "body": [
+   "<p>Ethiopia and the World Bank have agreed to a joint review of the Eastern Africa Regional Digital Integration Project (EARDIP). The review aims to align the project with Ethiopia's national digital transformation priorities and may restructure activities to speed up implementation, while keeping EARDIP's goal of digital integration across Eastern Africa.</p>",
+   "<p>The agreement followed talks between Minister of Innovation and Technology Frehiwot Tamru and a World Bank delegation led by Division Director Maryam Salim. The two sides also discussed closing out the Ethiopia Digital Foundations Project and agreed to use its lessons in future cooperation.</p>",
+   "<p>The ministry's upcoming five-year sector strategy will be aligned with Ethiopia's Medemer Grand Strategy. Proposed areas of cooperation include digital public services, digital-driven growth across sectors and job creation. No funding amounts or review timelines were published.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Joint Ethiopia–World Bank review of EARDIP agreed on 25 November 2026</li><li>Possible restructuring of activities to accelerate delivery</li><li>Close-out of the Ethiopia Digital Foundations Project discussed</li><li>New five-year ICT sector strategy to align with the Medemer Grand Strategy</li><li>No new financing figures announced</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Restructuring a regional World Bank project can change the order in which components such as digital public services, data exchange and trust infrastructure are delivered. Ethiopia's next phase will shape demand for <a href=\"#p-lgsp\">government service platforms</a>, <a href=\"#p-mosip-integration\">MOSIP integration</a> and <a href=\"#p-national-pki\">national PKI</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://techafricanews.com/2026/11/25/ethiopia-world-bank-review-regional-digital-integration-project/\" target=\"_blank\" rel=\"noopener\">TechAfrica News (25 Nov 2026)</a></p>"
   ]
  },
  {
@@ -205,6 +737,40 @@
   ]
  },
  {
+  "id": "fiji-national-identification-bill-2026-voluntary-biometric-id",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "24 November 2026",
+  "iso": "2026-11-24",
+  "scene": "gov",
+  "title": "Fiji readies National Identification Bill 2026 for voluntary biometric ID and maps 788 services to digitize",
+  "sum": "Fiji's National ID Project Steering Committee endorsed the draft National Identification Bill 2026, a voluntary biometric ID law expected before Parliament in its 30 November–4 December sitting.",
+  "tags": [
+   "Fiji national ID",
+   "National Identification Bill 2026",
+   "biometric ID",
+   "Pacific digital identity",
+   "ADB"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202611/fiji-advances-voluntary-biometric-id-law-maps-788-government-services-for-digitization"
+   }
+  ],
+  "body": [
+   "<p>Fiji's National ID Project Steering Committee, chaired by Minister for Policing and Communications Ioane Naivalurua, endorsed the working draft of the National Identification Bill 2026 on 20 November. The bill is expected to be tabled during Parliament's sitting from 30 November to 4 December 2026. The national ID program was approved by Cabinet in 2024 and is supported by the Asian Development Bank.</p>",
+   "<p>Enrollment will be voluntary, and people cannot be denied benefits solely because they lack the ID. Biometric data such as fingerprints and facial images is protected by consent and purpose limits, and individuals can access, correct or withdraw their data.</p>",
+   "<p>Alongside the ID law, the Fiji Civil Service AI Initiative is drafting AI policy, competency and governance frameworks. Forty public servants have completed AI training, and 788 government services have been mapped for prioritized digitalization.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Draft endorsed 20 November 2026; tabling expected 30 November–4 December 2026.</li><li>Voluntary enrollment; no denial of benefits solely for lacking an ID.</li><li>Fingerprints and facial images under consent and purpose limits.</li><li>Program approved by Cabinet in 2024, supported by ADB.</li><li>788 government services mapped for digitalization.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Fiji's bill adds to recent foundational ID moves in the Pacific, including Samoa's national digital ID policy, and takes a voluntary, consent-based approach. Once passed, the law opens the way for enrollment, identity management and service integration, where <a href=\"#p-savis-idms\">SAVIS IDMS</a>, <a href=\"#p-enrollment-suite\">Enrollment Suite</a> and <a href=\"#p-consent-management\">Consent Management</a> are relevant.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/fiji-advances-voluntary-biometric-id-law-maps-788-government-services-for-digitization\" target=\"_blank\" rel=\"noopener\">Biometric Update (24 Nov 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-africa-digital-id-2026-11-24",
   "cat": "Industry news",
   "type": "news",
@@ -251,6 +817,41 @@
    "<h2 class=\"af-h\">Why it matters</h2>",
    "<p>Instant payment rails are spreading quickly across Africa, and each step toward person-to-business and government payments raises the need for strong customer identification and fraud controls; see <a href=\"#p-fraud-prevention\">Fraud Prevention</a>. At the same time, Nigeria and Rwanda are widening enrollment channels for foundational ID, and Kenya's DPGA membership adds weight to open, interoperable stacks such as MOSIP; see <a href=\"#p-mosip-integration\">MOSIP Integration</a> and <a href=\"#p-savis-idms\">Identity Management System</a>.</p>",
    "<p class=\"af-note\">Sources: <a href=\"https://www.myjoyonline.com/africas-basic-payments-tier-swells-to-19-as-liberia-five-others-join-africanenda-ranking/\" target=\"_blank\" rel=\"noopener\">MyJoyOnline (19 Nov 2026)</a>; <a href=\"https://www.vanguardngr.com/2026/11/nibss-maintains-lead-in-africas-instant-payments-ecosystem/\" target=\"_blank\" rel=\"noopener\">Vanguard (Nov 2026)</a>; <a href=\"https://businessday.ng/technology/article/nigerians-may-soon-register-for-nin-on-whatsapp-as-nimc-expands-digital-access\" target=\"_blank\" rel=\"noopener\">BusinessDay (18 Nov 2026)</a>; <a href=\"https://www.newtimes.co.rw/article/40514/news/technology/digital-id-registration-resumes-in-all-districts\" target=\"_blank\" rel=\"noopener\">The New Times (17 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/cdpi-joins-digital-public-goods-alliance-to-support-dpi-initiatives\" target=\"_blank\" rel=\"noopener\">Biometric Update (18 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "png-sevispass-mama-bank-digital-onboarding",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "23 November 2026",
+  "iso": "2026-11-23",
+  "scene": "finance",
+  "title": "Papua New Guinea: Mama Bank to open accounts with SevisPass digital ID",
+  "sum": "PNG's Department of ICT has partnered with microfinance lender Mama Bank so customers can open accounts by sharing SevisPass credentials from the SevisWallet app.",
+  "tags": [
+   "SevisPass",
+   "Papua New Guinea",
+   "digital ID",
+   "SevisWallet",
+   "eKYC",
+   "financial inclusion"
+  ],
+  "sources": [
+   {
+    "name": "PNG Department of ICT",
+    "url": "https://www.ict.gov.pg/dict-mama-bank-partner-to-make-banking-services-more-accessible-with-sevispass/"
+   }
+  ],
+  "body": [
+   "<p>Papua New Guinea's Department of Information and Communications Technology (DICT) has partnered with Mama Bank so customers can open bank accounts using SevisPass, the national digital ID. Mama Bank will build SevisPass into its onboarding, and customers will present their credentials through the SevisWallet app instead of handing over paper ID and personal details again, which matters most for rural customers.</p>",
+   "<p>DICT Secretary Steven Matainaho said SevisWallet holds government-issued credentials and is not a money wallet. A basic SevisPass credential takes about five minutes to obtain. DICT says driver's licenses, tax identification numbers and education certificates will be added later, and citizens must consent each time their credentials are used for verification.</p>",
+   "<p>Mama Bank, led by chief executive Gunanidhi Das, lends K300, K500 and K1,000 to market vendors, cooperatives, churches and community groups with no formal credit history. It plans to offer the SevisPass option to customers in all 22 provinces. DICT did not give a go-live date or user numbers.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Announced by DICT on 23 November 2026.</li><li>Customers share SevisPass credentials from SevisWallet to open Mama Bank accounts.</li><li>Basic credential issued in about five minutes; driver's license, TIN and certificates to follow.</li><li>Mama Bank loans: K300, K500 and K1,000; expansion planned across 22 provinces.</li><li>Mama Bank follows NCSL, which signed a SevisPass MoU on 19 November.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Each new financial institution that accepts SevisPass turns the national ID into reusable proof for eKYC across PNG. Lenders will need consent-based <a href=\"#p-trustonboard\">digital onboarding</a>, <a href=\"#p-id-verification\">identity verification</a> and support for credentials held in a <a href=\"#p-digital-id-wallet\">digital ID wallet</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.ict.gov.pg/dict-mama-bank-partner-to-make-banking-services-more-accessible-with-sevispass/\" target=\"_blank\" rel=\"noopener\">PNG Department of ICT (23 Nov 2026)</a></p>"
   ]
  },
  {
@@ -698,6 +1299,40 @@
   "type": "news",
   "topic": "Digital identity & trust",
   "region": "International"
+ },
+ {
+  "id": "nigeria-nimc-act-2026-id4d-second-tranche",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "18 November 2026",
+  "iso": "2026-11-18",
+  "scene": "gov",
+  "title": "Nigeria's NIMC Act 2026 centralizes identity management and unlocks next ID4D funding tranche",
+  "sum": "Nigeria's new National Identity Management Commission Act replaces the 2007 law, mandates database integration and triggers the second tranche of World Bank-backed ID4D financing for NIN enrollment.",
+  "tags": [
+   "Nigeria",
+   "NIMC Act 2026",
+   "National Identification Number",
+   "ID4D",
+   "digital identity law",
+   "World Bank"
+  ],
+  "sources": [
+   {
+    "name": "IAPP",
+    "url": "https://iapp.org/news/a/nimc-act-2026-transforming-nigerias-digital-identity-ecosystem"
+   }
+  ],
+  "body": [
+   "<p>Nigeria's National Identity Management Commission (NIMC) Act, signed by President Bola Ahmed Tinubu on 26 June 2026, replaces the 2007 law that created the commission. An analysis published by the IAPP on 18 November, written by the coordinator of the Nigeria Digital Identification for Development (ID4D) project, says the law centralizes national identity management and requires agencies to integrate their databases.</p>",
+   "<p>The review began in May 2022. It aimed to fix agencies building identity databases in silos, uneven integration, unclear enforcement powers and funding gaps. According to the article, the Nigeria Data Protection Act 2023 triggered the first tranche of ID4D financing, and the new act meets the conditions for the second tranche, which is set aside for nationwide National Identification Number (NIN) enrollment.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>NIMC Act signed on 26 June 2026, replacing the 2007 act.</li><li>Centralizes identity management and mandates database integration across agencies.</li><li>Unlocks the second ID4D financing tranche, allocated to NIN enrollment.</li><li>The first tranche was linked to the Nigeria Data Protection Act 2023.</li><li>Author's note: the analysis comes from the ID4D project's own coordinator.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Required integration and new funding for enrollment point to more spending on Nigeria's identity backbone: registration, deduplication and secure data exchange between agencies. Relevant capabilities include an <a href=\"#p-savis-idms\">identity management system</a>, <a href=\"#p-savis-abis\">biometric deduplication</a> and <a href=\"#p-enrollment-suite\">enrollment tools</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://iapp.org/news/a/nimc-act-2026-transforming-nigerias-digital-identity-ecosystem\" target=\"_blank\" rel=\"noopener\">IAPP (18 Nov 2026)</a></p>"
+  ]
  },
  {
   "id": "nz-verifone-kiwi-access-age-checks-payment-terminals",
