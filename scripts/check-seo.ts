@@ -12,6 +12,7 @@ eq("short title untouched", clip("Hello world", 40), "Hello world");
 eq("noindex", (buildMetadata({ title: "a", description: "b", path: "/x", noindex: true }).robots as any).index, false);
 // article slugs and categories
 import { slugFromTitle, validateSlug } from "../src/lib/slug";
+import { buildRss } from "../src/lib/rss";
 import { fileArticle, validateTopic } from "../src/lib/insight-categories";
 import bundledNews from "../src/data/mockup/news.json";
 eq("slug from a Vietnamese title", slugFromTitle("Định danh số: 11 ngành phải liên kết VNeID!"), "dinh-danh-so-11-nganh-phai-lien-ket-vneid");
@@ -32,6 +33,14 @@ eq("old press categories", ["Company", "Press release", "Event", "Case study"].m
 
 eq("breadcrumb positions",(breadcrumbLd([{ name: "Solutions", path: "/solutions" }, { name: "Identity", path: "/solutions/identity" }]) as any).itemListElement.map((i: any) => i.position + ":" + i.item), ["1:https://savis-group.com/","2:https://savis-group.com/solutions","3:https://savis-group.com/solutions/identity"]);
 eq("article date", (articleLd({ title: "t", description: "d", path: "/insights/a", published: "2026-11-22" }) as any).datePublished, "2026-11-22");
+eq("news kinds are NewsArticle", ["news", "regulation", "bulletin"].map((type) => (articleLd({ title: "t", description: "d", path: "/insights/a", type }) as any)["@type"]), ["NewsArticle", "NewsArticle", "NewsArticle"]);
+eq("other kinds stay Article", ["insight", "press", "case-study", undefined].map((type) => (articleLd({ title: "t", description: "d", path: "/insights/a", type }) as any)["@type"]), ["Article", "Article", "Article", "Article"]);
+eq("modified date, image, keywords", (({ dateModified, image, keywords }: any) => ({ dateModified, image, keywords }))(articleLd({ title: "t", description: "d", path: "/insights/a", published: "2026-11-22", modified: "2026-12-01", image: "/x.jpg", keywords: ["a", "b"] })), { dateModified: "2026-12-01", image: ["https://savis-group.com/x.jpg"], keywords: "a, b" });
+eq("modified defaults to published", (articleLd({ title: "t", description: "d", path: "/insights/a", published: "2026-11-22" }) as any).dateModified, "2026-11-22");
+{
+  const feed = buildRss([{ id: "a&b", cat: "News", type: "news", date: "", iso: "2026-12-01", title: "Tom & <Jerry>", sum: "x", tags: [], sources: [], body: null, html: "" }, { id: "undated", cat: "", type: "news", date: "", title: "u", sum: "s", tags: [], sources: [], body: null, html: "" }]);
+  eq("rss escapes and skips undated", [feed.includes("Tom &amp; &lt;Jerry&gt;"), feed.includes("undated"), feed.includes("<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>"), feed.includes("<category>News</category>")], [true, false, true, true]);
+}
 
 // route mapper
 const cases: Array<[string, string]> = [

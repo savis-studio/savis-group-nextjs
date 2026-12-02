@@ -20,11 +20,14 @@ import { breadcrumbLd, buildMetadata } from "@/lib/seo";
 
 const PATH = "/insights";
 
-export const metadata: Metadata = buildMetadata({
+const base = buildMetadata({
   title: "Insights & News",
   description: "Research, reference architectures, regulation updates and press releases from SAVIS on digital identity, PKI, fraud prevention and post-quantum security.",
   path: PATH,
 });
+
+/** The RSS feed of articles is announced in the page head. */
+export const metadata: Metadata = { ...base, alternates: { ...base.alternates, types: { "application/rss+xml": "/insights/rss.xml" } } };
 
 /** The order of the overview's rows. It differs from the tab bar: Blog comes before Regulation. */
 const OVERVIEW: Array<InsightGroup["id"]> = ["news", "press", "insights", "regulation"];

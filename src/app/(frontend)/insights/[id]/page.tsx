@@ -77,7 +77,7 @@ export default async function ArticlePage({ params }: Props) {
       trail={[{ label: "Insights", href: "/insights" }, ...(group ? [{ label: group.label, href: `/insights#${group.id}` }] : [])]}
       cta={false}
     >
-      <JsonLd data={articleLd({ title: n.title, description: n.sum, path, published: n.iso })} />
+      <JsonLd data={articleLd({ title: n.title, description: n.sum, path, published: n.iso, modified: n.modified, type: n.type, image: n.cover?.full, keywords: n.tags })} />
       {facets && (
         <div className="sv-srcbar">
           <div className="sv-wrap">
