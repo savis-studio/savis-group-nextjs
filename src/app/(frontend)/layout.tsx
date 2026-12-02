@@ -62,7 +62,7 @@ function bySector(industries: Catalog["industries"]): Sector[] {
 
 /** Scene art for the mega-menu feature cards, rendered here so the art code stays out of the client bundle. */
 const cardArt: Record<string, string> = Object.fromEntries(
-  [...servicesMenu.cards, ...companyMenu.cards].flatMap((c) => (c.art ? [[c.title, vxArt(c.art.icon, undefined, undefined, c.art.lbl)]] : [])),
+  [...servicesMenu.cards, ...companyMenu.cards, ...companyMenu.groups.flatMap((g) => g.cards)].flatMap((c) => (c.art ? [[c.title, vxArt(c.art.icon, undefined, undefined, c.art.lbl)]] : [])),
 );
 
 /** Services listed in each panel of the Services menu, linking to the item that opens on its page. */
