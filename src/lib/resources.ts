@@ -73,7 +73,9 @@ const filmCard = (id: FilmId): ResourceCard => ({ tag: "Video", title: FILMS[id]
 function datasheetCard(slug: string): ResourceCard[] {
   const p = getProduct(slug);
   if (!p || !getProductDetail(slug)) return [];
-  return [{ tag: "Datasheet", title: p.name, text: p.desc, cta: "View datasheet →", href: `#ds-${slug}`, art: datasheetArt(p) }];
+  // The first clause only (up to a full stop, colon or semicolon), as in the mockup, so a card never ends mid-sentence.
+  const text = (/^[^.:;]*/.exec(p.desc)?.[0] ?? p.desc).trim() + ".";
+  return [{ tag: "Datasheet", title: p.name, text, cta: "View datasheet →", href: `#ds-${slug}`, art: datasheetArt(p) }];
 }
 
 const reportArt = (pal: string, title: string): ResourceArt => ({ kind: "cover", pal, title, svg: REPORT_MARKS[pal] });
