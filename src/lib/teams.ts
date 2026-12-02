@@ -3,7 +3,7 @@
  * of a Teams workflow that posts a received card ("When a Teams webhook request is received"). The address contains the
  * workflow's key, so it is never written to a log.
  */
-import { INSIGHT_SECTIONS } from "./insight-categories";
+import { categoryLabel } from "./insight-categories";
 
 /** "new": a new article saved as a draft. "revision": an assistant saved a draft over a published article. */
 export type DraftEvent = "new" | "revision";
@@ -36,11 +36,11 @@ const clip = (s: string, max: number) => {
 const words = (text: string, style: Record<string, unknown> = {}) => ({ type: "RichTextBlock", inlines: [{ type: "TextRun", text, ...style }] });
 
 export function draftCard(n: DraftNotice) {
-  const section = INSIGHT_SECTIONS.find((s) => s.value === n.type)?.label ?? n.type;
+  const section = categoryLabel(n.type);
   const lines = [
     words(n.event === "new" ? "Bản nháp mới chờ duyệt" : "AI sửa một bài đã đăng: bản nháp chờ duyệt", { weight: "Bolder", color: "Accent" }),
     words(clip(n.title, 200) || "(chưa có tiêu đề)", { weight: "Bolder", size: "Medium" }),
-    words(clip(`${section} · ${n.category} · ${n.author}`, 200), { isSubtle: true }),
+    words(clip([section, n.category, n.author].filter(Boolean).join(" · "), 200), { isSubtle: true }),
     ...(n.summary.trim() ? [words(clip(n.summary, 400))] : []),
   ];
   return {

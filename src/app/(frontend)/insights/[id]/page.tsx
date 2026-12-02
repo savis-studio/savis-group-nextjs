@@ -60,7 +60,7 @@ export default async function ArticlePage({ params }: Props) {
   const art = listArt(latest.map((x) => ({ category: "", title: x.title, text: `${x.title} ${x.sum}`, photo: Boolean(x.cover) })));
   const sources = [...new Map(n.sources.map((s) => [s.url, s])).values()];
   // News names its sources in a strip under the hero; other articles list them after the text.
-  const strip = n.type === "news" && sources.length > 0;
+  const strip = ["news", "regulation", "bulletin"].includes(n.type) && sources.length > 0;
   const facets = strip ? newsFacets(n) : null;
   const link = (s: ArticleDetail["sources"][number]) => <a href={s.url} rel="noopener noreferrer nofollow" target="_blank">{s.name}</a>;
 

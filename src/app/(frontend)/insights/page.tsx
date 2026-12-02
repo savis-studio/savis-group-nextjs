@@ -49,7 +49,8 @@ function listing(group: InsightGroup, articles: ArticleDetail[]) {
   }));
   const used = new Set(items.map((i) => i.category));
   const categories = byTopic ? NEWS_TOPICS.filter((t) => used.has(t))
-    : [...used].filter((c): c is string => Boolean(c)).sort((a, b) => a.localeCompare(b));
+    // A tab whose cards all carry one label (the Blog) has nothing to filter by.
+    : used.size > 1 ? [...used].filter((c): c is string => Boolean(c)).sort((a, b) => a.localeCompare(b)) : [];
   const regions = byTopic ? NEWS_REGIONS.filter((r) => items.some((i) => i.region === r)) : [];
   return <InsightListing items={items} categories={categories} regions={regions} rows={rows} />;
 }

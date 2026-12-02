@@ -27,19 +27,19 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
     id: "news", label: "News", title: "What is changing", more: "All news",
     lead: "Industry and project news on digital identity, trust services and payments, from Vietnam and around the world.",
     intro: "Industry, regulation and project news from Vietnam and around the world - selected and summarised by SAVIS, with sources.",
-    latest: "Latest news", pick: (n) => n.type === "news" && n.cat !== "Regulation" && dated(n),
+    latest: "Latest news", pick: (n) => n.type === "news" && dated(n),
   },
   {
     id: "press", label: "Press Releases", title: "News from SAVIS Group", more: "All press releases",
     lead: "Announcements, awards, partnerships and events from SAVIS Group.",
     intro: "Announcements, awards, partnerships, events and case studies from SAVIS Group.",
-    latest: "Latest press release", pick: (n) => n.type === "press" && dated(n),
+    latest: "Latest press release", pick: (n) => (n.type === "press" || n.type === "case-study") && dated(n),
   },
   {
     id: "regulation", label: "Regulation & Policy", title: "Laws and standards to watch", more: "All regulation & policy",
     lead: "Laws, standards and policy shaping digital identity, trust services and payments, in Vietnam and around the world.",
     intro: "Laws, decrees, standards and policy moves that change how identity, signatures and payments work.",
-    latest: "Latest on regulation", pick: (n) => n.type === "news" && n.cat === "Regulation" && dated(n),
+    latest: "Latest on regulation", pick: (n) => n.type === "regulation" && dated(n),
   },
   {
     id: "insights", label: "Blog", title: "Expert analysis and guides", more: "All blog posts",
@@ -48,11 +48,11 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
     latest: "Latest post", pick: (n) => n.type === "insight",
   },
   {
-    // The daily radar: dated news with its sources. The same articles also sit under News or Regulation.
+    // The daily radar: dated briefings with their sources, filed in their own category.
     id: "bulletins", label: "Tech bulletins", title: "The daily digital trust radar", more: "Open Tech bulletins",
     lead: "Digital identity, trust services, secure payments and cybersecurity - with every fact linked to its source.",
     intro: "A daily digital identity and trust radar. Short briefings on digital ID, wallets, eIDAS and trust services, each with its sources.",
-    latest: "Latest bulletin", pick: (n) => n.type === "news" && Boolean(n.iso) && n.sources.length > 0 && dated(n),
+    latest: "Latest bulletin", pick: (n) => n.type === "bulletin" && dated(n),
   },
 ];
 

@@ -4,7 +4,7 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionBe
 import { isAdmin, isStaff, publishedOrStaff } from "../access";
 import { insightBlocks } from "../blocks/insights";
 import { INSIGHTS_TAG } from "../lib/cache-tags";
-import { INSIGHT_SECTIONS, validateCategory } from "../lib/insight-categories";
+import { INSIGHT_SECTIONS, topicsOf, validateTopic } from "../lib/insight-categories";
 import { validateSlug } from "../lib/slug";
 import { draftOnlyForMcp, keepHtmlBlocks } from "../mcp";
 import { auditChange, auditDelete } from "./audit";
@@ -32,6 +32,13 @@ const placeFirst: CollectionBeforeChangeHook = async ({ data, operation, req }) 
   return { ...data, order: (first.docs[0]?.order ?? 1) - 1 };
 };
 
+/** A category without topics keeps no topic, so moving an article from News to Blog does not leave the old one behind. */
+const clearTopic: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
+  const category = data.type ?? originalDoc?.type;
+  if (category && topicsOf(category).length === 0) return { ...data, cat: null };
+  return data;
+};
+
 /** Insight articles, regulatory news and press. Body is rich text; diagrams are editor blocks. */
 export const Insights: CollectionConfig = {
   slug: "insights",
@@ -43,7 +50,7 @@ export const Insights: CollectionConfig = {
   versions: { drafts: { validate: true }, maxPerDoc: 25 },
   // What an internal link needs to know about the article it points at (not its whole body).
   defaultPopulate: { slug: true, title: true, _status: true },
-  hooks: { beforeOperation: [draftOnlyForMcp], beforeChange: [keepHtmlBlocks, placeFirst], afterChange: [afterChange, auditChange, notifyDraft], afterDelete: [afterDelete, auditDelete] },
+  hooks: { beforeOperation: [draftOnlyForMcp], beforeChange: [keepHtmlBlocks, clearTopic, placeFirst], afterChange: [afterChange, auditChange, notifyDraft], afterDelete: [afterDelete, auditDelete] },
   fields: [
     { name: "title", type: "text", required: true },
     {
@@ -57,17 +64,19 @@ export const Insights: CollectionConfig = {
       type: "row",
       fields: [
         {
-          // No default: a pre-filled section put press releases on the Blog tab without anyone choosing it.
-          name: "type", label: "Section", type: "select", required: true,
+          // No default: a pre-filled category put press releases on the Blog tab without anyone choosing it.
+          name: "type", label: "Category", type: "select", required: true,
           options: INSIGHT_SECTIONS.map(({ label, value }) => ({ label, value })),
-          admin: { description: "The tab of /insights that shows the article." },
+          admin: { description: "Where the article is listed on /insights: News, Press Releases, Blog, Regulation & Policy, Case Studies or Tech Bulletins." },
         },
         {
-          name: "cat", label: "Category", type: "text", required: true,
-          validate: (value: unknown, { siblingData }: { siblingData: unknown }) => validateCategory(value, (siblingData as { type?: unknown }).type),
+          name: "cat", label: "Topic", type: "text",
+          validate: (value: unknown, { siblingData }: { siblingData: unknown }) => validateTopic(value, (siblingData as { type?: unknown }).type),
           admin: {
             components: { Field: "/components/admin/CategorySelect#CategorySelect" },
-            description: "In News & Regulation, “Regulation” shows under Regulation & Policy.",
+            // Only News and Press Releases have topics; the other categories show no field.
+            condition: (data: { type?: unknown }) => topicsOf(data?.type).length > 0,
+            description: "The label on the article's card. Its choices follow the Category.",
           },
         },
         { name: "publishedAt", label: "Published", type: "date", admin: { date: { pickerAppearance: "dayOnly" } } },
