@@ -1,7 +1,7 @@
 import { getArticles } from "@/lib/insights";
 import { buildRss } from "@/lib/rss";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export async function GET() {
   return new Response(buildRss(await getArticles()), {
