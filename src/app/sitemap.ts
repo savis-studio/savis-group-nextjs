@@ -4,7 +4,7 @@ import { getReports } from "@/lib/reports";
 import { readyRoutes } from "@/lib/sitemap-routes";
 import { absoluteUrl } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [articles, reports] = await Promise.all([getArticles(), getReports()]);
