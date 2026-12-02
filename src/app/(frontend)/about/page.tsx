@@ -23,6 +23,13 @@ export const metadata: Metadata = buildMetadata({
 type Region = { k: string; hub: string; cities: string[][]; mk: string };
 type BizLine = [string, string, string, string, string, string[]];
 
+/** The photo cards after the milestones: [link, photo, alt text, label, title, call to action]. */
+const INSIDE: Array<[string, string, string, string, string, string]> = [
+  ["/about/culture", "/images/company/culture.jpg", "SAVIS colleagues celebrating together", "Life at SAVIS", "A culture built on trust and craft", "Our culture"],
+  ["/careers", "/images/company/team-meeting.jpg", "New S-ers at an onboarding session at SAVIS", "Careers", "Join the S-ers", "See open roles"],
+  ["/insights/sicw-2026", "/images/company/sicw-2026.jpg", "SAVIS delegation at Singapore International Cyber Week 2026", "Events", "With Vietnam's delegation at SICW 2026", "Read the story"],
+];
+
 export default function AboutPage() {
   const regions = company.regions as Region[];
   return (
@@ -120,7 +127,19 @@ export default function AboutPage() {
         </ol>
       </Section>
 
-      <Section tone="surface" id="leadership">
+      <Section tone="surface" id="inside">
+        <SectionHead eyebrow="Inside SAVIS" title="People, culture and our place on the global stage" />
+        <div className="sv-inside">
+          {INSIDE.map(([href, photo, alt, tag, title, cta]) => (
+            <SmartLink key={href} href={href} className="sv-inside__card">
+              <img src={photo} alt={alt} loading="lazy" />
+              <span><em>{tag}</em><b>{title}</b><i>{cta} →</i></span>
+            </SmartLink>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="leadership">
         <SectionHead eyebrow="Leadership" title="Board of Management and global sales leadership" />
         {LEADERS.map((g) => (
           <div key={g.group} style={{ marginBottom: "var(--space-30)" }}>
@@ -138,7 +157,7 @@ export default function AboutPage() {
         ))}
       </Section>
 
-      <Section id="presence">
+      <Section tone="surface" id="presence">
         <SectionHead eyebrow="Global presence" title="Where we work" />
         <div className="sv-grid">
           <div className="sv-card sv-info">
@@ -158,14 +177,6 @@ export default function AboutPage() {
         <div style={{ marginTop: "var(--space-30)" }}><SmartLink href="/contact" className="sv-go">Contact an office →</SmartLink></div>
       </Section>
 
-      <Section tone="surface">
-        <SectionHead eyebrow="Inside SAVIS" title="People, culture and our place on the global stage" />
-        <div className="sv-cols3">
-          <Card title="A culture built on trust and craft" href="/about/culture" cta="Our culture">Life at SAVIS.</Card>
-          <Card title="Join the S-ers" href="/careers" cta="See open roles">Careers.</Card>
-          <Card title="Grow with the partner ecosystem" href="/partners" cta="Partner program">Partners.</Card>
-        </div>
-      </Section>
       <NextSteps />
     </PageShell>
   );

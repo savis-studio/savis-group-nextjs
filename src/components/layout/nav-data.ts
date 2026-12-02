@@ -1,7 +1,7 @@
 /* Header and footer content, taken from the final savis.vn V3 mockup.
    Every href is a "#" placeholder until the real routes exist. */
 export interface Link { label: string; href: string }
-export interface FeatureCard { photo?: string; /** Shows a play button on the picture. */ video?: boolean; tag: string; title: string; cta: string; href: string; art?: { cls: string; icon: string; lbl?: string } }
+export interface FeatureCard { photo?: string; /** Shows a play button on the picture. */ video?: boolean; tag: string; title: string; /** Empty for a card that shows no call to action. */ cta: string; href: string; art?: { cls: string; icon: string; lbl?: string } }
 
 export const utilityLinks: Link[] = [
   { label: "Who are you?", href: "#who" },
@@ -130,6 +130,28 @@ export const companyMenu = {
     { label: "Responsibility", href: "#esg" },
     { label: "Join us", href: "#careers" },
   ] as Link[],
+  /** The groups on the left of the menu. Pointing at one shows its own cards; `links` is the same list for the drawer. */
+  groups: [
+    { id: "who", label: "Who we are", href: "#about", more: { label: "Explore who we are →", href: "#about" }, cards: [
+      { photo: "/images/company/anniversary.jpg", tag: "About SAVIS", title: "22+ years, 200+ international partners, 5,000+ customers", cta: "", href: "#about" },
+      { tag: "Investors", title: "Strategy, advisers and investor relations", cta: "", href: "#investors", art: { cls: "finance", icon: "bank", lbl: "~mx-investors" } },
+    ] },
+    { id: "innovation", label: "Innovation", href: "#innovation", more: { label: "Explore innovation →", href: "#innovation" }, cards: [
+      { tag: "Innovation & R&D", title: "AI & Semiconductor, AIoT Lab, Quantum Lab", cta: "", href: "#innovation", art: { cls: "ai", icon: "chip", lbl: "~mx-innovation" } },
+      { photo: "/images/company/pqc-lab.jpg", tag: "Quantum PQC Lab", title: "Test post-quantum algorithms", cta: "", href: "#pqc-lab" },
+      { photo: "/images/company/quantum-readiness.jpg", tag: "Quantum Readiness", title: "Plan your PQC migration", cta: "", href: "#p-quantum-readiness" },
+    ] },
+    { id: "responsibility", label: "Responsibility", href: "#esg", more: { label: "Explore responsibility →", href: "#esg" }, cards: [
+      { tag: "ESG & Sustainability", title: "People and planet", cta: "", href: "#esg", art: { cls: "identity", icon: "bulb", lbl: "~mx-esg" } },
+      { tag: "Integrity & Compliance", title: "How we do business", cta: "", href: "#integrity", art: { cls: "gov", icon: "law", lbl: "~mx-integrity" } },
+      { photo: "/images/company/trust-center.jpg", tag: "Trust Center", title: "Certifications and security", cta: "", href: "#trust-center" },
+    ] },
+    { id: "join", label: "Join us", href: "#careers", more: { label: "Explore join us →", href: "#careers" }, cards: [
+      { photo: "/images/company/culture.jpg", tag: "Culture", title: "Life at SAVIS", cta: "", href: "#culture" },
+      { photo: "/images/company/team-meeting.jpg", tag: "Careers", title: "Join the S-ers", cta: "", href: "#careers" },
+      { tag: "Partners", title: "Partner programme and alliances", cta: "", href: "#partners", art: { cls: "cyber", icon: "api", lbl: "~mx-partners" } },
+    ] },
+  ] as Array<{ id: string; label: string; href: string; more: Link; cards: FeatureCard[] }>,
   contact: { label: "Contact us →", href: "#contact" },
   partner: { label: "Partner Portal →", href: "#partner-portal" },
   all: { label: "About SAVIS Group →", href: "#about" },

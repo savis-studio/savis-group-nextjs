@@ -5,6 +5,7 @@ import { VideoDialog } from "@/components/resources/VideoDialog";
 import { Button, Logo } from "@/components/ui";
 import type { FilmId } from "@/data/films";
 import type { ResourceSet } from "@/lib/resources";
+import { CompanyMenu } from "./CompanyMenu";
 import { NavLink as SmartLink } from "./NavLink";
 import { ResourcesMenu } from "./ResourcesMenu";
 import { SearchOverlay } from "./SearchOverlay";
@@ -47,7 +48,7 @@ function Cards({ cards, art, onNavigate }: { cards: FeatureCard[]; art: Record<s
           <span className="sv-mx__body">
             <em>{c.tag}</em>
             <b>{c.title}</b>
-            <i>{c.cta}</i>
+            {c.cta && <i>{c.cta}</i>}
           </span>
         </SmartLink>
       ))}
@@ -214,17 +215,7 @@ export function AppHeader({ pillars, sectors, cardArt, latest, serviceGroups, re
 
               {open === "resources" && <ResourcesMenu sets={resources} onNavigate={close} onFilm={play} />}
 
-              {open === "company" && (
-                <div className="sv-mx__split">
-                  <div className="sv-mx__side">
-                    <span className="sv-mx__k">{companyMenu.heading}</span>
-                    <LinkList links={companyMenu.links} onNavigate={close} />
-                    <SmartLink href={companyMenu.contact.href} className="sv-mx__more" onClick={close}>{companyMenu.contact.label}</SmartLink>
-                    <SmartLink href={companyMenu.partner.href} className="sv-mx__more" onClick={close}>{companyMenu.partner.label}</SmartLink>
-                  </div>
-                  <div><div className="sv-mx__head"><span className="sv-mx__k">Featured</span><SmartLink href={companyMenu.all.href} onClick={close}>{companyMenu.all.label}</SmartLink></div><Cards cards={companyMenu.cards} art={cardArt} onNavigate={close} /></div>
-                </div>
-              )}
+              {open === "company" && <CompanyMenu art={cardArt} onNavigate={close} Cards={Cards} />}
             </div>
           </div>
         )}
