@@ -3,6 +3,7 @@ import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import { INSIGHTS_TAG } from "./cache-tags";
+import { categoryLabel, fileArticle } from "./insight-categories";
 import { articleHtml, getNews as bundledNews, getNewsDetail as bundledDetail, type Cover, type NewsItem } from "./content";
 
 export interface ArticleDetail extends NewsItem {
@@ -43,7 +44,8 @@ const readAll = unstable_cache(
     if (res.docs.length === 0 && (await payload.count({ collection: "insights" })).totalDocs === 0) return null;
     return res.docs.map((d) => ({
       id: d.slug,
-      cat: d.cat,
+      // A card shows the topic, or the category when it has none.
+      cat: d.cat || categoryLabel(d.type),
       type: d.type,
       date: d.dateLabel || (d.publishedAt ? label(d.publishedAt) : ""),
       iso: d.publishedAt ? d.publishedAt.slice(0, 10) : undefined,
@@ -64,7 +66,9 @@ const readAll = unstable_cache(
 const bundled = (): ArticleDetail[] =>
   bundledNews().map((n) => {
     const d = bundledDetail(n.id)!;
-    return { ...d, body: null, html: articleHtml(d.body) };
+    // The bundled data still records the old section and category: file it the way the CMS does.
+    const filed = fileArticle({ type: d.type, cat: d.cat, iso: d.iso, sources: d.sources, topic: (d as { topic?: string }).topic, text: `${d.title} ${d.sum} ${d.tags.join(" ")}` });
+    return { ...d, type: filed.type, cat: filed.cat || categoryLabel(filed.type), body: null, html: articleHtml(d.body) };
   });
 
 /**

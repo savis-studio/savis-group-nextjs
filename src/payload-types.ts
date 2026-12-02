@@ -263,13 +263,13 @@ export interface Insight {
    */
   slug: string;
   /**
-   * The tab of /insights that shows the article.
+   * Where the article is listed on /insights: News, Press Releases, Blog, Regulation & Policy, Case Studies or Tech Bulletins.
    */
-  type: 'insight' | 'news' | 'press';
+  type: 'news' | 'press' | 'insight' | 'regulation' | 'case-study' | 'bulletin';
   /**
-   * In News & Regulation, “Regulation” shows under Regulation & Policy.
+   * The label on the article's card. Its choices follow the Category.
    */
-  cat: string;
+  cat?: string | null;
   publishedAt?: string | null;
   /**
    * Shown on cards when no exact date is known, e.g. “Mar 2026”.

@@ -44,16 +44,17 @@ const NW_SC: Record<string, string> = {
   quantum: "shield", identity: "id", eco: "chip", wallet: "wallet", verify: "face", token: "key", audit: "law", kyc: "face",
   omni: "api", pay: "card", bank: "bank",
 };
-const NW_PR: Record<string, string> = { Award: "mega", Corporate: "border", Event: "gov", Partnership: "api", "Press release": "news", "Case study": "sign" };
+const NW_PR: Record<string, string> = { Award: "mega", Corporate: "border", Event: "gov", Partnership: "api" };
 
 export function newsThumb(n: { id: string; type: string; cat: string; scene?: string | null }): ThumbSpec {
   const icon =
     (n.scene && NW_SC[n.scene]) ||
     (n.type === "press" ? NW_PR[n.cat] || "mega"
-      : n.cat === "Regulation" ? "law"
-      : n.type === "insight" ? (n.cat === "Reference architecture" ? "layers" : n.cat === "Country profile" ? "border" : "bulb")
+      : n.type === "case-study" ? "sign"
+      : n.type === "regulation" ? "law"
+      : n.type === "insight" ? "bulb"
       : "news");
-  const cls = n.type === "press" ? "ai" : n.cat === "Regulation" ? "gov" : n.type === "insight" ? "identity" : "cyber";
+  const cls = n.type === "press" || n.type === "case-study" ? "ai" : n.type === "regulation" ? "gov" : n.type === "insight" ? "identity" : "cyber";
   return { cls, icon, lbl: `~${n.id}`, left: n.cat, plain: true };
 }
 

@@ -38,7 +38,7 @@ const PAGES: Array<[title: string, path: string, summary: string, extra?: string
   ["Cookie policy", "/cookies", "Which cookies we use and why."],
 ];
 
-const KIND: Record<string, string> = { insight: "Insight", news: "News", press: "Press" };
+const KIND: Record<string, string> = { insight: "Insight", news: "News", press: "Press", regulation: "Regulation", "case-study": "Case study", bulletin: "Bulletin" };
 
 /** Builds the whole index from bundled data and the CMS. Kept small: no article bodies. */
 async function build(): Promise<SearchEntry[]> {

@@ -16,10 +16,11 @@ import { fileURLToPath } from "node:url";
 import { getPayload } from "payload";
 import media from "../src/data/mockup/news-media.json" with { type: "json" };
 import news from "../src/data/mockup/news.json" with { type: "json" };
+import { fileArticle } from "../src/lib/insight-categories";
 import { localMedia } from "../src/lib/insight-href";
 import { bodyToLexical, type Report } from "../src/lib/insight-import";
 
-interface Raw { id: string; cat: string; type: string; date: string; iso?: string; title: string; sum: string; scene?: string; tags?: string[]; sources?: Array<{ name: string; url: string }>; body?: string[] }
+interface Raw { id: string; cat: string; topic?: string; type: string; date: string; iso?: string; title: string; sum: string; scene?: string; tags?: string[]; sources?: Array<{ name: string; url: string }>; body?: string[] }
 
 const MEDIA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/data/insight-media");
 /** For each article, [file, caption] pairs: the first is the cover, the rest form a gallery under the text. */
@@ -91,12 +92,14 @@ async function toData(n: Raw) {
     });
   }
 
+  // The data records the old section and category; the CMS files it as Category and Topic.
+  const filed = fileArticle({ ...n, text: `${n.title} ${n.sum} ${(n.tags ?? []).join(" ")}` });
   return {
     title: n.title,
     slug: n.id,
     _status: "published" as const,
-    type: (["insight", "news", "press"].includes(n.type) ? n.type : "insight") as "insight" | "news" | "press",
-    cat: n.cat,
+    type: filed.type as "insight" | "news" | "press" | "regulation" | "case-study" | "bulletin",
+    cat: filed.cat || undefined,
     publishedAt: n.iso ? new Date(n.iso).toISOString() : undefined,
     dateLabel: n.date,
     summary: n.sum,

@@ -7,6 +7,7 @@ import * as migration_20261126_023131_drafts_mcp from './20261126_023131_drafts_
 import * as migration_20261126_093154_insight_cover_media_card from './20261126_093154_insight_cover_media_card';
 import * as migration_20261127_081851_insight_section_no_default from './20261127_081851_insight_section_no_default';
 import * as migration_20261127_101523_reports_and_document_requests from './20261127_101523_reports_and_document_requests';
+import * as migration_20261202_085215_insight_category_topic from './20261202_085215_insight_category_topic';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261127_101523_reports_and_document_requests.up,
     down: migration_20261127_101523_reports_and_document_requests.down,
-    name: '20261127_101523_reports_and_document_requests'
+    name: '20261127_101523_reports_and_document_requests',
+  },
+  {
+    up: migration_20261202_085215_insight_category_topic.up,
+    down: migration_20261202_085215_insight_category_topic.down,
+    name: '20261202_085215_insight_category_topic'
   },
 ];
