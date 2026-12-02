@@ -9,6 +9,8 @@ import { articleHtml, getNews as bundledNews, getNewsDetail as bundledDetail, ty
 export interface ArticleDetail extends NewsItem {
   tags: string[];
   sources: Array<{ name: string; url: string }>;
+  /** ISO date of the last edit in the CMS; none for bundled articles. */
+  modified?: string;
   /** CMS rich text, or null when the article comes from the bundled data. */
   body: SerializedEditorState | null;
   /** Bundled HTML, used only when `body` is null. */
@@ -49,6 +51,7 @@ const readAll = unstable_cache(
       type: d.type,
       date: d.dateLabel || (d.publishedAt ? label(d.publishedAt) : ""),
       iso: d.publishedAt ? d.publishedAt.slice(0, 10) : undefined,
+      modified: d.updatedAt ? d.updatedAt.slice(0, 10) : undefined,
       scene: d.scene,
       cover: toCover(d.cover),
       title: d.title,

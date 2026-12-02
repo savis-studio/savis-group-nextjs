@@ -44,6 +44,7 @@ export const STATIC_ROUTES: SitemapRoute[] = [
   staticRoute("/privacy", true, 0.2),
   staticRoute("/terms", true, 0.2),
   staticRoute("/cookies", true, 0.2),
+  staticRoute("/sitemap", true, 0.2),
 ];
 
 /** Dynamic collections: one entry per record. Flip `ready` with the phase that builds the detail page. */
@@ -58,7 +59,7 @@ export function dynamicRoutes(articles: NewsItem[] = getNews()): SitemapRoute[] 
   add(true, "/use-cases", useCases.map((u) => u.id), 0.6); // Phase 3
   add(true, "/customers", getCases().map((c) => c.id), 0.6); // Phase 4
   for (const n of articles) {
-    out.push({ path: `/insights/${n.id}`, ready: true, lastModified: n.iso, priority: 0.5 }); // Phase 4
+    out.push({ path: `/insights/${n.id}`, ready: true, lastModified: (n as { modified?: string }).modified ?? n.iso, priority: 0.5 }); // Phase 4
   }
   return out;
 }

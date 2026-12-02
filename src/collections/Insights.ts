@@ -17,6 +17,8 @@ const purge = (slug?: string, context?: Record<string, unknown>) => {
     revalidateTag(INSIGHTS_TAG, { expire: 0 });
     revalidatePath("/insights");
     revalidatePath("/");
+    // The feed, the HTML site map and sitemap.xml list every article, so a new or edited one refreshes them too.
+    for (const path of ["/insights/rss.xml", "/sitemap", "/sitemap.xml"]) revalidatePath(path);
     if (slug) revalidatePath(`/insights/${slug}`);
   } catch {
     /* not inside a Next.js request (import script) */

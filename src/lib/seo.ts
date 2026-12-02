@@ -93,13 +93,28 @@ export const breadcrumbLd = (items: BreadcrumbItem[]): Json => ({
   })),
 });
 
-export const articleLd = (a: { title: string; description: string; path: string; published?: string }): Json => ({
+/** Article types that are news reports (News, Regulation & Policy, Tech Bulletins); the rest are plain articles. */
+const NEWS_TYPES = ["news", "regulation", "bulletin"];
+
+export const articleLd = (a: {
+  title: string; description: string; path: string; published?: string;
+  /** Category of the article (the CMS `type`); news kinds get the NewsArticle type. */
+  type?: string;
+  /** ISO date of the last edit. */
+  modified?: string;
+  /** Absolute or site-relative picture. */
+  image?: string;
+  keywords?: string[];
+}): Json => ({
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": a.type && NEWS_TYPES.includes(a.type) ? "NewsArticle" : "Article",
   headline: clip(a.title, 110),
   description: clip(a.description, DESCRIPTION_MAX),
   mainEntityOfPage: absoluteUrl(a.path),
-  ...(a.published ? { datePublished: a.published } : {}),
+  ...(a.published ? { datePublished: a.published, dateModified: a.modified ?? a.published } : {}),
+  ...(a.image ? { image: [absoluteUrl(a.image)] } : {}),
+  ...(a.keywords?.length ? { keywords: a.keywords.join(", ") } : {}),
+  inLanguage: "en",
   author: { "@id": `${SITE_ORIGIN}/#organization` },
   publisher: { "@id": `${SITE_ORIGIN}/#organization` },
 });
