@@ -11,3 +11,6 @@ next-env.d.ts
 /src/data/insight-media/
 # Report pages for `npm run import:reports`: unapproved content, copied to the server only for the import (see DEPLOY.md).
 /src/data/report-import/
+
+# Product films: too big for git, served from this folder (DEPLOY.md)
+/films

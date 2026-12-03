@@ -43,6 +43,8 @@ COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 # Uploaded files live here. docker-compose mounts a volume on this path.
 RUN mkdir -p /app/media && chown node:node /app/media
+# Product films are mounted here (read-only bind mount from ~/savis/films); the folder exists so the app starts without them.
+RUN mkdir -p /app/films && chown node:node /app/films
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \

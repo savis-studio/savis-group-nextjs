@@ -21,11 +21,11 @@ New: `solutions/[pillar]/[group]/page.tsx`; components `JourneyBar, FilmGrid, Gr
 
 ## Not done
 
-1. **Videos**: product films, "Watch video" buttons, ▶ on product chips, "See X in action", "products behind it in short videos". Needs the mp4 and poster files (mockup blobs return 403). Add entries to `PRODUCT_FILMS`; the strip on /solutions then switches from the two company films to product films.
+1. **Videos**: done in code. 114 product films: posters in git (`public/images/video`), mp4 in `films/` (gitignored, 208 MB), served by `/film/<slug>.mp4`; on the VPS they sit in `~/savis/films` (bind mount, see DEPLOY.md, not in `backup.sh`). Left: copy `films/` to the VPS with the rsync command in DEPLOY.md before or after the deploy; keep a source copy outside the VPS; `film-trust.mp4` and `film-pqclab.mp4` are in `films/` but not yet placed on Trust Center / PQC Lab; the home and About films use `films/savis-group-2030.mp4` (old `public/video/savis-story.mp4` is now unused); use-case cards still lack the poster + "Film" badge.
 2. **Not yet compared**: case-study pages, home, services, customers, industries index, use-cases index, About and the other company pages, mobile and tablet widths.
 3. **Group pages**: TrustCA (QTSP eIDAS 2.0) and Quantum PQC Lab banners; product-by-product comparison with the mockup.
-4. **Small gaps**: header "Search Ctrl K" box; product overview card with image; product sticky bar items (Video, FAQ); "uc-mini" flow chips on related use cases; hero scene per use case (the pillar scene is used now).
-5. **Decisions for the user**: keep or drop "All 114 products" on /solutions and the Key features / Implementation / FAQ blocks on product pages (the mockup has neither).
+4. **Small gaps**: done on branch `savis-studio/ui-small-gaps` (Search Ctrl K box, overview card image, sticky bar with Video link, uc-mini chips on related use cases). Left: hero scene per use case (the mockup only has a thumbnail grid in the /use-cases index hero; the pillar scene is used now).
+5. **Decided (2026-12-03)**: the latest mockup keeps Key features, Implementation and FAQ on product pages (its action bar links to Features and FAQ), so they stay. Its "Browse all N products" block is removed at render time, so "All 114 products" is gone from /solutions.
 6. **Release**: commit, PR (check + audit), merge, backup, deploy only when the user says "gộp PR, sao lưu và deploy". Then write the memory note and re-run `npm run audit`.
 
 ## Other open items (older)

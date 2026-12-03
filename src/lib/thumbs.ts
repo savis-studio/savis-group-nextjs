@@ -1,4 +1,5 @@
 /** Which illustration and colour each kind of card gets. Rules ported from the design mockup (NW_*, UC_ICON, CS_TH). */
+import { pillarBySlug } from "./content";
 import { vxArt } from "./vx-art";
 
 export interface ThumbSpec {
@@ -72,7 +73,9 @@ export function useCaseThumb(u: { id: string; name: string; pillar: string }, le
 }
 
 export function productThumb(p: { slug: string; name: string; pillar: string }): ThumbSpec {
-  return { cls: p.pillar, icon: ucIcon(p.slug, p.name, p.pillar), lbl: p.slug };
+  // Products carry the long pillar slug; the colour family and icon rules use the short id.
+  const pillar = pillarBySlug(p.pillar)?.id ?? p.pillar;
+  return { cls: pillar, icon: ucIcon(p.slug, p.name, pillar), lbl: p.slug };
 }
 
 /** Industry cards: icon, caption and palette by sector name. */

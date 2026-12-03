@@ -13,7 +13,7 @@ import { useCaseThumb } from "@/lib/thumbs";
 import { JOURNEY_ICONS } from "@/lib/line-icons";
 import { FilmGrid } from "@/components/solutions/FilmGrid";
 import { GroupIcon } from "@/components/solutions/GroupIcon";
-import { filmOfProduct, filmsOfPillar } from "@/data/films";
+import { filmOfProduct, filmsOfPillar } from "@/lib/films-server";
 import { groupPath } from "@/data/group-paths";
 
 export const dynamicParams = false;

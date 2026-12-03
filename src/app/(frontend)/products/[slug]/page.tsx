@@ -17,6 +17,8 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { groupPath } from "@/data/group-paths";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
+import { filmOfProduct } from "@/lib/films-server";
+import { FilmGrid } from "@/components/solutions/FilmGrid";
 import {
   casesOfProduct, getCaseCategories, getGroup, getProduct, getProductArch, getProductDetail, getProducts, industriesOfProduct,
   pillarOfProduct, productFaq, productsOfGroup, roleTags, useCasesOfProduct,
@@ -59,9 +61,11 @@ export default async function ProductPage({ params }: Props) {
   const inds = industriesOfProduct(p.slug);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
 
+  const film = filmOfProduct(p.slug);
   const links = [
     ...(d ? [{ href: "#features", label: "Features" }] : story ? [{ href: "#overview", label: "Overview" }] : []),
     ...(arch ? [{ href: "#architecture", label: "Architecture" }] : []),
+    ...(film ? [{ href: "#video", label: "Video" }] : []),
     ...(d ? [{ href: "#faq", label: "FAQ" }] : []),
   ];
 
@@ -86,6 +90,7 @@ export default async function ProductPage({ params }: Props) {
     >
       <JsonLd data={softwareLd({ name: p.name, description: p.desc, path })} />
       <JumpBar
+        pills
         title={p.name}
         links={links}
         actions={
@@ -101,6 +106,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="sv-grid">
           <Card title={`What ${p.name} does`}>{story?.lead ?? p.desc} Delivered by SAVIS with consulting, integration and managed operations.</Card>
           <div className="sv-card sv-info">
+            <div className="sv-info__img"><Thumb spec={productThumb(p)} /></div>
             <span className="sv-eyebrow">Product master record</span>
             <div className="sv-info__chips">{roleTags(p).map((t) => <Chip key={t}>{t}</Chip>)}</div>
             <p style={{ margin: 0 }}>Built on SAVIS core technology. Technical datasheet, API and deployment documentation are available on request.</p>
@@ -189,6 +195,13 @@ export default async function ProductPage({ params }: Props) {
               <Button href="/contact" onBand>Request the pack</Button>
             </div>
           </div>
+        </Section>
+      )}
+
+      {film && (
+        <Section id="video">
+          <SectionHead eyebrow="Video" title={`See ${p.name} in action`} />
+          <FilmGrid films={[film]} />
         </Section>
       )}
 

@@ -104,3 +104,13 @@
 @keyframes hl3{0%,100%{opacity:0}30%,70%{opacity:1}}
 .doc3 span{margin-top:auto;font:700 9px var(--body);letter-spacing:.14em;color:#0052FF}
 @media (prefers-reduced-motion:reduce){.s3,.s3 *{animation:none!important}}
+
+/* Sub-page hero: drifting colour glows and a fine grid behind the text (mockup .hx-bg). */
+.sv-hx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sv-hx i{position:absolute;display:block;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
+.sv-hx__a1{width:46vw;height:46vw;left:-12vw;top:-22vw;background:radial-gradient(circle,#0052FF,transparent 65%);animation:hxa 18s ease-in-out infinite}
+.sv-hx__a2{width:40vw;height:40vw;right:-10vw;bottom:-26vw;background:radial-gradient(circle,#00A8E8,transparent 65%);animation:hxa 22s ease-in-out infinite reverse}
+.sv-hx__a3{width:28vw;height:28vw;left:38%;top:20%;background:radial-gradient(circle,#6E45C2,transparent 65%);opacity:.28!important;animation:hxa 26s ease-in-out infinite}
+.sv-hx .sv-hx__grid{inset:0;border-radius:0;filter:none;opacity:.5;mix-blend-mode:normal;background-image:linear-gradient(rgba(111,227,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(111,227,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(80% 90% at 70% 40%,#000,transparent);mask-image:radial-gradient(80% 90% at 70% 40%,#000,transparent)}
+@keyframes hxa{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vw,4vw) scale(1.15)}66%{transform:translate(-4vw,6vw) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.sv-hx i{animation:none!important}}

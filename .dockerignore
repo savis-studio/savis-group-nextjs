@@ -19,3 +19,4 @@ docker-compose.yml
 docker-compose.local.yml
 .dockerignore
 deploy.sh
+films

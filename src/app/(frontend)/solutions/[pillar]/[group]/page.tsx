@@ -5,6 +5,7 @@ import { PageShell } from "@/components/page/PageShell";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
 import { InfoCard, JumpBar, LinkPills, Roadmap } from "@/components/solutions/Blocks";
 import { Button, Card, ProductCard, Section, SectionHead } from "@/components/ui";
+import { filmOfProduct } from "@/lib/films-server";
 import { PILLAR_SCENES } from "@/data/pillar-scenes";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
@@ -83,7 +84,7 @@ export default async function GroupPage({ params }: Props) {
         <SectionHead eyebrow="Products" title={`${products.length} product${products.length === 1 ? "" : "s"} in ${name}`} />
         <div className="sv-grid">
           {products.map((x) => (
-            <ProductCard key={x.slug} thumb={<Thumb spec={productThumb(x)} />} name={x.name} description={x.desc} tags={roleTags(x)} href={`/products/${x.slug}`} />
+            <ProductCard key={x.slug} thumb={<Thumb spec={filmOfProduct(x.slug) ? { ...productThumb(x), left: "▶ Video" } : productThumb(x)} />} name={x.name} description={x.desc} tags={roleTags(x)} href={`/products/${x.slug}`} />
           ))}
         </div>
       </Section>

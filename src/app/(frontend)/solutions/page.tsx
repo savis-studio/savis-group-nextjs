@@ -8,12 +8,12 @@ import { Button, PillarCard, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { FilmGrid } from "@/components/solutions/FilmGrid";
-import { stripFilms } from "@/data/films";
+import { stripFilms } from "@/lib/films-server";
 import { PILLAR_SCENES } from "@/data/pillar-scenes";
 import { XSVC_ICONS } from "@/data/challenge-ui";
 import { CHALLENGES } from "@/data/challenges";
 import {
-  getPillars, getProduct, getProductDetail, getProducts, getUseCase, getUseCases, groupsOfPillar, productsOfGroup,
+  getPillars, getProduct, getProductDetail, getProducts, getUseCase, getUseCases,
 } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { JOURNEY_ICONS } from "@/lib/line-icons";
@@ -73,8 +73,6 @@ function panels(): ChallengePanel[] {
 
 export default function SolutionsPage() {
   const pillars = getPillars();
-  const products = getProducts();
-  const total = products.length;
   return (
     <PageShell
       path={PATH}
@@ -140,26 +138,6 @@ export default function SolutionsPage() {
       <NextSteps />
 
       <Packs />
-
-      <Section id="all-products">
-        <SectionHead eyebrow="Full catalog" title={`All ${total} products, by pillar and group`} />
-        <details className="sv-az">
-          <summary>Browse all {total} products<em>by pillar and group</em></summary>
-          {pillars.map((p) => (
-            <div key={p.id}>
-              <h4><a href={`/solutions/${p.id}`}>{p.n} · {p.name}</a></h4>
-              {groupsOfPillar(p.slug).map((g) => (
-                <div key={g.slug} id={g.slug}>
-                  <p style={{ margin: "10px 0 6px", fontWeight: 600, color: "var(--ink)" }}>{g.name}</p>
-                  <div className="sv-az__list">
-                    {productsOfGroup(g).map((x) => <a key={x.slug} href={`/products/${x.slug}`}>{x.name}</a>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </details>
-      </Section>
     </PageShell>
   );
 }

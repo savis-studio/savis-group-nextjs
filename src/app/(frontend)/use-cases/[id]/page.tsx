@@ -8,11 +8,13 @@ import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/home/CaseCard";
 import { HeroCard } from "@/components/ui/HeroMosaic";
 import { PageShell } from "@/components/page/PageShell";
-import { InfoCard, JumpBar, LinkPills, NextSteps } from "@/components/solutions/Blocks";
+import { InfoCard, JumpBar, LinkPills, NextSteps, UcMini } from "@/components/solutions/Blocks";
 import { Layers, Steps } from "@/components/solutions/Layers";
 import { Button, Card, ProductCard, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
+import { FilmGrid } from "@/components/solutions/FilmGrid";
+import { filmOfProduct } from "@/lib/films-server";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
 import {
   getCase, getCaseCategories, getIndustry, getProduct, getUseCase, getUseCases, pillarById, roleTags,
@@ -39,6 +41,8 @@ export default async function UseCasePage({ params }: Props) {
   const cases = u.cases.flatMap((c) => getCase(c) ?? []);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
   const logical = logicalToArch(u);
+  // The film of the first product in this use case that has one.
+  const film = u.products.map((s) => filmOfProduct(s)).find(Boolean);
   const related = getUseCases().filter((x) => x.pillar === u.pillar && x.id !== u.id).slice(0, 3);
 
   return (
@@ -67,6 +71,7 @@ export default async function UseCasePage({ params }: Props) {
           { href: "#problem", label: "Problem" },
           { href: "#journey", label: "User journey" },
           { href: "#architecture", label: "Architecture" },
+          ...(film ? [{ href: "#video", label: "Video" }] : []),
           { href: "#products", label: "Products" },
         ]}
         actions={<Button href="/contact">Request a demo</Button>}
@@ -106,6 +111,13 @@ export default async function UseCasePage({ params }: Props) {
         {u.system.length ? <ZoneGraph zones={u.system} name={u.name} /> : <Layers layers={u.system} label="System architecture by network zone" />}
       </Section>
 
+      {film && (
+        <Section id="video">
+          <SectionHead eyebrow="Video" title="See it in action" />
+          <FilmGrid films={[film]} />
+        </Section>
+      )}
+
       <Section tone="surface" id="products">
         <SectionHead eyebrow="Products" title="SAVIS products in this use case" />
         <div className="sv-grid">
@@ -128,7 +140,7 @@ export default async function UseCasePage({ params }: Props) {
         <Section tone="surface">
           <SectionHead eyebrow="Related use cases" title={`More in ${pillar?.name ?? "this pillar"}`} />
           <div className="sv-cols3">
-            {related.map((x) => <Card key={x.id} thumb={<Thumb spec={useCaseThumb(x)} />} title={x.name} href={`/use-cases/${x.id}`} cta="See the flow & architecture">{x.tagline}</Card>)}
+            {related.map((x) => <Card key={x.id} thumb={<Thumb spec={useCaseThumb(x)} />} title={x.name} href={`/use-cases/${x.id}`} cta="See the flow & architecture">{x.tagline}<UcMini flow={x.flow} /></Card>)}
           </div>
         </Section>
       )}

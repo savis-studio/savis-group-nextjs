@@ -4,6 +4,7 @@ import { Button, CtaBanner, Hero, Section } from "@/components/ui";
 import type { Crumb } from "@/components/ui/Hero";
 import { journeyFor } from "@/lib/journey-bar";
 import { breadcrumbLd } from "@/lib/seo";
+import { DeferredNetwork } from "@/components/home/Deferred";
 import { JourneyBar } from "./JourneyBar";
 
 export interface PageShellProps {
@@ -20,7 +21,7 @@ export interface PageShellProps {
   /** Shorter text for the visible breadcrumb only; the structured data keeps the label. */
   shortLabel?: string;
   aside?: ReactNode;
-  /** Decoration drawn behind the hero text. */
+  /** Decoration drawn behind the hero text; the drifting glow and node network by default. */
   backdrop?: ReactNode;
   /** Class of the <main> element. */
   className?: string;
@@ -43,7 +44,7 @@ export function PageShell({ path, title, accent, eyebrow, lead, trail = [], labe
   return (
     <main className={className}>
       <JsonLd data={breadcrumbLd([...trail.map((t) => ({ name: t.label, path: t.href })), { name: current, path }])} />
-      <Hero title={title} accent={accent} eyebrow={eyebrow} lead={lead} crumbs={crumbs} aside={aside} backdrop={backdrop}>
+      <Hero title={title} accent={accent} eyebrow={eyebrow} lead={lead} crumbs={crumbs} aside={aside} backdrop={backdrop ?? <><div className="sv-hx" aria-hidden="true"><i className="sv-hx__a1" /><i className="sv-hx__a2" /><i className="sv-hx__a3" /><i className="sv-hx__grid" /></div><DeferredNetwork /></>}>
         {actions}
       </Hero>
       {children}

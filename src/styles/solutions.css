@@ -403,3 +403,7 @@ a.sv-deliver em{font-style:normal;font-size:14px;color:#4F5B75}
 .sv-ucintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .sv-ucintro__lead{margin:10px 0 0;font:500 clamp(18px,1.7vw,22px)/1.55 var(--font-body);color:var(--ink)}
 @media (max-width:900px){.sv-ucintro{grid-template-columns:1fr;gap:24px}}
+.sv-info__img{margin:-4px -4px 4px;border-radius:var(--radius-md);overflow:hidden}
+.sv-ucmini{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;margin-top:10px}
+.sv-ucmini span{padding:3px 8px;border-radius:var(--radius-pill);background:var(--chip);color:var(--chip-ink);font-weight:600}
+.sv-ucmini em{font-style:normal;color:var(--muted)}

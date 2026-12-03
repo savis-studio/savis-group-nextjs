@@ -78,6 +78,20 @@ DATABASE_URL=postgres://... npx payload migrate:create <tên>
 
 `deploy.sh` sẽ chạy migration mới khi phát hành.
 
+## Video sản phẩm
+
+114 video sản phẩm (khoảng 200 MB) **không nằm trong git và không nằm trong image**. Trong repo chỉ có ảnh poster (`public/images/video/<slug>.jpg`). File mp4 ở thư mục `films/` cạnh `docker-compose.yml`, được mount chỉ-đọc vào `/app/films` và phát ở `/film/<slug>.mp4` (route `src/app/(frontend)/film/[file]/route.ts`, có range request để tua). Video nào thiếu file thì tự ẩn khỏi trang, nên có thể chép dần.
+
+Chép lên VPS (từ máy dev, thư mục `films/` có sau khi chạy `python scripts/install-films.py`):
+
+```
+rsync -av --chmod=F644,D755 films/ <vps>:~/savis/films/
+```
+
+Không cần deploy lại: container đọc thẳng thư mục. Nếu thư mục chưa có khi `docker compose up`, Docker tự tạo một thư mục rỗng thuộc root, vẫn đọc được.
+
+**Không được backup**: `backup.sh` chỉ gói database, volume `media` và `.env`. Giữ bản gốc của `films/` ở nơi khác (ổ chia sẻ của nhóm hoặc Drive). Mất VPS thì chép lại từ bản đó.
+
 ## Bài viết và ảnh đi kèm bản phát hành
 
 Bài viết và ảnh nằm trong Payload (database và volume `media`), nên deploy code không tự thêm bài. Khi bản phát hành mang theo bài mới trong `src/data/mockup/news.json`:
