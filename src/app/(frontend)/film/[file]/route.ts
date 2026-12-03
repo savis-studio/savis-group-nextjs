@@ -12,7 +12,8 @@ const NAME = /^[a-z0-9][a-z0-9-]*\.mp4$/;
 const HEADERS = {
   "Content-Type": "video/mp4",
   "Accept-Ranges": "bytes",
-  "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+  // "private": Cloudflare must not cache these files. It answers range requests of a cached object with the whole file, which breaks seeking.
+  "Cache-Control": "private, max-age=86400",
   "X-Content-Type-Options": "nosniff",
 };
 
