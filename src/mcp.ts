@@ -2,7 +2,9 @@ import { mcpPlugin } from "@payloadcms/plugin-mcp";
 import { APIError, type CollectionBeforeChangeHook, type CollectionBeforeOperationHook, type Field, type PayloadRequest } from "payload";
 import { adminOnlyField, isAdmin } from "./access";
 import { auditChange, auditDelete } from "./collections/audit";
+import { z } from "zod";
 import { INSIGHT_SECTIONS } from "./lib/insight-categories";
+import { BODY_BLOCKS, checkBody } from "./lib/mcp-body";
 
 /** True when the request comes from an AI assistant through /api/mcp. */
 export const isMcpRequest = (req: PayloadRequest): boolean =>
@@ -58,13 +60,73 @@ export const keepHtmlBlocks: CollectionBeforeChangeHook = ({ data, originalDoc, 
   return data;
 };
 
+/** Ids that do not exist in a collection, among the ones the assistant sent. */
+async function missingIds(req: PayloadRequest, collection: "media" | "insights", ids: Array<number | string>): Promise<Array<number | string>> {
+  const unique = [...new Set(ids)];
+  if (unique.length === 0) return [];
+  const found = await req.payload.find({ collection, where: { id: { in: unique } }, limit: unique.length, depth: 0, pagination: false, select: {}, req });
+  const have = new Set(found.docs.map((d) => String(d.id)));
+  return unique.filter((id) => !have.has(String(id)));
+}
+
+/**
+ * Checks what an assistant sends before it is saved as a draft: body nodes the article page cannot show, headings other
+ * than h2 and h3, links that are not http, mailto or tel, tables without rows, and images or articles that do not exist.
+ * People in the admin panel are not affected: the editor already limits them.
+ */
+export const checkBodyForMcp: CollectionBeforeChangeHook = async ({ data, req }) => {
+  if (!isMcpRequest(req)) return data;
+  const problems: string[] = [];
+  const mediaIds: Array<number | string> = [];
+  const articleIds: Array<number | string> = [];
+  if (data.body !== undefined && data.body !== null && typeof data.body === "object") {
+    const found = checkBody(data.body);
+    problems.push(...found.problems);
+    mediaIds.push(...found.mediaIds);
+    articleIds.push(...found.articleIds);
+  }
+  const cover = data.cover;
+  if (cover !== undefined && cover !== null && cover !== "") mediaIds.push(typeof cover === "object" ? (cover as { id: number | string }).id : (cover as number | string));
+  for (const id of await missingIds(req, "media", mediaIds)) problems.push(`Media ${id} does not exist (use findMedia to get a valid id)`);
+  for (const id of await missingIds(req, "insights", articleIds)) problems.push(`Article ${id} does not exist (internal links need an article id)`);
+  if (problems.length) throw new APIError(`The article was not saved. Fix and send it again: ${problems.join("; ")}`, 400, undefined, true);
+  return data;
+};
+
+/** Lists images in the Media library, so an assistant can use an existing one instead of guessing an id. */
+const findMediaTool = {
+  name: "findMedia",
+  description: "Search the website's Media library (images and PDFs) by file name or alt text, newest first. Returns id, alt, file name, public url and size. Use the id for an article's cover or for an image or gallery photo in the body. Only images that are already in the library can be used.",
+  parameters: {
+    search: z.string().max(100).optional().describe("Part of the file name or alt text. Leave empty to list the newest files."),
+    limit: z.number().int().min(1).max(20).optional().describe("How many files to return (default 10, at most 20)."),
+  },
+  handler: async (args: Record<string, unknown>, req: PayloadRequest) => {
+    const search = typeof args.search === "string" ? args.search.trim() : "";
+    const limit = typeof args.limit === "number" ? Math.min(20, Math.max(1, Math.floor(args.limit))) : 10;
+    const found = await req.payload.find({
+      collection: "media",
+      where: search ? { or: [{ filename: { contains: search } }, { alt: { contains: search } }] } : {},
+      sort: "-createdAt",
+      limit,
+      depth: 0,
+      req,
+    });
+    const files = found.docs.map((d) => ({ id: d.id, alt: d.alt, filename: d.filename, url: d.url, mimeType: d.mimeType, width: d.width ?? null, height: d.height ?? null }));
+    return { content: [{ type: "text" as const, text: JSON.stringify({ total: found.totalDocs, files }) }] };
+  },
+};
+
 const ARTICLES = [
   "SAVIS website articles (research, regulatory news, press), written in English and shown at /insights/<slug>.",
   "Everything saved here is a draft: a person reviews and publishes it in the admin panel. Deleting is not possible.",
   "Required: title; type (the article's Category on the website); summary (about 150 characters). cat is its Topic: required for news and press, left empty for the other categories.",
   `Allowed values: ${INSIGHT_SECTIONS.map((s) => `type ${s.value} (${s.label}) ${s.topics.length ? `with cat ${s.topics.join(" | ")}` : "with no cat"}`).join("; ")}.`,
   "slug (lowercase letters, digits and single hyphens, unique): send an empty string to have it made from the title.",
-  "body is Lexical JSON: paragraph, heading (h2 or h3), list and link nodes; links use linkType custom.",
+  'body is Lexical JSON: { "root": { "type": "root", "children": [...] } }. Allowed nodes: paragraph, heading (tag h2 or h3 only: never h1), list (listType bullet or number) with listitem, quote, text, linebreak, horizontalrule, link, upload and block. Nothing else is accepted.',
+  'link: { "type": "link", "fields": { "linkType": "custom", "url": "https://...", "newTab": true }, "children": [text nodes] }; url must start with https://, http://, mailto:, tel:, / or #. To link another article use { "linkType": "internal", "doc": { "relationTo": "insights", "value": <article id> } }.',
+  'image in the body: { "type": "upload", "relationTo": "media", "value": <Media id> }. cover is a Media id. Only images already in the library can be used: call findMedia to get an id; never invent one.',
+  `block: { "type": "block", "version": 2, "fields": { "id": "<any unique string>", "blockType": "<name>", ... } }. blockType is one of ${BODY_BLOCKS.filter((b) => b !== "htmlBlock" && b !== "diagramHtml").join(", ")}. Fields: keyPoint and note: text. steps: items [{ title, text, tag }]. chips: items [{ text }]. stats: items [{ value, label }]. table: label, head [{ text }], rows [{ cells: [{ text }] }] (every row needs cells). gallery: photos [{ image: <Media id>, caption }]. Use few blocks; plain paragraphs, headings and lists are usually enough.`,
   "htmlBlock and diagramHtml blocks are for people only: never add or edit one; when updating, send existing ones back unchanged.",
   "Never invent facts, figures, quotes or sources. Pass draft: true when finding, to see unpublished changes.",
 ].join(" ");
@@ -72,11 +134,13 @@ const ARTICLES = [
 /**
  * MCP server at /api/mcp. Nothing can be reached until an administrator creates an API key.
  *
- * The plugin builds each tool's input schema with TypeScript's JavaScript API. Keep `typescript` below version 7 (which
- * has no such API): otherwise create and update silently accept no article fields at all.
+ * The plugin builds each tool's input schema with TypeScript's JavaScript API (`transpileModule`). Keep `typescript` below
+ * version 7, which has no such API: otherwise create and update silently accept no article fields at all.
+ * `npm run check` fails when that API is missing.
  */
 export const savisMcp = mcpPlugin({
   collections: { insights: { description: ARTICLES, enabled: { find: true, create: true, update: true } } },
+  mcp: { tools: [findMediaTool] },
   // Only administrators issue keys, and they choose which account a key acts as.
   overrideApiKeyCollection: (collection) => ({
     ...collection,

@@ -115,3 +115,20 @@ eq("card text is never Markdown", [...new Set(card.body.map((b) => b.type))], ["
 eq("card names the section", (card.body[2] as any).inlines[0].text, "News · Digital government · AI (a@b.c)");
 eq("card opens the admin", card.actions[0].url, "https://savis-group.com/admin/collections/insights/1");
 eq("webhook must be https", [teamsWebhook("https://x.example/hook?sig=1"), teamsWebhook("http://x.example/hook"), teamsWebhook("nonsense"), teamsWebhook("")], ["https://x.example/hook?sig=1", undefined, undefined, undefined]);
+
+// MCP: the schema tool needs the TypeScript JS API, and an assistant's article body is checked
+import * as tsApi from "typescript";
+import { checkBody } from "../src/lib/mcp-body";
+eq("TypeScript has the API the MCP plugin uses (stay below 7)", typeof tsApi.transpileModule, "function");
+const T = (text: string) => ({ type: "text", text });
+const P = (...c: unknown[]) => ({ type: "paragraph", children: c });
+const root = (...c: unknown[]) => ({ root: { type: "root", children: c } });
+eq("a plain body passes", checkBody(root(P(T("Hello")), { type: "heading", tag: "h2", children: [T("Title")] }, { type: "list", listType: "bullet", children: [{ type: "listitem", children: [T("a")] }] })).problems, []);
+eq("h1 is refused", checkBody(root({ type: "heading", tag: "h1", children: [T("Title")] })).problems.length, 1);
+eq("unknown node and block", checkBody(root({ type: "table", children: [] }, { type: "block", fields: { blockType: "video" } })).problems.length, 2);
+eq("javascript link is refused", checkBody(root(P({ type: "link", fields: { linkType: "custom", url: "javascript:alert(1)" }, children: [T("x")] }))).problems.length, 1);
+eq("safe links pass", checkBody(root(P({ type: "link", fields: { linkType: "custom", url: "https://a.example" }, children: [T("x")] }, { type: "link", fields: { linkType: "custom", url: "/insights/x" }, children: [T("y")] }))).problems, []);
+eq("table without rows or cells", checkBody(root({ type: "block", fields: { blockType: "table", rows: [] } }, { type: "block", fields: { blockType: "table", rows: [{ cells: [] }] } })).problems.length, 2);
+const imgs = checkBody(root({ type: "upload", relationTo: "media", value: 7 }, { type: "block", fields: { blockType: "gallery", photos: [{ image: 9 }, { image: { id: 11 } }] } }));
+eq("image ids are collected for the lookup", [imgs.problems, imgs.mediaIds], [[], [7, 9, 11]]);
+eq("body without a root", checkBody({ children: [] }).problems.length, 1);
