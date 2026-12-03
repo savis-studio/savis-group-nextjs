@@ -4,6 +4,7 @@ import { PageShell } from "@/components/page/PageShell";
 import { InfoCard } from "@/components/solutions/Blocks";
 import { Button, Card, CtaBanner, Section, SectionHead } from "@/components/ui";
 import company from "@/data/mockup/company.json";
+import { MEMBER_LOGO, MEMBER_URL, PARTNER_LOGO, TECH_PARTNER_GROUPS } from "@/data/partner-logos";
 import { SALES_EMAIL } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
 });
 
-const APPLY = `mailto:${SALES_EMAIL}?subject=Partner%20program`;
+const APPLY = "/contact";
 const BENEFITS = [
   "Sales and pre-sales training",
   "Technical certification and sandbox access",
@@ -47,15 +48,35 @@ export default function PartnersPage() {
       <Section tone="surface">
         <SectionHead eyebrow="Technology partners" title="Global technology partners, focused on digital trust" />
         <p style={{ margin: "0 0 var(--space-30)", color: "var(--muted)" }}>Grouped by SAVIS solution area.</p>
-        <div className="sv-cols3">
-          {(company.techPartners as Array<[string, string[]]>).map(([area, names]) => <InfoCard key={area} label={area} chips={names} />)}
+        <div className="sv-pl">
+          {TECH_PARTNER_GROUPS.map(([area, names]) => (
+            <div key={area}>
+              <span className="sv-eyebrow">{area}</span>
+              <div className="sv-pl__grid">
+                {names.map((n, i) => PARTNER_LOGO[n]
+                  ? <span key={n + i} className="sv-pl__tile" title={n}><img src={PARTNER_LOGO[n]} alt={n} loading="lazy" /></span>
+                  : <span key={n + i} className="sv-pl__tile sv-pl__txt">{n}</span>)}
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
 
       <Section>
         <SectionHead eyebrow="Memberships" title="Standards bodies and industry associations" />
-        <div className="sv-grid">
-          {(company.memberships as Array<[string, string]>).map(([n, d]) => <Card key={n} title={n}>{d}</Card>)}
+        <div className="sv-mw">
+          {(company.memberships as Array<[string, string]>).map(([n, d]) => {
+            const body = (
+              <>
+                {MEMBER_LOGO[n] && <img src={MEMBER_LOGO[n]} alt="" loading="lazy" />}
+                <b>{n}</b><span>{d}</span>
+                {MEMBER_URL[n] && <i className="sv-mw__go">Visit site ↗</i>}
+              </>
+            );
+            return MEMBER_URL[n]
+              ? <a key={n} className="sv-mw__t" href={MEMBER_URL[n]} target="_blank" rel="noopener noreferrer">{body}</a>
+              : <div key={n} className="sv-mw__t">{body}</div>;
+          })}
         </div>
       </Section>
 

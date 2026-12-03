@@ -4,8 +4,8 @@ import { InfoCard, JumpBar, LinkPills, NextSteps } from "@/components/solutions/
 import { Button, Card, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import {
-  LEADERS, MEMBER_COMPANIES, MILESTONES, MISSION, NAME_MEANING, RESEARCH_LABS, SECTORS_SERVED, SIGNATURE,
-  STORY_ERAS, STORY_INTRO, STRATEGY_DIRECTIONS, TRACK_RECORD, VALUES,
+  GLANCE_STATS, LEADERS, MEMBER_COMPANIES, MILESTONES, MISSION, NAME_MEANING, RESEARCH_LABS, SECTORS_SERVED, SIGNATURE,
+  STORY_ERAS, STORY_INTRO, STRATEGY_DIRECTIONS, TRACK_RECORD, VALUES, VISION_2030,
 } from "@/data/company-pages";
 import company from "@/data/mockup/company.json";
 import { buildMetadata } from "@/lib/seo";
@@ -61,15 +61,30 @@ export default function AboutPage() {
       />
 
       <Section id="glance">
-        <SectionHead eyebrow="SAVIS Group at a glance" title="A track record built on national programs" />
-        <p style={{ margin: "0 0 var(--space-30)", maxWidth: 760, color: "var(--muted)" }}>
-          More than 700 engineers, technology specialists, professors, PhDs and researchers work across our member companies and research labs, in Vietnam and Southeast Asia, Asia-Pacific, the Middle East, Africa and the Americas.
-        </p>
-        <div className="sv-cols3">{TRACK_RECORD.map(([t, d]) => <Card key={t} title={t}>{d}</Card>)}</div>
-        <div className="sv-cols3" style={{ marginTop: "var(--space-30)" }}>
-          <InfoCard label="Member companies" items={MEMBER_COMPANIES} />
-          <InfoCard label="Research labs" items={RESEARCH_LABS} />
-          <InfoCard label="Sectors served" chips={SECTORS_SERVED} />
+        <div className="sv-gl__head">
+          <div>
+            <span className="sv-eyebrow sv-eyebrow--rule">SAVIS Group at a glance</span>
+            <h2>22+ years. <em>200+ international partners.</em> 5,000+ customers.</h2>
+          </div>
+          <p>SAVIS Group is a technology group founded in Vietnam in 2004. From headquarters and offices on four continents, more than 700 engineers, technology specialists, professors, PhDs and researchers work across our member companies and research labs - delivering national-grade projects for central banks, ministries, cities, banks and enterprises in Vietnam and Southeast Asia.</p>
+        </div>
+        <div className="sv-gl__stats">
+          {GLANCE_STATS.map(([n, sfx, t]) => <div key={t} className="sv-gl__stat"><b>{n}{sfx && <small>{sfx}</small>}</b><span>{t}</span></div>)}
+        </div>
+        <div className="sv-gl__grid">
+          <div className="sv-card sv-info">
+            <h3 style={{ margin: 0 }}>A track record built on national programs</h3>
+            <p style={{ margin: 0, color: "var(--muted)" }}>More than 22 years delivering projects where reliability and security are not optional.</p>
+            <ul className="sv-gl__sig">{TRACK_RECORD.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
+          </div>
+          <div className="sv-card sv-info">
+            <h3 style={{ margin: 0 }}>One group, many specialists</h3>
+            <p style={{ margin: 0, color: "var(--muted)" }}>Member companies and research labs that design, build and run the technology.</p>
+            <h4 className="sv-gl__h">Member companies</h4><ul className="sv-gl__tags">{MEMBER_COMPANIES.map((x) => <li key={x}>{x}</li>)}</ul>
+            <h4 className="sv-gl__h">Research labs</h4><ul className="sv-gl__tags sv-gl__tags--lab">{RESEARCH_LABS.map((x) => <li key={x}>{x}</li>)}</ul>
+            <h4 className="sv-gl__h">Sectors served</h4><ul className="sv-gl__tags">{SECTORS_SERVED.map((x) => <li key={x}>{x}</li>)}</ul>
+            <p style={{ margin: 0, color: "var(--muted)", fontSize: 13 }}>Vietnam · Southeast Asia · Asia-Pacific, the Middle East, Africa and the Americas</p>
+          </div>
         </div>
       </Section>
 
@@ -92,6 +107,17 @@ export default function AboutPage() {
         <div style={{ marginTop: "var(--space-30)" }}>
           <InfoCard label="Values" items={VALUES.map(([t, d]) => `${t} - ${d}`)} />
         </div>
+      </Section>
+
+      <Section className="sv-vis30" id="vision">
+        <div className="sv-vis30__head">
+          <span className="sv-eyebrow">Vision 2030</span>
+          <h2>{VISION_2030.title}</h2>
+          <p>{VISION_2030.text}</p>
+        </div>
+        <ol className="sv-vis30__arc">
+          {VISION_2030.steps.map(([k, t, d], i) => <li key={t} style={{ ["--i" as string]: i }}><span>{k}</span><b>{t}</b><p>{d}</p></li>)}
+        </ol>
       </Section>
 
       <Section id="strategy">

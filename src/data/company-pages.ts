@@ -91,7 +91,28 @@ export const TRACK_RECORD: Pair[] = [
   ["Central bank modernization", "World Bank-funded program to modernize Vietnam’s central bank, the State Bank of Vietnam."],
   ["Banking & financial services in Vietnam", "Core trust, security and transaction systems for banks and financial institutions."],
   ["ICT for government and major cities", "ICT programs for the Ministry of Information and Communications and Vietnam’s largest cities."],
+  ["Nearly 1,000 ICT projects", "Delivered over more than 20 years across Vietnam and Southeast Asia."],
 ];
+
+export const GLANCE_STATS: Array<[string, string, string]> = [
+  ["2004", "", "Founded in Vietnam"],
+  ["22", "+", "years of national-grade ICT and digital trust"],
+  ["10", "", "offices and headquarters on four continents"],
+  ["700", "+", "engineers, experts, professors, PhDs and researchers"],
+  ["~1,000", "", "ICT projects delivered over 20+ years"],
+];
+
+export const VISION_2030 = {
+  title: "From the nation’s root of trust to the quantum era.",
+  text: "By 2030, SAVIS will be the global digital trust company that nations and enterprises rely on - taking two decades of national-grade experience, from the national PKI we have deployed since 2006 to digital identity, qualified trust services and secure payments, into AI security and quantum-safe technology for markets on every continent.",
+  steps: [
+    ["2006", "Root of trust", "National PKI and root CAs that anchor a country’s digital signatures."],
+    ["2019", "Qualified trust", "TrustCA QTSP, remote signing and mobile PKI - signatures on any phone."],
+    ["Identity", "Secure identity", "Digital ID, national eID, biometrics and eKYC that people use every day."],
+    ["Transactions", "Secure payment & government", "Open finance, transaction security, the SuperApp platform and the Digital Integration Platform."],
+    ["2030", "AI security & quantum-safe", "Post-quantum cryptography, deepfake-resistant identity and AI-driven security operations."],
+  ] as Array<[string, string, string]>,
+};
 
 export const MEMBER_COMPANIES = ["SAVIS Technology", "SAVIS Global", "SAVIS Digital", "SAVIS Semiconductor Inc", "Media-X Group"];
 export const RESEARCH_LABS = ["AIoT Lab", "Quantum Lab"];

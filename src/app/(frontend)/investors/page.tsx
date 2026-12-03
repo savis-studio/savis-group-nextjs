@@ -75,7 +75,7 @@ export default function InvestorsPage() {
       </Section>
 
       <Section>
-        <CtaBanner title="Investor materials" action={<Button href={IR} onBand>Request investor materials</Button>}>
+        <CtaBanner title="Request access" action={<Button href={IR} onBand>Request investor materials</Button>}>
           Company presentations, financial information and data-room access are shared with qualified investors under a non-disclosure agreement. Investor Relations: {INVESTOR_EMAIL}
         </CtaBanner>
         <p style={{ marginTop: "var(--space-30)", color: "var(--muted)", fontSize: 14, maxWidth: 820 }}>

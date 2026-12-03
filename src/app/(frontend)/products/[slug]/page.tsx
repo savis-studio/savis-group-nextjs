@@ -28,6 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ title: p.name, description: p.detail?.lead ?? d?.sum ?? p.desc, path: `/products/${p.slug}` });
 }
 
+const DEPLOYMENT: Array<[string, string]> = [
+  ["On-premises", "Installed in your data center, under your control."],
+  ["Private cloud", "Deployed in your cloud tenancy or a national cloud."],
+  ["Managed service", "Operated 24/7 by SAVIS under agreed SLAs."],
+  ["Integration", "APIs, SDKs and connectors for your core systems."],
+];
+
 export default async function ProductPage({ params }: Props) {
   const p = getProduct((await params).slug);
   if (!p) notFound();
@@ -167,7 +174,7 @@ export default async function ProductPage({ params }: Props) {
 
       {ucs.length > 0 && (
         <Section tone="surface">
-          <SectionHead eyebrow="Applied in" title="Use cases with this product" />
+          <SectionHead eyebrow="Use cases" title="Applied in" />
           <div className="sv-cols3">
             {ucs.map((u) => (
               <Card key={u.id} thumb={<Thumb spec={useCaseThumb(u)} />} title={u.name} href={`/use-cases/${u.id}`} cta="See how it works">{u.tagline}</Card>
@@ -185,16 +192,24 @@ export default async function ProductPage({ params }: Props) {
         </Section>
       )}
 
+      <Section tone="surface" id="deployment">
+        <SectionHead eyebrow="Deployment & delivery" title="Run it your way" />
+        <div className="sv-cols4">
+          {DEPLOYMENT.map(([t, d]) => <Card key={t} title={t}>{d}</Card>)}
+        </div>
+        <p style={{ margin: "var(--space-18) 0 0", color: "var(--muted)", fontSize: 13 }}>Deployment models are confirmed for each product during solution design.</p>
+      </Section>
+
       {inds.length > 0 && (
-        <Section tone="surface">
-          <SectionHead eyebrow="Industries" title={`Where ${p.name} is used`} />
+        <Section>
+          <SectionHead eyebrow="Industries" title="Used in" />
           <LinkPills>{inds.map((i) => <SmartLink key={i.id} href={`/industries/${i.id}`}>{i.name}</SmartLink>)}</LinkPills>
         </Section>
       )}
 
       {related.length > 0 && (
-        <Section>
-          <SectionHead eyebrow="Related products" title={group ? `More in ${group.name}` : "Related products"} />
+        <Section tone="surface">
+          <SectionHead eyebrow={group ? group.name : "Related products"} title="Related products" />
           <div className="sv-grid">
             {related.map((x) => (
               <ProductCard key={x.slug} thumb={<Thumb spec={productThumb(x)} />} name={x.name} description={x.desc} tags={roleTags(x)} href={`/products/${x.slug}`} />
