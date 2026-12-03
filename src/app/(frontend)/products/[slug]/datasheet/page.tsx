@@ -1,3 +1,4 @@
+import { groupPath } from "@/data/group-paths";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
@@ -41,7 +42,7 @@ export default async function DatasheetPage({ params }: Props) {
       <JsonLd data={breadcrumbLd([
         { name: "Solutions & Products", path: "/solutions" },
         ...(pillar ? [{ name: pillar.name, path: `/solutions/${pillar.id}` }] : []),
-        ...(pillar && group ? [{ name: group.name, path: `/solutions/${pillar.id}#${group.slug}` }] : []),
+        ...(pillar && group ? [{ name: group.name, path: groupPath(group.slug) }] : []),
         { name: p.name, path: product },
         { name: "Datasheet", path: `${product}/datasheet` },
       ])} />

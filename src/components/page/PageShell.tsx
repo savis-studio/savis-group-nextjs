@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button, CtaBanner, Hero, Section } from "@/components/ui";
 import type { Crumb } from "@/components/ui/Hero";
+import { journeyFor } from "@/lib/journey-bar";
 import { breadcrumbLd } from "@/lib/seo";
+import { JourneyBar } from "./JourneyBar";
 
 export interface PageShellProps {
   /** Path of this page, used for the last breadcrumb in structured data. */
@@ -26,6 +28,8 @@ export interface PageShellProps {
   actions?: ReactNode;
   /** Closing "Talk to an expert" banner. On by default. */
   cta?: boolean;
+  /** Hide the "Your next step" bar. */
+  journey?: false;
   children?: ReactNode;
 }
 
@@ -33,7 +37,7 @@ export interface PageShellProps {
  * Frame for every sub-page: hero with visible breadcrumb, breadcrumb structured data, the page body and the closing CTA.
  * Compose the body from Section / SectionHead; alternate default and surface tones down the page.
  */
-export function PageShell({ path, title, accent, eyebrow, lead, trail = [], label, shortLabel, aside, backdrop, className, actions, cta = true, children }: PageShellProps) {
+export function PageShell({ path, title, accent, eyebrow, lead, trail = [], label, shortLabel, aside, backdrop, className, actions, cta = true, journey, children }: PageShellProps) {
   const current = label ?? (typeof title === "string" ? title : "");
   const crumbs: Crumb[] = [{ label: "Home", href: "/" }, ...trail, { label: shortLabel ?? current }];
   return (
@@ -50,6 +54,7 @@ export function PageShell({ path, title, accent, eyebrow, lead, trail = [], labe
           </CtaBanner>
         </Section>
       )}
+      {journey !== false && (() => { const j = journeyFor(path); return j ? <JourneyBar spec={j} /> : null; })()}
     </main>
   );
 }

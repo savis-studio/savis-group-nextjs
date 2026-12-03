@@ -1,3 +1,5 @@
+import { groupPath } from "@/data/group-paths";
+
 /** Mockup hash route → real URL. See docs/ROUTES.md. Unknown hashes fall back to "/". */
 
 const ALIASES: Record<string, string> = {
@@ -58,7 +60,7 @@ export function hashToPath(href: string): string {
   if (key === "" || key === "home" || key === "who") return "/";
   if (SAME.has(key)) return `/${key}`;
   if (NESTED[key]) return NESTED[key];
-  if (key.startsWith("grp-")) return `/solutions#${key.slice(4)}`;
+  if (key.startsWith("grp-")) return groupPath(key.slice(4));
   for (const [prefix, base, suffix = ""] of PREFIXES) {
     if (key.startsWith(prefix)) return `${base}${key.slice(prefix.length)}${suffix}`;
   }

@@ -27,3 +27,17 @@ export const FILMS: Record<FilmId, Film> = {
     label: "SAVIS Services: Assess, design, deploy and operate",
   },
 };
+
+/** A product film: shown on its pillar page and next to the product. Add an entry when the video file is in public/video. */
+export interface ProductFilm extends Film {
+  /** Pillar id (identity, cyber, gov, finance, ai). */
+  pillar: string;
+  /** Product the film is about; its chip on the pillar page gets a play mark. */
+  product?: string;
+}
+export const PRODUCT_FILMS: ProductFilm[] = [];
+export const filmsOfPillar = (pillar: string) => PRODUCT_FILMS.filter((f) => f.pillar === pillar);
+export const filmOfProduct = (slug: string) => PRODUCT_FILMS.find((f) => f.product === slug);
+
+/** Films shown in the "Watch" strip of the solutions page: product films when there are any, otherwise the company films. */
+export const stripFilms = (): Film[] => (PRODUCT_FILMS.length ? PRODUCT_FILMS : [FILMS.brand, FILMS.services]);

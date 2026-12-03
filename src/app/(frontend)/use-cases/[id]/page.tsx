@@ -1,3 +1,8 @@
+import { ArchGraph } from "@/components/datasheet/ArchGraph";
+import { UxDemo } from "@/components/solutions/UxDemo";
+import { ZoneGraph } from "@/components/solutions/ZoneGraph";
+import { PILLAR_SCENES } from "@/data/pillar-scenes";
+import { logicalToArch } from "@/lib/uc-arch";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/home/CaseCard";
@@ -33,6 +38,7 @@ export default async function UseCasePage({ params }: Props) {
   const inds = u.industries.flatMap((i) => getIndustry(i) ?? []);
   const cases = u.cases.flatMap((c) => getCase(c) ?? []);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
+  const logical = logicalToArch(u);
   const related = getUseCases().filter((x) => x.pillar === u.pillar && x.id !== u.id).slice(0, 3);
 
   return (
@@ -40,7 +46,7 @@ export default async function UseCasePage({ params }: Props) {
       path={`/use-cases/${u.id}`}
       eyebrow={pillar ? `Use case · Pillar ${pillar.n}` : "Use case"}
       title={u.name}
-      aside={<HeroCard spec={useCaseThumb(u)} />}
+      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PILLAR_SCENES[u.pillar] ?? "" }} />}
       lead={u.tagline}
       trail={[
         { label: "Solutions & Products", href: "/solutions" },
@@ -67,34 +73,41 @@ export default async function UseCasePage({ params }: Props) {
       />
 
       <Section id="problem">
-        <div className="sv-grid">
-          <InfoCard label="The problem" items={[u.problem]} />
-          <InfoCard label="Outcomes" items={u.benefits} />
-        </div>
-        {inds.length > 0 && (
-          <div style={{ marginTop: "var(--space-30)" }}>
-            <p style={{ margin: "0 0 10px", color: "var(--muted)" }}>Industries</p>
-            <LinkPills>{inds.map((i) => <SmartLink key={i.id} href={`/industries/${i.id}`}>{i.name}</SmartLink>)}</LinkPills>
+        <div className="sv-ucintro">
+          <div>
+            <span className="sv-eyebrow">The problem</span>
+            <p className="sv-ucintro__lead">{u.problem}</p>
           </div>
-        )}
+          <div className="sv-card sv-info">
+            <span className="sv-eyebrow">Outcomes</span>
+            <ul className="sv-ticks">{u.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
+            {inds.length > 0 && (
+              <>
+                <span className="sv-eyebrow" style={{ marginTop: 8 }}>Industries</span>
+                <LinkPills>{inds.map((i) => <SmartLink key={i.id} href={`/industries/${i.id}`}>{i.name}</SmartLink>)}</LinkPills>
+              </>
+            )}
+          </div>
+        </div>
       </Section>
 
       <Section tone="surface" id="journey">
         <SectionHead eyebrow="User journey · UI/UX flow" title="What the user sees, step by step" />
-        <Steps steps={u.flow} />
+        <UxDemo steps={u.flow as never} desktop={u.ui !== "mobile"} />
       </Section>
 
       <Section id="architecture">
         <SectionHead eyebrow="Logical architecture" title="How the pieces fit" />
-        <Layers layers={u.logical} label="Logical architecture" />
-        <div style={{ marginTop: "var(--space-40)" }}>
-          <SectionHead eyebrow="System architecture" title="Where it runs" />
-          <Layers layers={u.system} label="System architecture by network zone" />
-        </div>
+        {logical ? <ArchGraph arch={logical} name={u.name.length > 30 ? u.name.slice(0, 28) + "…" : u.name} /> : <Layers layers={u.logical} label="Logical architecture" />}
+      </Section>
+
+      <Section id="system">
+        <SectionHead eyebrow="System architecture" title="Where it runs" />
+        {u.system.length ? <ZoneGraph zones={u.system} name={u.name} /> : <Layers layers={u.system} label="System architecture by network zone" />}
       </Section>
 
       <Section tone="surface" id="products">
-        <SectionHead eyebrow="Products behind it" title="What powers this use case" />
+        <SectionHead eyebrow="Products" title="SAVIS products in this use case" />
         <div className="sv-grid">
           {products.map((p) => (
             <ProductCard key={p.slug} thumb={<Thumb spec={productThumb(p)} />} name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`} />
@@ -104,7 +117,7 @@ export default async function UseCasePage({ params }: Props) {
 
       {cases.length > 0 && (
         <Section>
-          <SectionHead eyebrow="Customers" title="Proven in production" />
+          <SectionHead eyebrow="Proven in production" title="Case studies" />
           <div className="sv-cols3">
             {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
           </div>
@@ -113,14 +126,13 @@ export default async function UseCasePage({ params }: Props) {
 
       {related.length > 0 && (
         <Section tone="surface">
-          <SectionHead eyebrow="Related" title="More in this pillar" />
+          <SectionHead eyebrow="Related use cases" title={`More in ${pillar?.name ?? "this pillar"}`} />
           <div className="sv-cols3">
-            {related.map((x) => <Card key={x.id} thumb={<Thumb spec={useCaseThumb(x)} />} title={x.name} href={`/use-cases/${x.id}`} cta="See how it works">{x.tagline}</Card>)}
+            {related.map((x) => <Card key={x.id} thumb={<Thumb spec={useCaseThumb(x)} />} title={x.name} href={`/use-cases/${x.id}`} cta="See the flow & architecture">{x.tagline}</Card>)}
           </div>
         </Section>
       )}
 
-      <NextSteps />
     </PageShell>
   );
 }

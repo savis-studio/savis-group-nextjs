@@ -4,11 +4,18 @@ import { CaseCard } from "@/components/home/CaseCard";
 import { HeroCard } from "@/components/ui/HeroMosaic";
 import { PageShell } from "@/components/page/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Architecture } from "@/components/solutions/Architecture";
+import { ArchGraph } from "@/components/datasheet/ArchGraph";
+import { BankIntegration } from "@/components/solutions/BankIntegration";
+import { HeroDevice, heroDeviceOf } from "@/components/solutions/HeroDevice";
+import { ProductVisual } from "@/components/solutions/ProductVisual";
+import { UxDemo } from "@/components/solutions/UxDemo";
+import { BANK_PAGES } from "@/data/bank-pages";
+import { PRODUCT_TABLES } from "@/data/product-tables";
 import { Faq, FeatureGrid, InfoCard, JumpBar, LinkPills, Roadmap } from "@/components/solutions/Blocks";
 import { Button, Card, Chip, DataTable, KeyValueList, ProductCard, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
+import { groupPath } from "@/data/group-paths";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
 import {
   casesOfProduct, getCaseCategories, getGroup, getProduct, getProductArch, getProductDetail, getProducts, industriesOfProduct,
@@ -44,6 +51,8 @@ export default async function ProductPage({ params }: Props) {
   const d = getProductDetail(p.slug);
   const arch = getProductArch(p.slug);
   const story = p.detail;
+  const tables = story?.tables ?? PRODUCT_TABLES[p.slug];
+  const demoUc = useCasesOfProduct(p.slug)[0];
   const related = group ? productsOfGroup(group).filter((x) => x.slug !== p.slug).slice(0, 6) : [];
   const ucs = useCasesOfProduct(p.slug).slice(0, 6);
   const cases = casesOfProduct(p.slug).slice(0, 3);
@@ -61,12 +70,12 @@ export default async function ProductPage({ params }: Props) {
       path={path}
       eyebrow={pillar && group ? `${pillar.n} · ${group.name}` : undefined}
       title={p.name}
-      aside={<HeroCard spec={productThumb(p)} />}
+      aside={heroDeviceOf(p.slug) ? <HeroDevice slug={p.slug} /> : <HeroCard spec={productThumb(p)} />}
       lead={p.desc}
       trail={[
         { label: "Solutions & Products", href: "/solutions" },
         ...(pillar ? [{ label: pillar.name, href: `/solutions/${pillar.id}` }] : []),
-        ...(pillar && group ? [{ label: group.name, href: `/solutions/${pillar.id}#${group.slug}` }] : []),
+        ...(pillar && group ? [{ label: group.name, href: groupPath(group.slug) }] : []),
       ]}
       actions={
         <>
@@ -101,10 +110,11 @@ export default async function ProductPage({ params }: Props) {
 
       </Section>
 
-      {story?.blocks && story.blocks.length > 0 && (
+      {((story?.blocks && story.blocks.length > 0) || story?.visual || tables) && story && (
         <Section tone="surface">
           <SectionHead eyebrow="Product details" title={story.lead} />
-          <div className="sv-cols3 sv-pdet">
+          {story.visual && <ProductVisual kind={story.visual} />}
+          {story.blocks && story.blocks.length > 0 && <div className="sv-cols3 sv-pdet">
             {story.blocks.map(([title, items], i) => {
               const base = productThumb(p);
               const label = title.replace(/^\d+\s*·\s*/, "");
@@ -114,8 +124,8 @@ export default async function ProductPage({ params }: Props) {
                 </Card>
               );
             })}
-          </div>
-          {story.tables?.map((t, i) => t.columns && t.rows ? (
+          </div>}
+          {tables?.map((t, i) => t.columns && t.rows ? (
             <div key={i} style={{ marginTop: "var(--space-30)" }}>
               {t.title && <h3 style={{ margin: "0 0 12px", fontSize: 20 }}>{t.title}</h3>}
               <DataTable caption={t.title} columns={t.columns} rows={t.rows} />
@@ -144,7 +154,18 @@ export default async function ProductPage({ params }: Props) {
       {arch && (
         <Section id="architecture">
           <SectionHead eyebrow="Architecture" title={`How ${p.name} works in your environment`} />
-          <Architecture arch={arch} name={p.name.replace(/^SAVIS /, "")} />
+          <ArchGraph arch={arch} name={p.name.replace(/^SAVIS /, "")} />
+        </Section>
+      )}
+
+      {BANK_PAGES[p.slug] && <BankIntegration current={p.slug} name={BANK_PAGES[p.slug]} />}
+
+      {demoUc && (
+        <Section tone="surface" id="how-it-works">
+          <SectionHead eyebrow="How it works" title={demoUc.name}>
+            <SmartLink href={`/use-cases/${demoUc.id}`} className="sv-more">Full use case &amp; system architecture →</SmartLink>
+          </SectionHead>
+          <UxDemo steps={demoUc.flow as never} desktop={demoUc.ui !== "mobile"} />
         </Section>
       )}
 
@@ -189,15 +210,6 @@ export default async function ProductPage({ params }: Props) {
         </Section>
       )}
 
-      {cases.length > 0 && (
-        <Section>
-          <SectionHead eyebrow="Used in" title="Proven in production" />
-          <div className="sv-cols3">
-            {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
-          </div>
-        </Section>
-      )}
-
       <Section tone="surface" id="deployment">
         <SectionHead eyebrow="Deployment & delivery" title="Run it your way" />
         <div className="sv-cols4">
@@ -205,6 +217,15 @@ export default async function ProductPage({ params }: Props) {
         </div>
         <p style={{ margin: "var(--space-18) 0 0", color: "var(--muted)", fontSize: 13 }}>Deployment models are confirmed for each product during solution design.</p>
       </Section>
+
+      {cases.length > 0 && (
+        <Section>
+          <SectionHead eyebrow="Proven in production" title="Case studies" />
+          <div className="sv-cols3">
+            {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
+          </div>
+        </Section>
+      )}
 
       {inds.length > 0 && (
         <Section>
