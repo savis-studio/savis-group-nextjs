@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
+import { groupPath } from "@/data/group-paths";
 import { NavLink as SmartLink } from "./NavLink";
 import { solutionsMenu, type Link } from "./nav-data";
 
@@ -53,7 +54,7 @@ export function SolutionsMenu({ pillars, sectors, reportLinks, onNavigate }: { p
     ? pillars.map((p) => ({
         id: p.id,
         name: p.short,
-        links: p.groups.map((g) => ({ label: g.name, href: `/solutions/${p.id}#${g.slug}` })),
+        links: p.groups.map((g) => ({ label: g.name, href: groupPath(g.slug) })),
         overview: { label: `${p.short} overview →`, href: `#pillar-${p.id}` },
       }))
     : sectors.map((s) => ({ id: s.name, name: s.name, links: s.industries.map((i) => ({ label: i.name, href: `#ind-${i.id}` })) }));

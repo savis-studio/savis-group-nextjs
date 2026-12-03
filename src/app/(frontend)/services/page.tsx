@@ -5,6 +5,7 @@ import { FilmSection } from "@/components/home/FilmSection";
 import { DeferredNetwork } from "@/components/home/Deferred";
 import { PageShell } from "@/components/page/PageShell";
 import { Offerings } from "@/components/services/Offerings";
+import { Packs } from "@/components/solutions/Packs";
 import { JumpBar, NextSteps } from "@/components/solutions/Blocks";
 import { Journey } from "@/components/solutions/Journey";
 import { Button, Section, SectionHead } from "@/components/ui";
@@ -165,6 +166,8 @@ export default function ServicesPage() {
           ))}
         </ul>
       </Section>
+
+      <Packs />
 
       <NextSteps />
     </PageShell>

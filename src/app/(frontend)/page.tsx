@@ -42,7 +42,7 @@ const FEATURED_NEWS: Array<[id: string, tone: string]> = [
 ];
 
 /** The SAVIS Group story film. Set to null to hide the film section. */
-const BRAND_FILM: { src: string; poster?: string; caption: string } | null = { src: "/video/savis-story.mp4", poster: "/images/company/film-poster.jpg", caption: "SAVIS Group: our history, vision, growth and global reach" };
+const BRAND_FILM: { src: string; poster?: string; caption: string } | null = { src: "/film/savis-group-2030.mp4", poster: "/images/company/film-group-2030.jpg", caption: "SAVIS Group 2030: our history, vision, growth and global reach" };
 
 export default async function Home() {
   const articles = await getArticles();

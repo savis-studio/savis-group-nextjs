@@ -1,4 +1,5 @@
 import { getCases, getNews, getPillars, type NewsItem } from "./content";
+import { GROUP_PILLAR } from "@/data/group-paths";
 import products from "@/data/mockup/products.json";
 import useCases from "@/data/mockup/use-cases.json";
 import industries from "@/data/mockup/industries.json";
@@ -54,6 +55,7 @@ export function dynamicRoutes(articles: NewsItem[] = getNews()): SitemapRoute[] 
     for (const id of ids) out.push({ path: `${base}/${id}`, ready, priority });
   };
   add(true, "/solutions", getPillars().map((p) => p.id), 0.8); // Phase 3a
+  for (const [g, p] of Object.entries(GROUP_PILLAR)) out.push({ path: `/solutions/${p}/${g}`, ready: true, priority: 0.7 });
   add(true, "/products", products.map((p) => p.slug), 0.7); // Phase 3
   add(true, "/industries", industries.items.map((i) => i.id), 0.7); // Phase 3
   add(true, "/use-cases", useCases.map((u) => u.id), 0.6); // Phase 3

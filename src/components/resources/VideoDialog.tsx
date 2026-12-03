@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { FILMS, type FilmId } from "@/data/films";
+import { FILMS, type Film, type FilmId } from "@/data/films";
+
+const pick = (f: FilmId | Film): Film => (typeof f === "string" ? FILMS[f] : f);
 
 /** A video in a window over the page. Escape, the close button or a click outside close it. */
-export function VideoDialog({ film, onClose }: { film: FilmId | null; onClose: () => void }) {
+export function VideoDialog({ film, onClose }: { film: FilmId | Film | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (film && ref.current && !ref.current.open) ref.current.showModal();
   }, [film]);
 
   if (!film) return null;
-  const { src, poster, label } = FILMS[film];
+  const { src, poster, label } = pick(film);
   const close = () => ref.current?.close();
 
   return (
@@ -28,7 +30,7 @@ export function VideoDialog({ film, onClose }: { film: FilmId | null; onClose: (
 }
 
 /** A button that opens one of the videos. Its content is the card or label to show. */
-export function VideoButton({ film, className, children }: { film: FilmId; className?: string; children: ReactNode }) {
+export function VideoButton({ film, className, children }: { film: FilmId | Film; className?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <>

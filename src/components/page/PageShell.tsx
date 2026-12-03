@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button, CtaBanner, Hero, Section } from "@/components/ui";
 import type { Crumb } from "@/components/ui/Hero";
+import { journeyFor } from "@/lib/journey-bar";
 import { breadcrumbLd } from "@/lib/seo";
+import { DeferredNetwork } from "@/components/home/Deferred";
+import { JourneyBar } from "./JourneyBar";
 
 export interface PageShellProps {
   /** Path of this page, used for the last breadcrumb in structured data. */
@@ -18,7 +21,7 @@ export interface PageShellProps {
   /** Shorter text for the visible breadcrumb only; the structured data keeps the label. */
   shortLabel?: string;
   aside?: ReactNode;
-  /** Decoration drawn behind the hero text. */
+  /** Decoration drawn behind the hero text; the drifting glow and node network by default. */
   backdrop?: ReactNode;
   /** Class of the <main> element. */
   className?: string;
@@ -26,6 +29,8 @@ export interface PageShellProps {
   actions?: ReactNode;
   /** Closing "Talk to an expert" banner. On by default. */
   cta?: boolean;
+  /** Hide the "Your next step" bar. */
+  journey?: false;
   children?: ReactNode;
 }
 
@@ -33,13 +38,13 @@ export interface PageShellProps {
  * Frame for every sub-page: hero with visible breadcrumb, breadcrumb structured data, the page body and the closing CTA.
  * Compose the body from Section / SectionHead; alternate default and surface tones down the page.
  */
-export function PageShell({ path, title, accent, eyebrow, lead, trail = [], label, shortLabel, aside, backdrop, className, actions, cta = true, children }: PageShellProps) {
+export function PageShell({ path, title, accent, eyebrow, lead, trail = [], label, shortLabel, aside, backdrop, className, actions, cta = true, journey, children }: PageShellProps) {
   const current = label ?? (typeof title === "string" ? title : "");
   const crumbs: Crumb[] = [{ label: "Home", href: "/" }, ...trail, { label: shortLabel ?? current }];
   return (
     <main className={className}>
       <JsonLd data={breadcrumbLd([...trail.map((t) => ({ name: t.label, path: t.href })), { name: current, path }])} />
-      <Hero title={title} accent={accent} eyebrow={eyebrow} lead={lead} crumbs={crumbs} aside={aside} backdrop={backdrop}>
+      <Hero title={title} accent={accent} eyebrow={eyebrow} lead={lead} crumbs={crumbs} aside={aside} backdrop={backdrop ?? <><div className="sv-hx" aria-hidden="true"><i className="sv-hx__a1" /><i className="sv-hx__a2" /><i className="sv-hx__a3" /><i className="sv-hx__grid" /></div><DeferredNetwork /></>}>
         {actions}
       </Hero>
       {children}
@@ -50,6 +55,7 @@ export function PageShell({ path, title, accent, eyebrow, lead, trail = [], labe
           </CtaBanner>
         </Section>
       )}
+      {journey !== false && (() => { const j = journeyFor(path); return j ? <JourneyBar spec={j} /> : null; })()}
     </main>
   );
 }

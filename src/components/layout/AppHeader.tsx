@@ -165,6 +165,8 @@ export function AppHeader({ pillars, sectors, cardArt, latest, serviceGroups, re
           <div className="sv-header__actions">
             <button type="button" className="sv-search" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title={`Search (${mac ? "⌘" : "Ctrl"} K)`} onClick={() => { cancel(); setSearching(true); setOpen(null); setDrawer(false); }}>
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+              <span className="sv-search__t">Search</span>
+              <kbd className="sv-search__k" aria-hidden="true">{mac ? "⌘ K" : "Ctrl K"}</kbd>
             </button>
             <Button href="/contact">Contact us</Button>
             <button type="button" className="sv-icon-btn" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={drawer} aria-controls="sv-drawer" onClick={() => { setDrawer(true); setOpen(null); }}>

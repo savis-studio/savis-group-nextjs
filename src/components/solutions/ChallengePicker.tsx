@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { CHALLENGE_ICONS, SERVICE_CHIPS } from "@/data/challenge-ui";
 
 export interface ChallengePanel {
   id: string;
@@ -44,11 +45,14 @@ export function ChallengePicker({ panels }: { panels: ChallengePanel[] }) {
               if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); move(i, -1); }
             }}
           >
+            <span className="sv-chal__ico" aria-hidden="true">
+              {CHALLENGE_ICONS[i] && <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: CHALLENGE_ICONS[i] }} />}
+            </span>
             {p.title}
           </button>
         ))}
       </div>
-      {panels.map((p) => (
+      {panels.map((p, pi) => (
         <div key={p.id} className="sv-chal__panel" role="tabpanel" id={`chal-p-${p.id}`} aria-labelledby={`chal-t-${p.id}`} hidden={p.id !== active}>
           <div>
             <span className="sv-chal__k">The challenge</span>
@@ -75,6 +79,19 @@ export function ChallengePicker({ panels }: { panels: ChallengePanel[] }) {
                 </div>
               </div>
             ))}
+            {SERVICE_CHIPS[pi] && (
+              <>
+                <span className="sv-chal__k" style={{ marginTop: 14 }}>Services that deliver it</span>
+                <div className="sv-chal__svc">
+                  {SERVICE_CHIPS[pi].map((c) => (
+                    <SmartLink key={c.name} href="/services#pro">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: c.svg }} />
+                      <span><b>{c.name}</b><em>Professional Services</em></span>
+                    </SmartLink>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
       ))}

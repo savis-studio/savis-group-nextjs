@@ -10,6 +10,8 @@ import {
 import company from "@/data/mockup/company.json";
 import { buildMetadata } from "@/lib/seo";
 import { DeferredGlobe } from "@/components/home/Deferred";
+import { FilmSection } from "@/components/home/FilmSection";
+import { FILMS } from "@/data/films";
 import { getOffices } from "@/lib/content";
 
 const PATH = "/about";
@@ -50,6 +52,7 @@ export default function AboutPage() {
     >
       <JumpBar
         links={[
+          { href: "#film", label: "Video" },
           { href: "#story", label: "Our story" },
           { href: "#strategy", label: "Global strategy 2026–2030" },
           { href: "#name", label: "Our name" },
@@ -87,6 +90,13 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
+
+      <section className="sv-section sv-home__film" id="film">
+        <div className="sv-wrap">
+          <SectionHead eyebrow="SAVIS in motion" title="Watch the SAVIS Group video" />
+          <FilmSection src={FILMS.brand.src} poster={FILMS.brand.poster} caption={FILMS.brand.label} />
+        </div>
+      </section>
 
       <Section tone="surface" id="story">
         <SectionHead eyebrow="Our story" title="From the nation’s root of trust to a global digital trust company" />

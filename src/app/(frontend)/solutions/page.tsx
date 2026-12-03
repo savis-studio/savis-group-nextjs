@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { NextSteps } from "@/components/solutions/Blocks";
 import { ChallengePicker, type ChallengePanel } from "@/components/solutions/ChallengePicker";
+import { Packs } from "@/components/solutions/Packs";
 import { Journey } from "@/components/solutions/Journey";
 import { Button, PillarCard, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
+import { FilmGrid } from "@/components/solutions/FilmGrid";
+import { stripFilms } from "@/lib/films-server";
+import { PILLAR_SCENES } from "@/data/pillar-scenes";
+import { XSVC_ICONS } from "@/data/challenge-ui";
 import { CHALLENGES } from "@/data/challenges";
 import {
-  getPillars, getProduct, getProductDetail, getProducts, getUseCase, getUseCases, groupsOfPillar, productsOfGroup,
+  getPillars, getProduct, getProductDetail, getProducts, getUseCase, getUseCases,
 } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { JOURNEY_ICONS } from "@/lib/line-icons";
@@ -68,15 +73,12 @@ function panels(): ChallengePanel[] {
 
 export default function SolutionsPage() {
   const pillars = getPillars();
-  const products = getProducts();
-  const total = products.length;
   return (
     <PageShell
       path={PATH}
       eyebrow="Solutions & Products"
       title="Digital trust, from identity to payments."
       label="Solutions & Products"
-      lead={`${total} products in five solution pillars - designed, delivered and operated by SAVIS. Start with your challenge; we’ll show you the products, the demo and the people behind them.`}
       actions={
         <>
           <Button href="#challenges" onBand>Find your challenge ↓</Button>
@@ -105,7 +107,7 @@ export default function SolutionsPage() {
           {pillars.map((p) => (
             <PillarCard
               key={p.id}
-              art={<Thumb spec={{ cls: p.id, icon: PILLAR_ICON[p.id] ?? "shield", lbl: `~sol-${p.id}` }} />}
+              art={<span className="sp-pl-v" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PILLAR_SCENES[p.id] ?? "" }} />}
               number={p.n}
               title={p.name}
               href={`/solutions/${p.id}`}
@@ -114,36 +116,28 @@ export default function SolutionsPage() {
             </PillarCard>
           ))}
         </div>
-        <div className="sv-deliver">
-          <div>
+        <SmartLink href="/services" className="sv-deliver">
+          <span className="sv-deliver__ic" aria-hidden="true">
+            {XSVC_ICONS.map((x, i) => <svg key={i} viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: x }} />)}
+          </span>
+          <span>
             <b>Need a team to deliver it?</b>
-            <span>Services · From assessment to 24/7 operations, by the team that makes the technology.</span>
-          </div>
-          <SmartLink href="/services">Explore services →</SmartLink>
-        </div>
+            <em>Services · Advise, build and operate - from regulation and readiness to 24/7 operations.</em>
+          </span>
+          <span className="sv-deliver__go">Explore services →</span>
+        </SmartLink>
       </Section>
 
-      <Section id="all-products">
-        <SectionHead eyebrow="Full catalog" title={`All ${total} products, by pillar and group`} />
-        <details className="sv-az">
-          <summary>Browse all {total} products<em>by pillar and group</em></summary>
-          {pillars.map((p) => (
-            <div key={p.id}>
-              <h4><a href={`/solutions/${p.id}`}>{p.n} · {p.name}</a></h4>
-              {groupsOfPillar(p.slug).map((g) => (
-                <div key={g.slug} id={g.slug}>
-                  <p style={{ margin: "10px 0 6px", fontWeight: 600, color: "var(--ink)" }}>{g.name}</p>
-                  <div className="sv-az__list">
-                    {productsOfGroup(g).map((x) => <a key={x.slug} href={`/products/${x.slug}`}>{x.name}</a>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </details>
+      <Section id="films">
+        <SectionHead eyebrow="Watch" title="Each product, explained on video">
+          <span className="sv-more" style={{ color: "var(--muted)" }}>Tap to play</span>
+        </SectionHead>
+        <FilmGrid films={stripFilms()} strip />
       </Section>
 
       <NextSteps />
+
+      <Packs />
     </PageShell>
   );
 }

@@ -1,3 +1,4 @@
+import { groupPath } from "@/data/group-paths";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page/PageShell";
@@ -43,7 +44,7 @@ export default async function SitemapPage() {
   const pillars = getPillars();
   const solutions: Entry[] = [["All solutions", "/solutions"], ...pillars.flatMap((p): Entry[] => [
     [p.name, `/solutions/${p.id}`],
-    ...groupsOfPillar(p.slug).map((g): Entry => [`${p.name}: ${g.name}`, `/solutions#${g.slug}`]),
+    ...groupsOfPillar(p.slug).map((g): Entry => [`${p.name}: ${g.name}`, groupPath(g.slug)]),
   ])];
   const datasheets: Entry[] = getDetailSlugs().flatMap((slug) => getProduct(slug) ?? []).map((p): Entry => [`${p.name} datasheet`, `/products/${p.slug}/datasheet`]);
   const insights = INSIGHT_GROUPS.map((group) => ({

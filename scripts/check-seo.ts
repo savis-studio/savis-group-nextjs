@@ -46,7 +46,7 @@ eq("modified defaults to published", (articleLd({ title: "t", description: "d", 
 const cases: Array<[string, string]> = [
   ["#home", "/"], ["#solutions", "/solutions"], ["#p-trustpass", "/products/trustpass"], ["#ds-econtract", "/products/econtract/datasheet"],
   ["#case-neac-national-pki", "/customers/neac-national-pki"], ["#uc-zero-trust", "/use-cases/zero-trust"], ["#ind-bfsi", "/industries/bfsi"],
-  ["#news-asocio-smart-city-2026", "/insights/asocio-smart-city-2026"], ["#pillar-gov", "/solutions/gov"], ["#grp-zero-trust", "/solutions#zero-trust"],
+  ["#news-asocio-smart-city-2026", "/insights/asocio-smart-city-2026"], ["#pillar-gov", "/solutions/gov"], ["#grp-zero-trust", "/solutions/cyber/zero-trust"],
   ["#pqc-lab", "/innovation/pqc-lab"], ["#culture", "/about/culture"], ["#partners", "/partners"], ["#partner-portal", "/partners"],
   ["#p-smart-ekyc", "/products/trustonboard"], ["#ds-digital-id-mobile", "/products/national-eid-trust/datasheet"],
   ["#services-advise", "/services#professional"], ["#developers", "/services/developers"], ["#resources-blog", "/insights#insights"], ["#resources", "/resources"], ["#resources-datasheets", "/resources/datasheets"], ["#resources-reports", "/resources/reports"], ["#resources-unknown", "/resources"], ["#tech-bulletins", "/insights#bulletins"], ["#services-pro", "/services#professional"], ["#report-nd-case-2026", "/insights"], ["#use-cases-matrix", "/use-cases#matrix"], ["/already/a/path", "/already/a/path"], ["mailto:a@b.c", "mailto:a@b.c"],
@@ -132,3 +132,11 @@ eq("table without rows or cells", checkBody(root({ type: "block", fields: { bloc
 const imgs = checkBody(root({ type: "upload", relationTo: "media", value: 7 }, { type: "block", fields: { blockType: "gallery", photos: [{ image: 9 }, { image: { id: 11 } }] } }));
 eq("image ids are collected for the lookup", [imgs.problems, imgs.mediaIds], [[], [7, 9, 11]]);
 eq("body without a root", checkBody({ children: [] }).problems.length, 1);
+
+// Group pages: every group has a pillar page to live under, and the mockup hash maps to it.
+import { GROUP_PILLAR, groupPath } from "../src/data/group-paths";
+import { getGroups, pillarBySlug } from "../src/lib/content";
+eq("every group sits under the right pillar", getGroups().filter((g) => GROUP_PILLAR[g.slug] !== pillarBySlug(g.pillar)?.id).map((g) => g.slug), []);
+eq("group count matches the map", Object.keys(GROUP_PILLAR).length, getGroups().length);
+eq("#grp- hash goes to the group page", hashToPath("#grp-biometrics"), "/solutions/identity/biometrics");
+eq("group path", groupPath("quantum-safe"), "/solutions/cyber/quantum-safe");

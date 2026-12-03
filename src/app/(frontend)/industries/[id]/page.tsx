@@ -12,6 +12,8 @@ import { industryThumb, productThumb, useCaseThumb } from "@/lib/thumbs";
 import {
   casesOfIndustry, getCaseCategories, getIndustries, getIndustry, getProduct, pillarById, roleTags, useCasesOfIndustry,
 } from "@/lib/content";
+import { Packs } from "@/components/solutions/Packs";
+import { clusterOfIndustry } from "@/data/packs";
 import { hashToPath } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 
@@ -133,7 +135,8 @@ export default async function IndustryPage({ params }: Props) {
         </Section>
       )}
 
-      <NextSteps />
+      {clusterOfIndustry(ind.id) && <Packs fixed={clusterOfIndustry(ind.id)!} />}
+
     </PageShell>
   );
 }
