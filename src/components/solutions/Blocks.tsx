@@ -82,11 +82,11 @@ export function Faq({ items }: { items: Array<[question: string, answer: string]
 /** First steps of a use case flow as small chips joined by arrows. */
 export function UcMini({ flow }: { flow: Array<[string, string, string]> }) {
   return (
-    <div className="sv-ucmini" aria-label="Flow">
+    <span className="sv-ucmini" aria-label="Flow">
       {flow.slice(0, 4).map((s, i) => (
         <Fragment key={s[1] + i}>{i > 0 && <em aria-hidden="true">→</em>}<span>{s[1]}</span></Fragment>
       ))}
-    </div>
+    </span>
   );
 }
 
