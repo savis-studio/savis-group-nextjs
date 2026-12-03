@@ -6,6 +6,12 @@ import { CULTURE_HOW, CULTURE_LIFE, CULTURE_STORIES, NAME_MEANING } from "@/data
 import { buildMetadata } from "@/lib/seo";
 
 const PATH = "/about/culture";
+const MOMENTS: Array<[string, string]> = [
+  ["anniversary", "SAVIS Group 22nd anniversary celebration"],
+  ["life-awards-egov-team", "S-Awards: outstanding project team, e-Government and Digital TV"],
+  ["culture", "Celebrating the women of SAVIS"],
+  ["life-product-session", "A product working session at SAVIS"],
+];
 
 export const metadata: Metadata = buildMetadata({
   title: "Culture: life at SAVIS",
@@ -48,6 +54,18 @@ export default function CulturePage() {
               <h3 style={{ margin: 0 }}>{title}</h3>
               <p style={{ margin: 0, color: "var(--muted)" }}>{text}</p>
             </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHead eyebrow="Life at SAVIS" title="Moments with the S-ers" />
+        <div className="sv-ph">
+          {MOMENTS.map(([f, cap]) => (
+            <figure key={f}>
+              <img src={`/images/company/${f}.jpg`} alt={cap} loading="lazy" />
+              <figcaption>{cap}</figcaption>
+            </figure>
           ))}
         </div>
       </Section>

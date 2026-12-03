@@ -5,11 +5,12 @@ import { InfoCard, JumpBar } from "@/components/solutions/Blocks";
 import { Button, Card, DataTable, KeyValueList, Section, SectionHead } from "@/components/ui";
 import { OPEN_STANDARDS, SECURITY_PRACTICES, TRUST_CERTS, TRUST_FEATURED } from "@/data/company-pages-2";
 import company from "@/data/mockup/company.json";
-import { SALES_EMAIL } from "@/lib/site";
+import { MEMBER_LOGO, MEMBER_URL } from "@/data/partner-logos";
+import { REGULATORY_ROWS } from "@/data/regulatory";
 import { buildMetadata } from "@/lib/seo";
 
 const PATH = "/trust-center";
-const DOCS = `mailto:${SALES_EMAIL}?subject=Compliance%20documents`;
+const DOCS = "/contact";
 
 export const metadata: Metadata = buildMetadata({
   title: "Trust Center",
@@ -32,6 +33,7 @@ export default function TrustCenterPage() {
       <JumpBar
         links={[
           { href: "#certifications", label: "Certifications" },
+          { href: "#regulatory", label: "Regulatory coverage" },
           { href: "#memberships", label: "Memberships" },
           { href: "#practices", label: "Security practices" },
           { href: "#standards", label: "Open standards" },
@@ -54,14 +56,40 @@ export default function TrustCenterPage() {
         </div>
       </Section>
 
-      <Section tone="surface" id="memberships">
+      <Section tone="surface" id="regulatory">
+        <SectionHead eyebrow="Regulatory coverage" title="Built for the rules in every market we serve" />
+        <p style={{ maxWidth: 820, margin: "0 0 var(--space-18)", color: "var(--muted)" }}>
+          SAVIS solutions are designed to help customers meet the standards and regulations that apply where our offices and customers operate. Compliance of a full system always depends on its complete implementation, processes and infrastructure.
+        </p>
+        <DataTable
+          caption="Standards and regulations by market"
+          columns={["Market", "Standards and regulations"]}
+          rows={REGULATORY_ROWS.map((r) => [
+            <>{r.market}{r.region && <><br /><small style={{ fontWeight: 500, color: "var(--muted)" }}>{r.region}</small></>}</>,
+            r.standards,
+          ])}
+        />
+      </Section>
+
+      <Section id="memberships">
         <SectionHead eyebrow="Memberships" title="Standards bodies and associations" />
-        <div className="sv-grid">
-          {(company.memberships as Array<[string, string]>).map(([n, d]) => <Card key={n} title={n}>{d}</Card>)}
+        <div className="sv-mw">
+          {(company.memberships as Array<[string, string]>).map(([n, d]) => {
+            const body = (
+              <>
+                {MEMBER_LOGO[n] && <img src={MEMBER_LOGO[n]} alt="" loading="lazy" />}
+                <b>{n}</b><span>{d}</span>
+                {MEMBER_URL[n] && <i className="sv-mw__go">Visit site ↗</i>}
+              </>
+            );
+            return MEMBER_URL[n]
+              ? <a key={n} className="sv-mw__t" href={MEMBER_URL[n]} target="_blank" rel="noopener noreferrer">{body}</a>
+              : <div key={n} className="sv-mw__t">{body}</div>;
+          })}
         </div>
       </Section>
 
-      <Section id="practices">
+      <Section tone="surface" id="practices">
         <SectionHead eyebrow="Security practices" title="Built in, not bolted on" />
         <div className="sv-grid">
           <InfoCard label="How we operate" items={SECURITY_PRACTICES} />
@@ -76,7 +104,7 @@ export default function TrustCenterPage() {
         </div>
       </Section>
 
-      <Section tone="surface" id="standards">
+      <Section id="standards">
         <SectionHead eyebrow="Open standards" title="The whole portfolio is built on open standards - no vendor lock-in" />
         <DataTable
           caption="Standards and protocols by layer, with the SAVIS products that implement them"

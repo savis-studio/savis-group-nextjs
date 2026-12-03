@@ -46,7 +46,7 @@ export default async function PillarPage({ params }: Props) {
       actions={
         <>
           <Button href="/contact" onBand>Talk to a Solution Expert</Button>
-          <Button href="#products" variant="ghost" onBand>View Related Products</Button>
+          <Button href="/solutions" variant="ghost" onBand>View Related Products</Button>
         </>
       }
       cta={false}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/home/CaseCard";
 import { PageShell } from "@/components/page/PageShell";
+import { BankIntegration } from "@/components/solutions/BankIntegration";
 import { JumpBar, LinkPills, NextSteps } from "@/components/solutions/Blocks";
 import { Button, Card, ProductCard, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -11,6 +12,7 @@ import { industryThumb, productThumb, useCaseThumb } from "@/lib/thumbs";
 import {
   casesOfIndustry, getCaseCategories, getIndustries, getIndustry, getProduct, pillarById, roleTags, useCasesOfIndustry,
 } from "@/lib/content";
+import { hashToPath } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -25,6 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const FEATURED = 6;
+const shortName = (n: string) => n.split(",")[0];
+// Hand-picked "key solutions" per sector; other sectors show their first three recommended products.
+const FOCUS: Record<string, Array<{ title: string; desc?: string; href: string; thumb: string; cta: string }>> = {
+  bfsi: [
+    { title: "Digital Banking Platform", href: "/products/digital-banking-platform", thumb: "digital-banking-platform", cta: "See the product" },
+    { title: "Secure Payment", desc: "Protect every payment end to end: transaction signing with dynamic linking, 3-D Secure 2.0, tokenization and Payment HSM.", href: hashToPath("#grp-payment-security"), thumb: "3d-secure", cta: "See the solutions" },
+    { title: "SCA FIDO2 & Passkey", desc: "Strong customer authentication without passwords or OTPs: FIDO2 passkeys and device-bound keys with biometrics to approve logins and payments.", href: "/products/passwordless", thumb: "passwordless", cta: "See the product" },
+  ],
+};
 
 export default async function IndustryPage({ params }: Props) {
   const ind = getIndustry((await params).id);
@@ -32,11 +43,15 @@ export default async function IndustryPage({ params }: Props) {
   const products = ind.picks.flatMap((s) => getProduct(s) ?? []);
   const featured = products.slice(0, FEATURED);
   const ucs = useCasesOfIndustry(ind.id);
-  const cases = casesOfIndustry(ind.id).slice(0, 3);
+  const cases = casesOfIndustry(ind.id).slice(0, 6);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
   const pillars = ind.pillars.flatMap((p) => pillarById(p) ?? []);
+  const short = shortName(ind.name);
+  const focus = (FOCUS[ind.id] ?? featured.slice(0, 3).map((p) => ({ title: p.name, desc: p.desc, href: `/products/${p.slug}`, thumb: p.slug, cta: "See the product" })))
+    .flatMap((f) => { const p = getProduct(f.thumb); return p ? [{ ...f, desc: f.desc ?? p.desc, p }] : []; });
 
   const links = [
+    ...(focus.length > 1 ? [{ href: "#key-solutions", label: "Key solutions" }] : []),
     { href: "#products", label: "Products" },
     ...(ucs.length ? [{ href: "#use-cases", label: "Use cases" }] : []),
     ...(cases.length ? [{ href: "#customers", label: "Customers" }] : []),
@@ -53,15 +68,24 @@ export default async function IndustryPage({ params }: Props) {
       actions={
         <>
           <Button href="/contact" onBand>Discuss Your Project</Button>
-          <Button href="/use-cases" variant="ghost" onBand>Explore Use Cases</Button>
+          <Button href="/customers" variant="ghost" onBand>Explore Use Cases</Button>
         </>
       }
       cta={false}
     >
       <JumpBar title={ind.name} links={links} actions={<Button href="/contact">Request a demo</Button>} />
 
-      <Section id="products">
-        <SectionHead eyebrow="Recommended" title={`Products for ${ind.name}`} />
+      {focus.length > 1 && (
+        <Section id="key-solutions">
+          <SectionHead eyebrow="In focus" title={`Key solutions for ${short}`} />
+          <div className="sv-cols3">
+            {focus.map((f) => <Card key={f.title} thumb={<Thumb spec={productThumb(f.p)} />} title={f.title} href={f.href} cta={f.cta}>{f.desc}</Card>)}
+          </div>
+        </Section>
+      )}
+
+      <Section tone={focus.length > 1 ? "surface" : undefined} id="products">
+        <SectionHead eyebrow="Recommended" title={`Products for ${short}`} />
         <div className="sv-grid">
           {featured.map((p) => (
             <ProductCard key={p.slug} thumb={<Thumb spec={productThumb(p)} />} name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`} />
@@ -75,19 +99,23 @@ export default async function IndustryPage({ params }: Props) {
             </div>
           </details>
         )}
-        {pillars.length > 0 && (
-          <div style={{ marginTop: "var(--space-30)" }}>
-            <p style={{ margin: "0 0 10px", color: "var(--muted)" }}>Explore by solution pillar</p>
-            <LinkPills>
-              {pillars.map((p) => <SmartLink key={p.id} href={`/solutions/${p.id}`}>{p.name}</SmartLink>)}
-            </LinkPills>
-          </div>
-        )}
       </Section>
+
+
+      {ind.id === "bfsi" && <BankIntegration />}
+
+      {pillars.length > 0 && (
+        <Section tone={ind.id === "bfsi" ? "surface" : undefined} id="pillars">
+          <SectionHead eyebrow="Pillars" title="Relevant solution pillars" />
+          <div className="sv-cols3">
+            {pillars.map((p) => <Card key={p.id} title={p.name} href={`/solutions/${p.id}`} cta="Explore" />)}
+          </div>
+        </Section>
+      )}
 
       {ucs.length > 0 && (
         <Section tone="surface" id="use-cases">
-          <SectionHead eyebrow="Use cases" title={`How ${ind.name} teams apply it`} />
+          <SectionHead eyebrow="Use cases" title="Typical use cases"><Button href="/use-cases" variant="ghost">All use cases →</Button></SectionHead>
           <div className="sv-cols3">
             {ucs.map((u) => (
               <Card key={u.id} thumb={<Thumb spec={useCaseThumb(u)} />} title={u.name} href={`/use-cases/${u.id}`} cta="See how it works">{u.tagline}</Card>
@@ -98,7 +126,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {cases.length > 0 && (
         <Section id="customers">
-          <SectionHead eyebrow="Customers" title="Proven in production" />
+          <SectionHead eyebrow="Case studies" title={`Proven in ${short.split(" &")[0]}`}><Button href="/customers" variant="ghost">All case studies →</Button></SectionHead>
           <div className="sv-cols3">
             {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
           </div>
