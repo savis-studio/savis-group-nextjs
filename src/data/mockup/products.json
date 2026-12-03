@@ -632,19 +632,180 @@
  },
  {
   "slug": "credential-management",
-  "name": "Credential Management",
-  "desc": "Issue, activate, renew and revoke smart cards, tokens and certificates from one console.",
+  "name": "Credential Management System",
+  "desc": "Digital-first issuance and lifecycle for digital credentials, ID cards, smart cards and tokens in one system.",
   "role": "SY",
   "isNew": true,
   "pillar": "digital-identity-trust",
   "group": "authentication-access",
   "tags": [
-   "Issue",
-   "Renew",
-   "Revoke"
+   "Digital first",
+   "Card & token",
+   "Lifecycle"
   ],
   "scene": "token",
-  "detail": null
+  "detail": {
+   "lead": "A digital-first Credential Management System: the digital credential is issued as soon as an identity is activated, and cards and tokens follow from the same certified data.",
+   "blocks": [
+    [
+     "1 · Orchestration",
+     [
+      "One credential case per person for digital and physical credentials",
+      "Configurable issuance matrix and card gate driven by the IDMS",
+      "Revoke-and-reissue whenever identity data changes",
+      "Statuses, workflows, fees and notifications configured as BPMN 2.0 and DMN"
+     ]
+    ],
+    [
+     "2 · Digital credentials",
+     [
+      "SD-JWT VC and ISO/IEC 18013-5 mdoc issued over OpenID4VCI",
+      "Wallet binding and offline presentation",
+      "Status lists for suspension and revocation",
+      "Signing keys in the HSM through a central signing service"
+     ]
+    ],
+    [
+     "3 · Physical credentials",
+     [
+      "Chip and chipless ID cards, PIV smart cards and PKI tokens",
+      "Maker-checker validation and data preparation from versioned card designs",
+      "Signed offline QR on the card (SD-JWT VC or CWT/COSE)",
+      "Pooled personalization with vendor-neutral printer and encoder adapters",
+      "Automated quality control: QR signature, OCR and portrait checks"
+     ]
+    ],
+    [
+     "4 · Lifecycle and custody",
+     [
+      "Configurable state machine from request to destruction",
+      "Append-only custody ledger keyed by the blank document number",
+      "Stock, batch revocation, dual-control destruction and reconciliation",
+      "Distribution app with online or offline holder verification"
+     ]
+    ],
+    [
+     "5 · Integration",
+     [
+      "IDMS, including MOSIP-based platforms, through published OpenAPI and AsyncAPI interfaces",
+      "ABIS de-duplication result used as the issuance gate",
+      "Card personalization bureaus and printers through a signed job and manifest API",
+      "National PKI and HSM, IAM and SSO, SIEM and BI"
+     ]
+    ],
+    [
+     "6 · Cryptography and attributes",
+     [
+      "Profiles per credential type: algorithms, keys, validity and attribute set",
+      "Selective disclosure of attributes in digital credentials",
+      "Closed data list on the card face, identical to the QR and the wallet credential",
+      "Algorithms can change per credential series (crypto agility)"
+     ]
+    ]
+   ],
+   "tables": [
+    {
+     "title": "One lifecycle, digital and physical",
+     "columns": [
+      "Stage",
+      "Digital credential",
+      "Card or token"
+     ],
+     "rows": [
+      [
+       "Issue",
+       "Issued at activation over OpenID4VCI and bound to the wallet",
+       "Print request after the issuance gate, then validation, personalization and quality control"
+      ],
+      [
+       "Deliver",
+       "Wallet download from an SMS link or a QR code at the service point",
+       "Packing, transport and handover with holder verification"
+      ],
+      [
+       "Use",
+       "Online and offline presentation with selective disclosure",
+       "Visual check and signed QR verified offline; chip or PKI login where present"
+      ],
+      [
+       "Change",
+       "Revoked and reissued immediately",
+       "Old card revoked; replacement through the same credential case"
+      ],
+      [
+       "Lost or stolen",
+       "Status list updated and a new credential issued",
+       "Card blocked, replacement rules applied, document number never reused"
+      ],
+      [
+       "End of life",
+       "Expiry and archive",
+       "Return, dual-control destruction and reconciliation"
+      ]
+     ]
+    },
+    {
+     "title": "Integration map",
+     "columns": [
+      "System",
+      "Interface",
+      "Purpose"
+     ],
+     "rows": [
+      [
+       "IDMS",
+       "Event subscription (WebSub, AsyncAPI) and certified data retrieval (OpenAPI, signed and encrypted)",
+       "Card print requests and status feedback"
+      ],
+      [
+       "ABIS",
+       "Through the IDMS",
+       "Uniqueness check before any credential is issued"
+      ],
+      [
+       "Personalization bureau and printers",
+       "Job queue with leases, signed manifests, vendor SDK adapters",
+       "Central or distributed card production"
+      ],
+      [
+       "Card manufacturer",
+       "Blank-stock manifest import and batch revocation",
+       "Stock and custody from delivery onward"
+      ],
+      [
+       "PKI and HSM",
+       "Central signing service",
+       "Signing of QR codes, credentials and certificates"
+      ],
+      [
+       "Wallet",
+       "OpenID4VCI and OpenID4VP",
+       "Digital credential issuance and presentation"
+      ],
+      [
+       "Citizen channels",
+       "Status API, SMS, USSD and portal",
+       "Ready-for-collection and status notices"
+      ]
+     ]
+    },
+    {
+     "note": "Every interface is documented, so the IDMS, the printers or the Credential Management System itself can be replaced without rebuilding the rest."
+    }
+   ],
+   "standards": [
+    "SD-JWT VC · ISO/IEC 18013-5",
+    "OpenID4VCI · OpenID4VP",
+    "Token Status List",
+    "ISO/IEC 7810 · 7816 · 14443",
+    "ICAO 9303",
+    "ISO/IEC 19785 · 39794",
+    "X.509 · RFC 5280",
+    "BPMN 2.0 · DMN",
+    "OpenAPI · AsyncAPI"
+   ],
+   "fit": "National ID agencies, civil registries and ministries running digital-first ID programs; card personalization bureaus; enterprises and banks issuing smart cards and tokens."
+  }
  },
  {
   "slug": "trustpass",
@@ -2113,7 +2274,7 @@
  {
   "slug": "ai-automation",
   "name": "AI & Intelligent Automation",
-  "desc": "Product scope under definition.",
+  "desc": "AI that catches production, playout and graphics errors before they reach air, and automates back-office work and low-value loan approvals.",
   "role": "S",
   "isNew": false,
   "pillar": "ai-data-platforms",

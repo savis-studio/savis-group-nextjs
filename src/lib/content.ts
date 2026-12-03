@@ -77,6 +77,8 @@ export interface Arch {
 export interface ProductNarrative {
   lead: string;
   blocks?: Array<[title: string, items: string[]]>;
+  /** Comparison tables shown after the blocks; an entry with only `note` is a caption. */
+  tables?: Array<{ title?: string; columns?: string[]; rows?: string[][]; note?: string }>;
   standards?: string[];
   specs?: Array<[string, string]>;
   fit?: string;

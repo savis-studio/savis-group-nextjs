@@ -1171,6 +1171,163 @@
   "scene": "token"
  },
  {
+  "id": "digital-first-credentials",
+  "pillar": "identity",
+  "name": "Digital-first ID: credential today, card to follow",
+  "tagline": "Issue the digital credential at activation and run the card chain from one credential case.",
+  "problem": "Citizens wait weeks for a card before they can prove who they are online, and card production, stock and delivery are tracked in separate tools with no link to the identity record.",
+  "industries": [
+   "government",
+   "healthcare",
+   "transport"
+  ],
+  "cases": [],
+  "products": [
+   "credential-management",
+   "savis-idms",
+   "savis-abis",
+   "mosip-integration",
+   "digital-id-wallet",
+   "national-pki"
+  ],
+  "ui": "mobile",
+  "flow": [
+   [
+    "face",
+    "Enrol and de-duplicate",
+    "Biometrics are captured and the ABIS confirms the person is unique."
+   ],
+   [
+    "qr",
+    "Digital ID on activation",
+    "The credential is issued to the wallet the same day and works offline."
+   ],
+   [
+    "review",
+    "Validate the card request",
+    "Maker-checker review of data, portrait and card design.",
+    [
+     [
+      "Design",
+      "National ID v2"
+     ],
+     [
+      "QR",
+      "Signed"
+     ],
+     [
+      "Checks",
+      "Passed"
+     ]
+    ]
+   ],
+   [
+    "list",
+    "Track every card",
+    "Personalization, quality control, packing and transport go into the custody ledger.",
+    [
+     "Personalized",
+     "Quality checked",
+     "In transit",
+     "Ready for collection"
+    ]
+   ],
+   [
+    "success",
+    "Hand over the card",
+    "The holder is verified online or offline and the card is delivered."
+   ]
+  ],
+  "logical": [
+   [
+    "Channels",
+    [
+     "Enrolment kits",
+     "Wallet app",
+     "Service points",
+     "Portal, SMS, USSD"
+    ]
+   ],
+   [
+    "Access & API",
+    [
+     "API gateway",
+     "Event hub (WebSub)",
+     "IAM and SSO"
+    ]
+   ],
+   [
+    "SAVIS services",
+    [
+     "Credential Management System",
+     "Digital credential issuer",
+     "Card production and QC",
+     "Custody and distribution"
+    ]
+   ],
+   [
+    "Trust & crypto core",
+    [
+     "National PKI",
+     "Central signing service",
+     "HSM"
+    ]
+   ],
+   [
+    "Enterprise systems",
+    [
+     "IDMS",
+     "ABIS",
+     "Civil registry",
+     "Personalization bureau"
+    ]
+   ]
+  ],
+  "system": [
+   [
+    "Users & Internet",
+    [
+     "Wallets",
+     "Citizen portal"
+    ]
+   ],
+   [
+    "DMZ",
+    [
+     "API gateway",
+     "Credential issuer"
+    ]
+   ],
+   [
+    "Application zone",
+    [
+     "Credential Management System",
+     "Workflow engine"
+    ]
+   ],
+   [
+    "Secure zone",
+    [
+     "HSM",
+     "Signing service"
+    ]
+   ],
+   [
+    "Core & integration",
+    [
+     "IDMS",
+     "ABIS",
+     "Production site"
+    ]
+   ]
+  ],
+  "benefits": [
+   "Nobody waits for a card to use their ID",
+   "One certified data set for wallet, card and QR",
+   "Every card body traceable from stock to holder"
+  ]
+ },
+ {
   "id": "fraud-prevention",
   "pillar": "identity",
   "name": "Stop account takeover and app fraud",

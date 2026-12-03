@@ -3173,23 +3173,23 @@
   }
  },
  "credential-management": {
-  "sum": "Cards, tokens and certificates are managed in spreadsheets and emails. Credential Management issues, renews and revokes them from one console.",
+  "sum": "Digital credentials, ID cards and tokens are often issued by separate systems, so a card can outlive a revoked identity. Credential Management System runs digital and physical credentials from one case per person.",
   "feat": [
    [
-    "Issuance workflows",
-    "Request, approve, issue."
+    "Digital first",
+    "The digital credential is issued at activation; the card follows."
    ],
    [
-    "Lifecycle",
-    "Renew, suspend, revoke."
+    "One credential case",
+    "Wallet credential, card and token managed together."
    ],
    [
-    "Self-service",
-    "PIN reset and unblock."
+    "Card production",
+    "Validation, data preparation, personalization and quality control."
    ],
    [
-    "Audit",
-    "Who holds which credential."
+    "Custody and audit",
+    "Every card body traced from stock to holder."
    ]
   ],
   "int": [
@@ -3272,8 +3272,8 @@
    ],
    "tag": "Authentication & Access",
    "steps": [
-    "Customers and Staff use Credential Management through mobile app, web, hardware key.",
-    "The channel calls Credential Management by API or SDK.",
+    "Customers and Staff use Credential Management System through mobile app, web, hardware key.",
+    "The channel calls Credential Management System by API or SDK.",
     "Keys, evidence and policies are protected in the trust core.",
     "Results flow to IAM / IdP and Core applications."
    ]
@@ -3302,7 +3302,7 @@
   "int": [
    "PKCS#11 / minidriver",
    "PC/SC, NFC",
-   "Credential Management API"
+   "CMS API (OpenAPI / AsyncAPI)"
   ],
   "dep": [
    "On-premises",
@@ -3357,7 +3357,7 @@
    ],
    "core": [
     [
-     "Credential Management",
+     "Credential Management System",
      "server"
     ],
     [
@@ -3407,7 +3407,7 @@
   "int": [
    "PKCS#11 / minidriver",
    "PC/SC, NFC",
-   "Credential Management API"
+   "CMS API (OpenAPI / AsyncAPI)"
   ],
   "dep": [
    "On-premises",
@@ -3462,7 +3462,7 @@
    ],
    "core": [
     [
-     "Credential Management",
+     "Credential Management System",
      "server"
     ],
     [
@@ -3512,7 +3512,7 @@
   "int": [
    "PKCS#11 / minidriver",
    "PC/SC, NFC",
-   "Credential Management API"
+   "CMS API (OpenAPI / AsyncAPI)"
   ],
   "dep": [
    "On-premises",
@@ -3567,7 +3567,7 @@
    ],
    "core": [
     [
-     "Credential Management",
+     "Credential Management System",
      "server"
     ],
     [
@@ -3617,7 +3617,7 @@
   "int": [
    "PKCS#11 / minidriver",
    "PC/SC, NFC",
-   "Credential Management API"
+   "CMS API (OpenAPI / AsyncAPI)"
   ],
   "dep": [
    "On-premises",
@@ -3672,7 +3672,7 @@
    ],
    "core": [
     [
-     "Credential Management",
+     "Credential Management System",
      "server"
     ],
     [
@@ -9260,23 +9260,23 @@
   }
  },
  "ai-automation": {
-  "sum": "Repetitive work drains teams. AI & Intelligent Automation applies AI to routine processes; scope is defined with each customer.",
+  "sum": "On-air mistakes, wrong graphics and manual back-office checks cost time and trust. AI & Intelligent Automation catches errors before air and runs routine back-office work.",
   "feat": [
    [
-    "Process discovery",
-    "Find automation candidates."
+    "Broadcast QC",
+    "Audio, video and graphics errors caught before and during air."
    ],
    [
-    "AI assistants",
-    "Drafting and classification."
+    "Graphics automation",
+    "Templates checked and filled from data."
    ],
    [
-    "Automation",
-    "Bots and workflows."
+    "Back-office bots",
+    "Documents, reconciliation and reporting."
    ],
    [
-    "Governance",
-    "Human in the loop."
+    "Credit decisioning",
+    "Low-value loans approved within policy; larger ones go to an officer."
    ]
   ],
   "int": [
