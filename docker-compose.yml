@@ -53,6 +53,9 @@ services:
       - media:/app/media
       # Product films (about 200 MB), copied to ~/savis/films by hand; not in git, the image or the backup (see DEPLOY.md).
       - ./films:/app/films:ro
+      # The same folder as static files: Next serves /film/<slug>.mp4 from public/film, and Cloudflare then answers range requests
+      # (seeking) correctly. The route handler is not reached for these paths; it serves the films in local development.
+      - ./films:/app/public/film:ro
     mem_limit: 768m
     logging: *logging
 

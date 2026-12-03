@@ -88,7 +88,7 @@ Chép lên VPS (từ máy dev, thư mục `films/` có sau khi chạy `python sc
 rsync -av --chmod=F644,D755 films/ <vps>:~/savis/films/
 ```
 
-Không cần deploy lại: container đọc thẳng thư mục. Nếu thư mục chưa có khi `docker compose up`, Docker tự tạo một thư mục rỗng thuộc root, vẫn đọc được.
+Thư mục được mount hai lần: `/app/films` (để trang biết video nào có) và `/app/public/film` (Next phát `/film/<slug>.mp4` như file tĩnh, nhờ vậy Cloudflare xử lý đúng yêu cầu `Range` và tua được). Next chỉ liệt kê `public/` lúc khởi động, nên sau khi chép thêm video mới phải chạy `docker compose restart app`; file đã có thì thay trực tiếp. Nếu thư mục chưa có khi `docker compose up`, Docker tự tạo một thư mục rỗng thuộc root, vẫn đọc được.
 
 **Không được backup**: `backup.sh` chỉ gói database, volume `media` và `.env`. Giữ bản gốc của `films/` ở nơi khác (ổ chia sẻ của nhóm hoặc Drive). Mất VPS thì chép lại từ bản đó.
 
