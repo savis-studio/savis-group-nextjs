@@ -47,7 +47,7 @@ export const pillars: CatalogPillar[] = [
           "Mobile Identity SCA",
           "SmartOTP+",
           "IAM & CIAM",
-          "Credential Management",
+          "Credential Management System",
           "TrustPass Authentication"
         ]
       },

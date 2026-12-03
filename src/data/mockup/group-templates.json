@@ -213,7 +213,7 @@
   ]
  },
  "secure-credentials": {
-  "intro": "Physical and virtual credentials that carry keys and identity: PKI tokens, PIV smart cards, biometric tokens and virtual cards on the phone - issued and revoked from one place.",
+  "intro": "Physical and virtual credentials that carry keys and identity: PKI tokens, PIV smart cards, biometric tokens and virtual cards on the phone - issued, personalized and revoked from one digital-first Credential Management System.",
   "users": [
    [
     "Employees",
@@ -240,7 +240,7 @@
   ],
   "core": [
    [
-    "Credential Management",
+    "Credential Management System",
     "server"
    ],
    [
@@ -261,7 +261,7 @@
   "int": [
    "PKCS#11 / minidriver",
    "PC/SC, NFC",
-   "Credential Management API"
+   "CMS API (OpenAPI / AsyncAPI)"
   ],
   "dep": [
    "On-premises",

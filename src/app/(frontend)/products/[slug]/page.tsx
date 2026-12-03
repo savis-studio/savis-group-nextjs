@@ -6,7 +6,7 @@ import { PageShell } from "@/components/page/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Architecture } from "@/components/solutions/Architecture";
 import { Faq, FeatureGrid, InfoCard, JumpBar, LinkPills, Roadmap } from "@/components/solutions/Blocks";
-import { Button, Card, Chip, KeyValueList, ProductCard, Section, SectionHead } from "@/components/ui";
+import { Button, Card, Chip, DataTable, KeyValueList, ProductCard, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
@@ -115,6 +115,12 @@ export default async function ProductPage({ params }: Props) {
               );
             })}
           </div>
+          {story.tables?.map((t, i) => t.columns && t.rows ? (
+            <div key={i} style={{ marginTop: "var(--space-30)" }}>
+              {t.title && <h3 style={{ margin: "0 0 12px", fontSize: 20 }}>{t.title}</h3>}
+              <DataTable caption={t.title} columns={t.columns} rows={t.rows} />
+            </div>
+          ) : t.note ? <p key={i} style={{ margin: "var(--space-18) 0 0", color: "var(--muted)", fontSize: 14 }}>{t.note}</p> : null)}
           {story.specs && story.specs.length > 0 && <div style={{ marginTop: "var(--space-30)" }}><KeyValueList items={story.specs} /></div>}
           {((story.standards && story.standards.length > 0) || story.fit) && (
             <div className="sv-grid" style={{ marginTop: "var(--space-30)" }}>
