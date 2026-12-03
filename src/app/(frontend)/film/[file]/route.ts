@@ -6,14 +6,15 @@ import { Readable } from "node:stream";
 /**
  * Product films: /film/<slug>.mp4, read from the films/ folder next to the app (a bind mount on the VPS, see DEPLOY.md).
  * They are too big for git and the image, so they are not in public/. Answers range requests, which browsers need to seek.
+ * Local development only: on the VPS the same folder is also mounted at public/film, so Next serves the files itself and
+ * Cloudflare handles range requests. (From this route, which streams without a Content-Length, Cloudflare returned the whole file.)
  */
 const DIR = path.join(process.cwd(), "films");
 const NAME = /^[a-z0-9][a-z0-9-]*\.mp4$/;
 const HEADERS = {
   "Content-Type": "video/mp4",
   "Accept-Ranges": "bytes",
-  // "private": Cloudflare must not cache these files. It answers range requests of a cached object with the whole file, which breaks seeking.
-  "Cache-Control": "private, max-age=86400",
+  "Cache-Control": "public, max-age=86400",
   "X-Content-Type-Options": "nosniff",
 };
 
