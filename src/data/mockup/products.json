@@ -637,7 +637,7 @@
   "role": "SY",
   "isNew": true,
   "pillar": "digital-identity-trust",
-  "group": "authentication-access",
+  "group": "digital-identity",
   "tags": [
    "Digital first",
    "Card & token",

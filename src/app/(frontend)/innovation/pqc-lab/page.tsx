@@ -1,3 +1,4 @@
+import { ProductTile } from "@/components/ui/ProductTile";
 import type { Metadata } from "next";
 import { productThumb } from "@/lib/thumbs";
 import { Thumb } from "@/components/ui/Thumb";
@@ -78,7 +79,7 @@ export default function PqcLabPage() {
         <Section tone="surface">
           <SectionHead eyebrow="From lab to production" title="Related solutions" />
           <div className="sv-grid">
-            {related.map((p) => <ProductCard key={p.slug} thumb={<Thumb spec={productThumb(p)} />} name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`} />)}
+            {related.map((p) => <ProductTile key={p.slug} p={p} />)}
           </div>
         </Section>
       )}

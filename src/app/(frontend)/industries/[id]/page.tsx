@@ -1,3 +1,4 @@
+import { ProductTile } from "@/components/ui/ProductTile";
 import type { Metadata } from "next";
 import { WatchStrip } from "@/components/solutions/WatchStrip";
 import { industryProductKeys, watchFilms } from "@/lib/watch";
@@ -93,18 +94,7 @@ export default async function IndustryPage({ params }: Props) {
       <Section tone={focus.length > 1 ? "surface" : undefined} id="products">
         <SectionHead eyebrow="Recommended" title={`Products for ${short}`} />
         <div className="sv-grid5">
-          {products.map((p) => {
-            const film = filmOfProduct(p.slug);
-            return (
-              <ProductCard
-                key={p.slug}
-                thumb={film
-                  ? <span className="sv-prodposter" style={{ backgroundImage: `url(${film.poster})` }} aria-hidden="true"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg></i></span>
-                  : <Thumb spec={productThumb(p)} />}
-                name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`}
-              />
-            );
-          })}
+          {products.map((p) => <ProductTile key={p.slug} p={p} />)}
         </div>
       </Section>
 

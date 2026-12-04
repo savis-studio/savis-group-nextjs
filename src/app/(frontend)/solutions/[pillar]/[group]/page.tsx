@@ -1,3 +1,4 @@
+import { ProductTile } from "@/components/ui/ProductTile";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/home/CaseCard";
@@ -84,7 +85,7 @@ export default async function GroupPage({ params }: Props) {
         <SectionHead eyebrow="Products" title={`Products in ${name}`} />
         <div className="sv-grid">
           {products.map((x) => (
-            <ProductCard key={x.slug} thumb={<Thumb spec={filmOfProduct(x.slug) ? { ...productThumb(x), left: "▶ Video" } : productThumb(x)} />} name={x.name} description={x.desc} tags={roleTags(x)} href={`/products/${x.slug}`} />
+            <ProductTile key={x.slug} p={x} />
           ))}
         </div>
       </Section>
