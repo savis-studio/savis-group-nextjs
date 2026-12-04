@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { pageList } from "@/components/insights/InsightListing";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { animateThumbs } from "@/components/ui/VxActivate";
-import type { FilmId } from "@/data/films";
+import type { Film, FilmId } from "@/data/films";
 import type { ResourceArt as Art } from "@/lib/resources";
 import { ResourceArt } from "./ResourceArt";
 import { VideoDialog } from "./VideoDialog";
@@ -22,7 +22,7 @@ export interface LibraryItem {
   /** Short mark on the picture, such as "PDF". */
   badge?: string;
   /** Opens the video instead of a page. */
-  film?: FilmId;
+  film?: FilmId | Film;
   /** The first link is the picture's too. */
   links: Array<{ label: string; href: string }>;
 }
@@ -45,7 +45,7 @@ export function ResourceListing({ title, items, topics, perPage, skip }: {
   const [topic, setTopic] = useState("");
   const [sort, setSort] = useState<Sort>("featured");
   const [page, setPage] = useState(1);
-  const [film, setFilm] = useState<FilmId | null>(null);
+  const [film, setFilm] = useState<FilmId | Film | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
 
@@ -92,14 +92,14 @@ export function ResourceListing({ title, items, topics, perPage, skip }: {
           return (
             <article key={i.id} className="sv-libcard">
               {i.film
-                ? <button type="button" className="sv-libcard__th" aria-haspopup="dialog" aria-label={`Play: ${i.title}`} onClick={() => setFilm(i.film as FilmId)}>{picture}</button>
+                ? <button type="button" className="sv-libcard__th" aria-haspopup="dialog" aria-label={`Play: ${i.title}`} onClick={() => setFilm(i.film as FilmId | Film)}>{picture}</button>
                 : <SmartLink href={i.links[0].href} className="sv-libcard__th" aria-label={`${i.links[0].label.replace(" →", "")}: ${i.title}`} tabIndex={-1}>{picture}</SmartLink>}
               <span className="sv-libcard__meta"><b>{i.kind}</b>{i.about && <> · {i.about}</>}</span>
               <h3>{i.title}</h3>
               <p>{i.text}</p>
               <span className="sv-libcard__acts">
                 {i.film
-                  ? <button type="button" aria-haspopup="dialog" onClick={() => setFilm(i.film as FilmId)}>Watch the video →</button>
+                  ? <button type="button" aria-haspopup="dialog" onClick={() => setFilm(i.film as FilmId | Film)}>Watch the video →</button>
                   : i.links.map((l) => <SmartLink key={l.label} href={l.href} aria-label={`${l.label.replace(" →", "")}: ${i.title}`}>{l.label}</SmartLink>)}
               </span>
             </article>

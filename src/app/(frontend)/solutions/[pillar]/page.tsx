@@ -95,7 +95,7 @@ export default async function PillarPage({ params }: Props) {
       <Section id="films">
         <SectionHead eyebrow="Watch" title={`${p.name} product videos`} />
         {films.length > 0
-          ? <FilmGrid films={films} />
+          ? <FilmGrid films={films} strip />
           : <p className="sv-films-empty">Films for this pillar are coming soon. <SmartLink href="/contact">Request a live demo</SmartLink>.</p>}
       </Section>
 
