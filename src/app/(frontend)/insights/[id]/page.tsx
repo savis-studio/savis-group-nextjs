@@ -9,6 +9,7 @@ import { ArticleBody } from "@/components/page/ArticleBody";
 import { ArticleRichText } from "@/components/page/ArticleRichText";
 import { PageShell } from "@/components/page/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { WatchStrip } from "@/components/solutions/WatchStrip";
 import { Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
@@ -19,6 +20,7 @@ import { bundledArticleIds, getArticle, getArticles, type ArticleDetail } from "
 import { listArt } from "@/lib/list-art";
 import { articleLd, buildMetadata } from "@/lib/seo";
 import { newsThumb } from "@/lib/thumbs";
+import { articleProductKeys, plainText, watchFilms } from "@/lib/watch";
 
 // Articles from the build are prerendered; ones added in the CMS later render on first visit, then refresh with ISR.
 export const generateStaticParams = () => bundledArticleIds().map((id) => ({ id }));
@@ -62,6 +64,7 @@ export default async function ArticlePage({ params }: Props) {
   // News names its sources in a strip under the hero; other articles list them after the text.
   const strip = ["news", "regulation", "bulletin"].includes(n.type) && sources.length > 0;
   const facets = strip ? newsFacets(n) : null;
+  const films = watchFilms(articleProductKeys(`${n.title} ${n.sum} ${plainText(n.html, n.body)}`));
   const link = (s: ArticleDetail["sources"][number]) => <a href={s.url} rel="noopener noreferrer nofollow" target="_blank">{s.name}</a>;
 
   return (
@@ -112,6 +115,7 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </Section>
       )}
+      <WatchStrip films={films} />
     </PageShell>
   );
 }

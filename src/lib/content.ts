@@ -240,6 +240,11 @@ export interface CaseDetail extends CaseStudy {
 export const getCaseDetail = (id: string) => (cases.items as unknown as CaseDetail[]).find((c) => c.id === id);
 export const getCaseCategory = (id: string) => (cases.categories as Array<CaseCategory & { lead: string }>).find((c) => c.id === id);
 export const getClientGroups = () => cases.clientGroups as Array<[string, string[]]>;
+/** The use case a case study is shown with (journey and architecture), from the mockup's CASE_UC map. */
+export const getCaseUseCase = (id: string) => {
+  const uc = (cases as unknown as { useCaseLinks?: Record<string, string> }).useCaseLinks?.[id];
+  return uc ? getUseCase(uc) : undefined;
+};
 export const useCasesOfCase = (id: string) => getUseCases().filter((u) => u.cases.includes(id));
 
 export interface NewsDetail extends NewsItem { tags: string[]; sources: Array<{ name: string; url: string }>; body: string[] }

@@ -13,8 +13,8 @@ import { Layers, Steps } from "@/components/solutions/Layers";
 import { Button, Card, ProductCard, Section, SectionHead } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
-import { FilmGrid } from "@/components/solutions/FilmGrid";
-import { filmOfProduct } from "@/lib/films-server";
+import { WatchStrip } from "@/components/solutions/WatchStrip";
+import { watchFilms } from "@/lib/watch";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
 import {
   getCase, getCaseCategories, getIndustry, getProduct, getUseCase, getUseCases, pillarById, roleTags,
@@ -41,8 +41,7 @@ export default async function UseCasePage({ params }: Props) {
   const cases = u.cases.flatMap((c) => getCase(c) ?? []);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
   const logical = logicalToArch(u);
-  // The film of the first product in this use case that has one.
-  const film = u.products.map((s) => filmOfProduct(s)).find(Boolean);
+  const films = watchFilms(u.products.filter((s): s is string => typeof s === "string"));
   const related = getUseCases().filter((x) => x.pillar === u.pillar && x.id !== u.id).slice(0, 3);
 
   return (
@@ -71,7 +70,7 @@ export default async function UseCasePage({ params }: Props) {
           { href: "#problem", label: "Problem" },
           { href: "#journey", label: "User journey" },
           { href: "#architecture", label: "Architecture" },
-          ...(film ? [{ href: "#video", label: "Video" }] : []),
+          ...(films.length ? [{ href: "#watch", label: "Video" }] : []),
           { href: "#products", label: "Products" },
         ]}
         actions={<Button href="/contact">Request a demo</Button>}
@@ -111,13 +110,6 @@ export default async function UseCasePage({ params }: Props) {
         {u.system.length ? <ZoneGraph zones={u.system} name={u.name} /> : <Layers layers={u.system} label="System architecture by network zone" />}
       </Section>
 
-      {film && (
-        <Section id="video">
-          <SectionHead eyebrow="Video" title="See it in action" />
-          <FilmGrid films={[film]} />
-        </Section>
-      )}
-
       <Section tone="surface" id="products">
         <SectionHead eyebrow="Products" title="SAVIS products in this use case" />
         <div className="sv-grid">
@@ -145,6 +137,7 @@ export default async function UseCasePage({ params }: Props) {
         </Section>
       )}
 
+      <WatchStrip films={films} />
     </PageShell>
   );
 }

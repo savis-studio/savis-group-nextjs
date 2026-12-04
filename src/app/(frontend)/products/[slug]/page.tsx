@@ -18,7 +18,6 @@ import { Thumb } from "@/components/ui/Thumb";
 import { groupPath } from "@/data/group-paths";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
 import { filmOfProduct } from "@/lib/films-server";
-import { FilmGrid } from "@/components/solutions/FilmGrid";
 import {
   casesOfProduct, getCaseCategories, getGroup, getProduct, getProductArch, getProductDetail, getProducts, industriesOfProduct,
   pillarOfProduct, productFaq, productsOfGroup, roleTags, useCasesOfProduct,
@@ -57,15 +56,15 @@ export default async function ProductPage({ params }: Props) {
   const demoUc = useCasesOfProduct(p.slug)[0];
   const related = group ? productsOfGroup(group).filter((x) => x.slug !== p.slug).slice(0, 6) : [];
   const ucs = useCasesOfProduct(p.slug).slice(0, 6);
-  const cases = casesOfProduct(p.slug).slice(0, 3);
+  const cases = casesOfProduct(p.slug).slice(0, 6);
   const inds = industriesOfProduct(p.slug);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
 
   const film = filmOfProduct(p.slug);
   const links = [
+    ...(film ? [{ href: "#video", label: "Video" }] : []),
     ...(d ? [{ href: "#features", label: "Features" }] : story ? [{ href: "#overview", label: "Overview" }] : []),
     ...(arch ? [{ href: "#architecture", label: "Architecture" }] : []),
-    ...(film ? [{ href: "#video", label: "Video" }] : []),
     ...(d ? [{ href: "#faq", label: "FAQ" }] : []),
   ];
 
@@ -95,6 +94,7 @@ export default async function ProductPage({ params }: Props) {
         links={links}
         actions={
           <>
+            {film && <Button href="#video" variant="ghost">Watch</Button>}
             {d && <Button href={`${path}/datasheet`} variant="ghost">Datasheet</Button>}
             <Button href="/contact" variant="ghost">Get a quote</Button>
             <Button href="/contact">Request a demo</Button>
@@ -149,9 +149,25 @@ export default async function ProductPage({ params }: Props) {
 
       {d && (
         <>
-          <Section tone="surface" id="features">
-            <SectionHead eyebrow="Why it matters" title="Key features" />
-            <p style={{ margin: "0 0 var(--space-30)", maxWidth: 760, color: "var(--muted)", lineHeight: 1.6 }}>{d.sum}</p>
+          <Section tone="surface" id="why">
+            <span className="sv-eyebrow sv-eyebrow--rule">Why it matters</span>
+            <p className="sv-why">{d.sum}</p>
+            {film && (
+              <div id="video" className="sv-vidblock">
+                <SectionHead eyebrow="Watch" title={`See ${p.name} in action`} />
+                <figure className="sv-sfilm">
+                  <div className="sv-sfilm__box">
+                    <video controls playsInline preload="none" poster={film.poster} aria-label={film.label}>
+                      <source src={film.src} type="video/mp4" />
+                    </video>
+                  </div>
+                  <figcaption>{film.label}</figcaption>
+                </figure>
+              </div>
+            )}
+          </Section>
+          <Section id="features">
+            <SectionHead eyebrow="Capabilities" title="Key features" />
             <FeatureGrid items={d.feat} />
           </Section>
         </>
@@ -165,15 +181,6 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {BANK_PAGES[p.slug] && <BankIntegration current={p.slug} name={BANK_PAGES[p.slug]} />}
-
-      {demoUc && (
-        <Section tone="surface" id="how-it-works">
-          <SectionHead eyebrow="How it works" title={demoUc.name}>
-            <SmartLink href={`/use-cases/${demoUc.id}`} className="sv-more">Full use case &amp; system architecture →</SmartLink>
-          </SectionHead>
-          <UxDemo steps={demoUc.flow as never} desktop={demoUc.ui !== "mobile"} />
-        </Section>
-      )}
 
       {d && (
         <Section tone="surface" id="implementation">
@@ -198,17 +205,19 @@ export default async function ProductPage({ params }: Props) {
         </Section>
       )}
 
-      {film && (
-        <Section id="video">
-          <SectionHead eyebrow="Video" title={`See ${p.name} in action`} />
-          <FilmGrid films={[film]} />
-        </Section>
-      )}
-
       {d && (
         <Section id="faq">
           <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
           <Faq items={productFaq(p.name, d)} />
+        </Section>
+      )}
+
+      {demoUc && (
+        <Section tone="surface" id="how-it-works">
+          <SectionHead eyebrow="How it works" title={demoUc.name}>
+            <SmartLink href={`/use-cases/${demoUc.id}`} className="sv-more">Full use case &amp; system architecture →</SmartLink>
+          </SectionHead>
+          <UxDemo steps={demoUc.flow as never} desktop={demoUc.ui !== "mobile"} />
         </Section>
       )}
 
@@ -233,7 +242,9 @@ export default async function ProductPage({ params }: Props) {
 
       {cases.length > 0 && (
         <Section>
-          <SectionHead eyebrow="Proven in production" title="Case studies" />
+          <SectionHead eyebrow="Proven in production" title={cases.length > 1 ? "Case studies" : "Case study"}>
+            <SmartLink href="/customers" className="sv-more">All case studies →</SmartLink>
+          </SectionHead>
           <div className="sv-cols3">
             {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
           </div>
