@@ -1,4 +1,4 @@
-import { HubLinks } from "@/components/hubs/HubLinks";
+import { InsightListing, type ListingItem } from "@/components/insights/InsightListing";
 import { InsightsTabs } from "@/components/insights/InsightsTabs";
 import { PageShell } from "@/components/page/PageShell";
 import { NextSteps } from "@/components/solutions/Blocks";
@@ -22,6 +22,19 @@ export async function CaseLibrary({ catId }: { catId?: string }) {
   const cat = cats.find((c) => c.id === catId);
   const cases = cat ? all.filter((x) => x.cat === cat.id) : all;
   const year = (x: unknown) => (x as { year?: number | string }).year;
+  const items: ListingItem[] = all.map((x) => ({
+    id: x.id,
+    category: cats.find((c) => c.id === x.cat)?.name,
+    text: `${x.client} ${x.title} ${x.summary}`,
+    node: (
+      <SmartLink href={`/customers/${x.id}`} className="sv-hfc">
+        <Thumb spec={caseThumb(x as never)} />
+        <span className="sv-hfc__b"><em>{x.client}{year(x) ? ` · ${year(x)}` : ""}</em><b>{x.title}</b><span>{x.summary}</span></span>
+      </SmartLink>
+    ),
+  }));
+  // Each area has a page of its own, so a choice in the list opens it.
+  const paths: Record<string, string> = { "": "/customers", ...Object.fromEntries(cats.map((c) => [c.name, `/customers/${c.id}`])) };
   return (
     <PageShell
       path={cat ? `/customers/${cat.id}` : "/customers"}
@@ -40,23 +53,8 @@ export async function CaseLibrary({ catId }: { catId?: string }) {
       cta={false}
     >
       <InsightsTabs groups={tabs} current="cases" base="/insights" />
-      <HubLinks
-        label="Filter case studies"
-        links={[
-          { href: "/customers", label: "All", count: all.length, current: !cat },
-          ...cats.map((c) => ({ href: `/customers/${c.id}`, label: c.name, count: all.filter((x) => x.cat === c.id).length, current: c.id === cat?.id })),
-          { href: "/customers#clients", label: "Trusted by" },
-        ]}
-      />
       <Section>
-        <div className="sv-hfg sv-hfg--3">
-          {cases.map((x) => (
-            <SmartLink key={x.id} href={`/customers/${x.id}`} className="sv-hfc">
-              <Thumb spec={caseThumb(x as never)} />
-              <span className="sv-hfc__b"><em>{x.client}{year(x) ? ` · ${year(x)}` : ""}</em><b>{x.title}</b><span>{x.summary}</span></span>
-            </SmartLink>
-          ))}
-        </div>
+        <InsightListing items={items} categories={cats.map((c) => c.name)} initialCategory={cat?.name ?? ""} categoryPaths={paths} noun="case studies" />
       </Section>
       {!cat && (
         <Section tone="surface" id="clients">

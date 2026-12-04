@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 
 export interface ListingItem {
@@ -40,9 +41,18 @@ function Select({ label, all, options, value, onChange }: { label: string; all: 
  * twelve a page. Everything comes rendered from the server; this only chooses what to show. A filter without choices
  * is left out.
  */
-export function InsightListing({ items, categories = [], regions = [], rows = false }: { items: ListingItem[]; categories?: string[]; regions?: string[]; rows?: boolean }) {
+export function InsightListing({ items, categories = [], regions = [], rows = false, initialCategory = "", categoryPaths, noun = "articles" }: {
+  items: ListingItem[]; categories?: string[]; regions?: string[]; rows?: boolean;
+  /** The category a page opens with. */
+  initialCategory?: string;
+  /** When each category has a page of its own: where a choice goes ("" is all). The choice then opens that page. */
+  categoryPaths?: Record<string, string>;
+  /** What the search box and the empty message call the items. */
+  noun?: string;
+}) {
+  const router = useRouter();
   const perPage = rows ? 12 : PER_PAGE;
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState(initialCategory);
   const [region, setRegion] = useState("");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -62,11 +72,11 @@ export function InsightListing({ items, categories = [], regions = [], rows = fa
   return (
     <div className="sv-listing" ref={top}>
       <div className="sv-filter">
-        {categories.length > 0 && <Select label="Category" all="All categories" options={categories} value={category} onChange={filter(setCategory)} />}
+        {categories.length > 0 && <Select label="Category" all="All categories" options={categories} value={category} onChange={categoryPaths ? (v) => router.push(categoryPaths[v] ?? "/") : filter(setCategory)} />}
         {regions.length > 0 && <Select label="Region" all="All regions" options={regions} value={region} onChange={filter(setRegion)} />}
         <label className="sv-filter__q">
           <span className="sr-only">Search</span>
-          <input type="search" placeholder="Search articles" autoComplete="off" value={query} onChange={(e) => filter(setQuery)(e.target.value)} />
+          <input type="search" placeholder={`Search ${noun}`} autoComplete="off" value={query} onChange={(e) => filter(setQuery)(e.target.value)} />
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         </label>
       </div>
@@ -76,7 +86,7 @@ export function InsightListing({ items, categories = [], regions = [], rows = fa
       <div className={rows ? "sv-lgrid sv-lgrid--rows" : "sv-lgrid"}>
         {items.map((i) => <div key={i.id} hidden={!shown.has(i.id)}>{i.node}</div>)}
       </div>
-      {!hits.length && <p className="sv-listing__empty">No articles match your search. Try another keyword or category.</p>}
+      {!hits.length && <p className="sv-listing__empty">No {noun} match your search. Try another keyword or category.</p>}
       {pages > 1 && (
         <nav className="sv-pager" aria-label="Pagination">
           <button type="button" aria-label="Previous page" disabled={current === 1} onClick={() => turn(current - 1)}>‹</button>
