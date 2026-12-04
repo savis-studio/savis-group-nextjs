@@ -20,6 +20,9 @@ const SAME = new Set([
   "about", "partners", "careers", "contact", "investors", "trust-center", "privacy", "terms", "cookies",
 ]);
 
+const CASE_AREAS = new Set(["national", "bankca", "signing", "onboarding", "openbanking", "security", "govdigital"]);
+const USE_CASE_PILLARS = new Set(["identity", "cyber", "gov", "finance", "ai"]);
+
 const NESTED: Record<string, string> = {
   "pqc-lab": "/innovation/pqc-lab",
   culture: "/about/culture",
@@ -71,6 +74,8 @@ export function hashToPath(href: string): string {
 /** `services-pricing` → `/services#pricing`, an unknown `resources-*` → `/resources`, etc. */
 function anchorFamily(key: string): string | null {
   const m = /^(services|about|insights|customers|use-cases)-(.+)$/.exec(key);
+  // The solution areas of the case study library and the pillars of the use case library are pages of their own.
+  if (m && ((m[1] === "customers" && CASE_AREAS.has(m[2])) || (m[1] === "use-cases" && USE_CASE_PILLARS.has(m[2])))) return `/${m[1]}/${m[2]}`;
   if (m) return `/${m[1]}#${m[2]}`;
   if (key.startsWith("resources-")) return "/resources";
   // A single report has no page yet.

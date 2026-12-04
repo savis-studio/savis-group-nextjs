@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
 import { CaseCard } from "@/components/home/CaseCard";
 import { PageShell } from "@/components/page/PageShell";
+import { CaseLibrary } from "@/components/hubs/CaseLibrary";
 import { CaseArch } from "@/components/solutions/CaseArch";
 import { NextSteps } from "@/components/solutions/Blocks";
 import { Layers } from "@/components/solutions/Layers";
@@ -23,12 +24,17 @@ import { logicalToArch } from "@/lib/uc-arch";
 import { watchFilms } from "@/lib/watch";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => getCases().map((c) => ({ id: c.id }));
+// A solution area (national, bankca, ...) is a page of its own next to the case studies.
+const categoryOf = (id: string) => getCaseCategories().find((c) => c.id === id && getCases().some((x) => x.cat === id));
+export const generateStaticParams = () => [...getCaseCategories().filter((c) => categoryOf(c.id)), ...getCases()].map((c) => ({ id: c.id }));
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const c = getCaseDetail((await params).id);
+  const id = (await params).id;
+  const area = categoryOf(id);
+  if (area) return buildMetadata({ title: `${area.name} case studies`, description: (area as { lead?: string }).lead ?? area.name, path: `/customers/${id}` });
+  const c = getCaseDetail(id);
   if (!c) return {};
   return buildMetadata({ title: `${c.client}: ${c.title}`, description: c.summary, path: `/customers/${c.id}` });
 }
@@ -40,7 +46,9 @@ const Tick = () => (
 );
 
 export default async function CasePage({ params }: Props) {
-  const c = getCaseDetail((await params).id);
+  const id = (await params).id;
+  if (categoryOf(id)) return <CaseLibrary catId={id} />;
+  const c = getCaseDetail(id);
   if (!c) notFound();
   const cat = getCaseCategories().find((x) => x.id === c.cat);
   const category = cat?.name ?? "";
@@ -57,7 +65,7 @@ export default async function CasePage({ params }: Props) {
       title={c.title}
       aside={<HeroCard spec={caseThumb(c as never)} />}
       lead={c.summary}
-      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/customers" }, ...(category ? [{ label: category, href: "/customers" }] : [])]}
+      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/customers" }, ...(category ? [{ label: category, href: `/customers/${c.cat}` }] : [])]}
       actions={<Button href="/contact" onBand>Discuss a similar project</Button>}
       cta={false}
     >
