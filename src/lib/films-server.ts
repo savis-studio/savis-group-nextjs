@@ -30,3 +30,10 @@ export const stripFilms = (): Film[] => {
   const all = productFilms();
   return all.length ? all : [FILMS.brand, FILMS.services];
 };
+
+/** A page film that is not a product film (Trust Center, PQC Lab): its video is in films/<slug>.mp4 and its poster in public/images/video. Nothing when either file is missing. */
+export function pageFilm(slug: string, label: string): Film | undefined {
+  const poster = `/images/video/${slug}.jpg`;
+  if (!hasVideo(slug) || !hasPoster(poster)) return undefined;
+  return { src: `/film/${slug}.mp4`, poster, title: label, text: "", label };
+}

@@ -44,8 +44,8 @@ export default function IntegrityPage() {
         </p>
       </Section>
       <Section>
-        <CtaBanner title="Speak up" action={<Button href={REPORT} onBand>Report a concern</Button>}>
-          If you see conduct that may break the law or these principles - by SAVIS staff, partners or suppliers - tell us. Reports are handled confidentially and without retaliation against anyone who reports in good faith.
+        <CtaBanner title="Speak up" action={<><Button href={REPORT} onBand>Report a concern</Button> <Button href="/trust-center" variant="ghost" onBand>Report a vulnerability</Button></>}>
+          If you see conduct that may break the law or these principles - by SAVIS staff, partners or suppliers - tell us. Reports are handled confidentially and without retaliation against anyone who reports in good faith. Security vulnerabilities can be reported through the Trust Center.
         </CtaBanner>
       </Section>
     </PageShell>

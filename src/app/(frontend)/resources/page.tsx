@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { ReportRows } from "@/components/resources/ReportRows";
+import { getReports } from "@/lib/reports";
 import { PageShell } from "@/components/page/PageShell";
 import { LibraryTabs } from "@/components/resources/LibraryParts";
 import { ResourceArt } from "@/components/resources/ResourceArt";
@@ -34,6 +37,9 @@ function Pick({ card }: { card: ResourceCard }) {
 }
 
 export default async function ResourcesPage() {
+  // Reports come from the CMS: read at request time, as on /resources/reports.
+  await connection();
+  const reports = await getReports();
   const articles = await getArticles();
   const posts = blogPosts(articles).slice(0, 8);
   const featured = resourceSets(articles)[0];
@@ -49,6 +55,8 @@ export default async function ResourcesPage() {
       lead="Datasheets, solution brochures and briefs, videos and expert articles - in one library."
     >
       <LibraryTabs />
+
+      {reports.length > 0 && <Section id="reports"><ReportRows reports={reports} /></Section>}
 
       <section className="sv-libband">
         <div className="sv-wrap">
