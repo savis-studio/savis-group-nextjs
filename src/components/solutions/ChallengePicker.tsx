@@ -84,7 +84,7 @@ export function ChallengePicker({ panels }: { panels: ChallengePanel[] }) {
                 <span className="sv-chal__k" style={{ marginTop: 14 }}>Services that deliver it</span>
                 <div className="sv-chal__svc">
                   {SERVICE_CHIPS[pi].map((c) => (
-                    <SmartLink key={c.name} href="/services#pro">
+                    <SmartLink key={c.name} href="/services#professional">
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: c.svg }} />
                       <span><b>{c.name}</b><em>Professional Services</em></span>
                     </SmartLink>

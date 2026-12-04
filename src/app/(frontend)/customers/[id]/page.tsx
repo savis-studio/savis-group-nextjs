@@ -57,7 +57,7 @@ export default async function CasePage({ params }: Props) {
       title={c.title}
       aside={<HeroCard spec={caseThumb(c as never)} />}
       lead={c.summary}
-      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/customers" }, ...(category ? [{ label: category, href: `/customers#${c.cat}` }] : [])]}
+      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/customers" }, ...(category ? [{ label: category, href: "/customers" }] : [])]}
       actions={<Button href="/contact" onBand>Discuss a similar project</Button>}
       cta={false}
     >

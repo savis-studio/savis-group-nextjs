@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: Props) {
   const inds = industriesOfProduct(p.slug);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
 
-  const film = filmOfProduct(p.slug);
+  const film = d ? filmOfProduct(p.slug) : null; // the player sits in the detail block
   const links = [
     ...(film ? [{ href: "#video", label: "Video" }] : []),
     ...(d ? [{ href: "#features", label: "Features" }] : story ? [{ href: "#overview", label: "Overview" }] : []),
