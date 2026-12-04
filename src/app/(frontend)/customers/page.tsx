@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { CaseCard } from "@/components/home/CaseCard";
+import { SmartLink } from "@/components/ui/SmartLink";
+import { Thumb } from "@/components/ui/Thumb";
 import { InsightsTabs } from "@/components/insights/InsightsTabs";
 import { PageShell } from "@/components/page/PageShell";
-import { JumpBar } from "@/components/solutions/Blocks";
+import { HubFilter } from "@/components/hubs/HubFilter";
+import { NextSteps } from "@/components/solutions/Blocks";
 import { Button, Section, SectionHead } from "@/components/ui";
 import { getCaseCategories, getCases, getClientGroups } from "@/lib/content";
 import { INSIGHT_GROUPS } from "@/lib/insight-groups";
@@ -39,24 +41,32 @@ export default async function CustomersPage() {
           <Button href="/industries" variant="ghost" onBand>Browse industries</Button>
         </>
       }
+      cta={false}
     >
       <InsightsTabs groups={tabs} current="cases" base="/insights" />
-      <JumpBar links={cats.map((c) => ({ href: `#${c.id}`, label: c.name }))} />
-      {cats.map((c, i) => {
-        const items = cases.filter((x) => x.cat === c.id);
-        if (!items.length) return null;
-        return (
-          <Section key={c.id} id={c.id} tone={i % 2 ? "surface" : "default"}>
-            <SectionHead eyebrow={`${items.length} stories`} title={c.name} />
-            {c.lead && <p style={{ margin: "0 0 var(--space-30)", maxWidth: 760, color: "var(--muted)" }}>{c.lead}</p>}
-            <div className="sv-cols3">
-              {items.map((x) => <CaseCard key={x.id} item={x} category={c.name} />)}
-            </div>
-          </Section>
-        );
-      })}
+      <HubFilter
+        label="Filter case studies"
+        chips={[
+          { id: "all", label: "All", count: cases.length },
+          ...cats.filter((c) => cases.some((x) => x.cat === c.id)).map((c) => ({ id: c.id, label: c.name, count: cases.filter((x) => x.cat === c.id).length })),
+          { id: "trusted", label: "Trusted by", href: "#clients" },
+        ]}
+      >
+        <Section>
+          <div className="sv-hfg sv-hfg--3">
+            {cases.map((x) => (
+              <div key={x.id} data-hf-g={x.cat} className="sv-hf__c">
+                <SmartLink href={`/customers/${x.id}`} className="sv-hfc">
+                  <Thumb spec={caseThumb(x as never)} />
+                  <span className="sv-hfc__b"><em>{x.client}{(x as { year?: number | string }).year ? ` · ${(x as { year?: number | string }).year}` : ""}</em><b>{x.title}</b><span>{x.summary}</span></span>
+                </SmartLink>
+              </div>
+            ))}
+          </div>
+        </Section>
+      </HubFilter>
       <Section tone="surface" id="clients">
-        <SectionHead eyebrow="Our clients" title="Organizations we serve" />
+        <SectionHead eyebrow="Trusted by" title="Government, banks and enterprises" />
         {getClientGroups().map(([group, names]) => (
           <div key={group} style={{ marginBottom: "var(--space-30)" }}>
             <h3 style={{ margin: "0 0 10px", fontSize: 16 }}>{group}</h3>
@@ -66,6 +76,7 @@ export default async function CustomersPage() {
           </div>
         ))}
       </Section>
+      <NextSteps />
     </PageShell>
   );
 }
