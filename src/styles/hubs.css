@@ -51,3 +51,7 @@
 .sv-sector{margin-top:var(--space-30)}
 .sv-sector>h3{margin:0 0 14px;padding-left:10px;border-left:3px solid var(--brand);font:700 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
 .sv-libfeat{text-align:left;background:none;border:0;padding:0;font:inherit;cursor:pointer;width:100%}
+.sv-hf__bar a i{font-style:normal;font-weight:500;color:#8A94AB;margin-left:2px}
+.sv-hf__bar a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sv-hf__bar a[aria-current="page"] i{color:#CFE0FF}
+.sv-spot__v{display:block;border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,rgba(0,82,255,.28),transparent 70%)}

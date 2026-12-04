@@ -1,3 +1,4 @@
+import { UseCaseLibrary, pillarShort } from "@/components/hubs/UseCaseLibrary";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
 import { UxDemo } from "@/components/solutions/UxDemo";
 import { ZoneGraph } from "@/components/solutions/ZoneGraph";
@@ -17,23 +18,30 @@ import { WatchStrip } from "@/components/solutions/WatchStrip";
 import { watchFilms } from "@/lib/watch";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
 import {
-  getCase, getCaseCategories, getIndustry, getProduct, getUseCase, getUseCases, pillarById, roleTags,
+  getCase, getCaseCategories, getIndustry, getProduct, getUseCase, getUseCases, getPillars, pillarById, roleTags,
 } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => getUseCases().map((u) => ({ id: u.id }));
+// A pillar (identity, cyber, ...) is a page of its own next to the use cases.
+const pillarOf = (id: string) => getPillars().find((p) => p.id === id && getUseCases().some((u) => u.pillar === id));
+export const generateStaticParams = () => [...getPillars().filter((p) => pillarOf(p.id)), ...getUseCases()].map((u) => ({ id: u.id }));
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const u = getUseCase((await params).id);
+  const id = (await params).id;
+  const area = pillarOf(id);
+  if (area) return buildMetadata({ title: `${pillarShort(id)} use cases`, description: area.pitch, path: `/use-cases/${id}` });
+  const u = getUseCase(id);
   if (!u) return {};
   return buildMetadata({ title: u.name, description: u.tagline.length < 110 ? `${u.tagline} ${u.problem}` : u.tagline, path: `/use-cases/${u.id}` });
 }
 
 export default async function UseCasePage({ params }: Props) {
-  const u = getUseCase((await params).id);
+  const id = (await params).id;
+  if (pillarOf(id)) return <UseCaseLibrary pillarId={id} />;
+  const u = getUseCase(id);
   if (!u) notFound();
   const pillar = pillarById(u.pillar);
   const products = u.products.flatMap((s) => getProduct(s) ?? []);
@@ -54,7 +62,7 @@ export default async function UseCasePage({ params }: Props) {
       trail={[
         { label: "Solutions & Products", href: "/solutions" },
         { label: "Use cases", href: "/use-cases" },
-        ...(pillar ? [{ label: pillar.name, href: `/use-cases#${pillar.id}` }] : []),
+        ...(pillar ? [{ label: pillar.name, href: `/use-cases/${pillar.id}` }] : []),
       ]}
       actions={
         <>
