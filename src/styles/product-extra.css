@@ -1,0 +1,13 @@
+/* Generated from the mockup: styles of the product detail extras. */
+@media (max-width: 640px) { .dt-tbl.reg-tbl { overflow: visible; } }
+@media (max-width: 640px) { .reg-tbl table, .reg-tbl tbody, .reg-tbl tr, .reg-tbl th, .reg-tbl td { display: block; width: 100% !important; min-width: 0px !important; } }
+@media (max-width: 640px) { .reg-tbl thead { display: none; } }
+@media (max-width: 640px) { .reg-tbl tr { border-bottom: 1px solid rgb(225, 231, 242); padding: 8px 0px; } }
+@media (max-width: 640px) { .reg-tbl th { background: none !important; padding: 6px 14px 2px !important; white-space: normal !important; } }
+@media (max-width: 640px) { .reg-tbl td { padding: 2px 14px 8px !important; } }
+.dt-flow.dt-flow3 { grid-template-columns: repeat(3, minmax(0px, 1fr)) !important; }
+@media (max-width: 760px) { .dt-flow.dt-flow3 { grid-template-columns: 1fr !important; } }
+.dt-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; counter-reset: f 0; }
+.dt-flow div { position: relative; padding: 16px; border-radius: 14px; background: var(--raised); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.dt-flow div b { color: var(--brand); }
+.dt-flow div span { font-size: 14px; color: var(--text); }

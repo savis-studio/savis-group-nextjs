@@ -1,6 +1,7 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Chip } from "@/components/ui";
+import { Icon3d } from "@/components/ui/Icon3d";
 import { SmartLink } from "@/components/ui/SmartLink";
 
 /** Numbered capability cards. */
@@ -9,6 +10,7 @@ export function FeatureGrid({ items }: { items: Array<[title: string, text: stri
     <div className="sv-feat">
       {items.map(([t, d], i) => (
         <div key={t} className="sv-feat__item">
+          <Icon3d text={`${t} ${d}`} index={i} />
           <i>{String(i + 1).padStart(2, "0")}</i>
           <b>{t}</b>
           <span>{d}</span>
@@ -19,9 +21,10 @@ export function FeatureGrid({ items }: { items: Array<[title: string, text: stri
 }
 
 /** Card with an eyebrow label and either a bullet list or standard chips. */
-export function InfoCard({ label, items, chips }: { label: string; items?: string[]; chips?: string[] }) {
+export function InfoCard({ label, items, chips, iconIndex }: { label: string; items?: string[]; chips?: string[]; iconIndex?: number }) {
   return (
     <div className="sv-card sv-info">
+      {iconIndex != null && <Icon3d text={`${label} ${(label + (items ?? chips ?? []).join("")).slice(0, 80)}`} index={iconIndex} />}
       <span className="sv-eyebrow">{label}</span>
       {items && <ul className="sv-ticks">{items.map((x) => <li key={x}>{x}</li>)}</ul>}
       {chips && <div className="sv-info__chips">{chips.map((x) => <Chip key={x}>{x}</Chip>)}</div>}
@@ -45,7 +48,7 @@ export function Roadmap({ title, notes }: { title: string; notes?: string[] }) {
       <h3>{title}</h3>
       <ol>
         {ROADMAP_STEPS.map((s, i) => (
-          <li key={s}>
+          <li key={s} style={{ "--i": i } as CSSProperties}>
             <span>{String(i + 1).padStart(2, "0")}</span>
             <b>{s}</b>
             <p>{notes?.[i] ?? generic[i]}</p>

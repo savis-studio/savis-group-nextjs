@@ -1,3 +1,4 @@
+import { ProductTile } from "@/components/ui/ProductTile";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
@@ -114,13 +115,7 @@ export default async function CasePage({ params }: Props) {
         <Section tone="surface" id="products">
           <SectionHead eyebrow="Products used" title="Built with SAVIS technology" />
           <div className="sv-grid">
-            {products.map((p) => {
-              const film = filmOfProduct(p.slug);
-              const thumb = film
-                ? <span className="sv-cthumb" style={{ backgroundImage: `url(${film.poster})` }} aria-hidden="true"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg></i></span>
-                : <Thumb spec={productThumb(p)} />;
-              return <ProductCard key={p.slug} thumb={thumb} name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`} />;
-            })}
+            {products.map((p) => <ProductTile key={p.slug} p={p} />)}
           </div>
         </Section>
       )}

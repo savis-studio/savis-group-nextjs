@@ -1,5 +1,7 @@
+import type { CSSProperties, ReactNode } from "react";
 import { thumbArt, vxArt, type ThumbSpec } from "@/lib/thumbs";
 import { cn } from "./cn";
+import { SmartLink } from "./SmartLink";
 
 /** Card thumbnail: animated scene art on a colour-family background. Server-rendered; `VxActivate` starts the animation. */
 export function Thumb({ spec, big, tone, className }: { spec: ThumbSpec; big?: boolean; tone?: string; className?: string }) {
@@ -29,4 +31,23 @@ export function IndustryThumb({ icon, tag, tone, seed }: { icon: string; tag: st
       {tag && <span className="vxc-tag">{tag}</span>}
     </span>
   );
+}
+
+/** A card that opens with the mockup's generated banner, bleeding to the card edges. */
+export function BannerCard({ ban, hideTag, href, className, children }: { ban?: { art: string; seed: number; pal: string; tag: string }; hideTag?: boolean; href?: string; className?: string; children: ReactNode }) {
+  const pad = "var(--space-26)";
+  const cls = cn("sv-card", href && "sv-card--link", ban && "vxc", className);
+  const style = { "--vxc-pt": pad, "--vxc-pr": pad, "--vxc-pl": pad } as CSSProperties;
+  const body = (
+    <>
+      {ban && (
+        <span className={cn("vxc-ban", `p-${ban.pal}`)} aria-hidden="true">
+          <span dangerouslySetInnerHTML={{ __html: vxArt(ban.art, ban.seed) }} />
+          {ban.tag && !hideTag && <span className="vxc-tag">{ban.tag}</span>}
+        </span>
+      )}
+      {children}
+    </>
+  );
+  return href ? <SmartLink href={href} className={cls} style={style}>{body}</SmartLink> : <div className={cls} style={style}>{body}</div>;
 }

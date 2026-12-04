@@ -20,7 +20,7 @@ export function ProductCard({ name, description, tags = [], href, className, thu
       {thumb}
       <b>{name}</b>
       <span className="sv-prod__d">{description}</span>
-      {tags.length > 0 && <span className="sv-prod__meta">{tags.map((t) => <Chip key={t}>{t}</Chip>)}</span>}
+      {tags.length > 0 && <span className="sv-prod__meta">{tags.map((t) => (t === "New" || t === "Service" || t === "R&D" ? <Chip key={t}>{t}</Chip> : <span key={t} className={cn("sv-role", /^CORE/.test(t) && "sv-role--core", /^PARTNER/.test(t) && "sv-role--partner")}>{t}</span>))}</span>}
     </>
   );
   if (href) return <SmartLink href={href} className={cn("sv-prod", className)}>{body}</SmartLink>;

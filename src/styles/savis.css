@@ -226,8 +226,13 @@ select.sv-field__control{appearance:none;padding-right:40px;background-image:lin
 
 @media (max-width:900px){.sv-media:not(.sv-media--diagram) .sv-media__cap{position:static;background:var(--surface-inverse);padding:14px 18px}.sv-kv li{grid-template-columns:120px minmax(0,1fr)}.sv-mega__in{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.sv-btn,.sv-card--link,.sv-prod,.sv-pillar,.sv-news{transition:none}.sv-btn--primary::after{display:none}.sv-btn:hover,.sv-card--link:hover,a.sv-pillar:hover{transform:none}}
-.sv-section{background:var(--bg);padding-block:var(--space-72)}
+.sv-section{background:var(--bg);padding-block:88px}
 .sv-section--surface{background:var(--surface)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .sv-search__k{font:600 11px var(--font-body);border:1px solid var(--line-strong);border-radius:5px;padding:1px 5px;color:var(--muted);margin-left:2px}
 @media (max-width:1280px){.sv-search__t,.sv-search__k{display:none}.sv-search{width:var(--input-h);padding:0}}
+
+/* Role tags of product cards (SAVIS, CORE TECHNOLOGY, PARTNER) as in the mockup */
+.sv-role{font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.sv-role--core{border-color:#7A3CFF;color:#7A3CFF}
+.sv-role--partner{border-color:var(--warn);color:var(--warn)}
