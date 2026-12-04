@@ -78,10 +78,10 @@ export default async function GroupPage({ params }: Props) {
       }
       cta={false}
     >
-      <JumpBar pills links={links} actions={<Button href="/contact">Request a demo</Button>} />
+      <JumpBar pills links={links} actions={<Button href="/contact">Request the brief</Button>} />
 
       <Section id="products">
-        <SectionHead eyebrow="Products" title={`${products.length} product${products.length === 1 ? "" : "s"} in ${name}`} />
+        <SectionHead eyebrow="Products" title={`Products in ${name}`} />
         <div className="sv-grid">
           {products.map((x) => (
             <ProductCard key={x.slug} thumb={<Thumb spec={filmOfProduct(x.slug) ? { ...productThumb(x), left: "▶ Video" } : productThumb(x)} />} name={x.name} description={x.desc} tags={roleTags(x)} href={`/products/${x.slug}`} />
@@ -91,7 +91,7 @@ export default async function GroupPage({ params }: Props) {
 
       {arch && (
         <Section tone="surface" id="architecture">
-          <SectionHead eyebrow="Architecture" title={`How ${name} works in your environment`} />
+          <SectionHead eyebrow="Architecture" title={`How ${name} fits together`} />
           <ArchGraph arch={arch} name={name} />
         </Section>
       )}
@@ -122,7 +122,7 @@ export default async function GroupPage({ params }: Props) {
 
       {cases.length > 0 && (
         <Section id="cases">
-          <SectionHead eyebrow="Used in" title="Proven in production" />
+          <SectionHead eyebrow="Used in" title="Case studies" />
           <div className="sv-cols3">
             {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
           </div>

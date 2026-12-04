@@ -306,6 +306,62 @@
   ]
  },
  {
+  "cat": "Insight",
+  "type": "insight",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "id": "pix-med-2-ten-months-on",
+  "scene": "finance",
+  "pub": "2026-12-03T20:00:00+07:00",
+  "title": "Pix MED 2.0, ten months on: tracing mule chains across instant payments",
+  "sum": "Since 2 February 2026, every Pix participant in Brazil must run MED 2.0, which follows stolen money beyond the first receiving account. Here is how it works, what it changed for banks and what it means for fraud teams elsewhere.",
+  "tags": [
+   "Pix fraud",
+   "MED 2.0",
+   "mule accounts",
+   "instant payments fraud",
+   "Banco Central do Brasil",
+   "fund tracing"
+  ],
+  "sources": [
+   {
+    "name": "Banco Central do Brasil - MED 2.0 (Circuito Pix, day 1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/MED/MED_2-0_Circuito_Pix-Dia_1.pdf"
+   },
+   {
+    "name": "Banco Central do Brasil - Fórum Pix, 26 March 2026",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Forum_Pix_Plenaria/20260326-Forum_Pix.pdf"
+   },
+   {
+    "name": "Agência Brasil - New Pix security rules take effect (2 February 2026)",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-02/novas-regras-de-seguranca-do-pix-entram-em-vigor-veja-mudancas"
+   },
+   {
+    "name": "Agência Gov - Pix celebrates six years (November 2026)",
+    "url": "https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil"
+   },
+   {
+    "name": "O POVO+ - Pix scam recoveries, January 2022 to April 2026, based on Banco Central data",
+    "url": "https://mais.opovo.com.br/reportagens-especiais/2026/07/24/a-cada-rs-100-em-golpes-no-pix-instituicoes-devolvem-apenas-rs-890.html"
+   }
+  ],
+  "body": [
+   "<div class=\"af-key\"><b>In brief.</b> The original Special Return Mechanism (MED, created in 2021) could only block funds in the first account that received a fraudulent Pix. Fraudsters simply moved the money on within seconds. MED 2.0, mandatory since 2 February 2026, traces the money through a graph of onward transfers and lets the victim's bank request blocks and returns along the whole chain.</div>",
+   "<h2 class=\"af-h\">The scale of the problem</h2>",
+   "<div class=\"af-stats\"><div><b>154m</b><span>individual Pix users in October 2026, about 89% of adults</span></div><div><b>76bn</b><span>Pix transactions from January to October 2026</span></div><div><b>9.3%</b><span>average share of contested amounts recovered under the original MED in 2025</span></div></div>",
+   "An analysis of Banco Central data by O POVO+ found about R$2.2 billion returned against at least R$24.5 billion lost to Pix fraud between January 2022 and April 2026, and named insufficient balance in fraudsters' accounts as the main reason money was not recovered. That is the gap MED 2.0 is designed to close.",
+   "<h2 class=\"af-h\">How MED 2.0 works</h2>",
+   "<div class=\"af-flow\"><div class=\"af-st\"><span class=\"af-n\">1</span><b>Contest</b><p>The victim reports the fraud in the bank's app; a self-service contest button has been required since October 2025.</p></div><div class=\"af-st\"><span class=\"af-n\">2</span><b>Trace</b><p>Starting from the root transaction, the central DICT directory follows outgoing transfers using parameters such as minimum amount, time between hops and maximum depth.</p></div><div class=\"af-st\"><span class=\"af-n\">3</span><b>Block</b><p>Receiving institutions block the amounts in each notice and have up to 7 days to analyze and accept or reject it.</p></div><div class=\"af-st\"><span class=\"af-n\">4</span><b>Return</b><p>Once accepted notices form a continuous path, the paying institution starts the return within 72 hours; confirmed fraudsters are flagged in DICT.</p></div></div>",
+   "<h2 class=\"af-h\">The rollout in 2026</h2>",
+   "<div class=\"af-lay\"><div class=\"af-l\" style=\"--w:56%;--k:0\"><div class=\"af-lb\"><b>October 2025</b><span>Self-service contest button in all Pix apps</span></div><em>Live</em></div><div class=\"af-l\" style=\"--w:64.8%;--k:1\"><div class=\"af-lb\"><b>2 February 2026</b><span>MED 2.0 mandatory for all participants; old and new flows coexist</span></div><em>Live</em></div><div class=\"af-l\" style=\"--w:73.6%;--k:2\"><div class=\"af-lb\"><b>11 May 2026</b><span>Deeper transaction graphs in production; old infraction notice retired</span></div><em>Live</em></div><div class=\"af-l\" style=\"--w:82.4%;--k:3\"><div class=\"af-lb\"><b>2026-2027 agenda</b><span>Criteria for well-founded suspicion of fraud, fraud alerts and a machine-learning fraud probability indicator</span></div><em>Planned</em></div></div>",
+   "<h2 class=\"af-h\">What it means for fraud teams</h2>",
+   "<div class=\"af-grid g3\"><div class=\"af-c\"><b>Speed is everything</b><ul><li>Tracing only helps if money is still in an account</li><li>Detect and contest within minutes, not days</li></ul></div><div class=\"af-c\"><b>Mules are the target</b><ul><li>Every hop is an account someone opened</li><li>Graph analytics and device links find them before they receive funds</li></ul></div><div class=\"af-c\"><b>Operations at scale</b><ul><li>7-day analysis windows and 72-hour return deadlines</li><li>Case tooling and automation for receiving-side reviews</li></ul></div><div class=\"af-c\"><b>Lessons beyond Brazil</b><ul><li>Instant payment schemes elsewhere face the same race</li><li>Central tracing plus bank-side mule detection works best together</li></ul></div></div>",
+   "<h2 class=\"af-h\">How SAVIS helps</h2>",
+   "<a href=\"#p-fraud-prevention\">Fraud Prevention & Risk Management</a> combines graph intelligence with <a href=\"#p-device-intelligence\">Device Intelligence</a> to expose mule accounts and the devices behind them, and provides case management for the review and return deadlines that schemes like MED 2.0 impose. See also our earlier post on mule accounts and graph analytics.",
+   "<div class=\"af-key\"><b>Go deeper with SAVIS Research.</b> Free whitepapers: <a href=\"#report-fr-graph-governance-2026\">Graph intelligence, AI agents and governed AI for fraud operations</a> · <a href=\"#report-fr-operations-2026\">Integrating, securing and operating a fraud decisioning platform</a></div>"
+  ]
+ },
+ {
   "id": "ecb-digital-euro-progress-report-pilot-2027",
   "cat": "Industry news",
   "type": "news",
@@ -391,6 +447,57 @@
   ]
  },
  {
+  "cat": "Insight",
+  "type": "insight",
+  "date": "2 December 2026",
+  "iso": "2026-12-02",
+  "id": "device-trust-scoring-one-risk-decision",
+  "scene": "verify",
+  "pub": "2026-12-02T20:00:00+07:00",
+  "title": "Device trust scoring: turning root, hooking, emulator and SIM-swap signals into one risk decision",
+  "sum": "Collecting device signals is the easy part. The hard part is turning dozens of them into one decision per login or payment that is accurate, explainable and fair to genuine customers.",
+  "tags": [
+   "device trust",
+   "device risk score",
+   "SIM swap",
+   "Play Integrity",
+   "App Attest",
+   "fraud decisioning"
+  ],
+  "sources": [
+   {
+    "name": "Android Developers - Play Integrity API: integrity verdicts",
+    "url": "https://developer.android.com/google/play/integrity/verdicts"
+   },
+   {
+    "name": "Apple Developer - Establishing your app's integrity (App Attest)",
+    "url": "https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity"
+   },
+   {
+    "name": "CAMARA / GSMA Open Gateway - SIM Swap API (Telefónica developer documentation)",
+    "url": "https://developers.opengateway.telefonica.com/docs/simswap"
+   },
+   {
+    "name": "OWASP MASVS - Resilience",
+    "url": "https://mas.owasp.org/MASVS/"
+   }
+  ],
+  "body": [
+   "<div class=\"af-key\"><b>In brief.</b> Our 24 November post explained what device intelligence sees. This one is about what to do with it. A good device trust score combines attested platform verdicts, in-app detections and network signals, weights them by how much they really predict fraud, and returns a decision with reasons, so that a rooted phone with a clean history is treated differently from a rooted phone that just had its SIM swapped.</div>",
+   "<h2 class=\"af-h\">Four families of signals</h2>",
+   "<div class=\"af-grid \"><div class=\"af-c\"><b>Attested platform verdicts</b><p>Google's Play Integrity API reports device, app and environment verdicts, including apps that can capture the screen, control the device or draw overlays. Apple's App Attest lets a server check that requests come from a genuine instance of the app.</p></div><div class=\"af-c\"><b>In-app detections</b><p>Root and jailbreak, hooking frameworks, debuggers, repackaging and emulators, detected by protections inside the app.</p></div><div class=\"af-c\"><b>Network and telecom</b><p>IP reputation, proxies and VPNs, and a recent SIM change, which mobile operators expose through the CAMARA SIM Swap API in GSMA Open Gateway.</p></div><div class=\"af-c\"><b>History and links</b><p>How long the device has been known, which accounts and payees it has touched, and how fast those links appeared.</p></div></div>",
+   "<h2 class=\"af-h\">From signals to a score</h2>",
+   "<div class=\"af-flow\"><div class=\"af-st\"><span class=\"af-n\">1</span><b>Normalize</b><p>Convert every signal into a common form: present, absent, unknown, with a timestamp and source.</p></div><div class=\"af-st\"><span class=\"af-n\">2</span><b>Weight</b><p>Use confirmed fraud outcomes to learn which signals and combinations predict loss, rather than fixed penalties.</p></div><div class=\"af-st\"><span class=\"af-n\">3</span><b>Combine</b><p>Treat combinations as stronger than single signals: a new SIM plus a new device plus a new payee is very different from any one alone.</p></div><div class=\"af-st\"><span class=\"af-n\">4</span><b>Decide</b><p>Map the score to an action for this specific operation, with reason codes the analyst and the customer journey can use.</p></div></div>",
+   "<h2 class=\"af-h\">One score, different thresholds</h2>",
+   "<div class=\"af-lay\"><div class=\"af-l\" style=\"--w:56%;--k:0\"><div class=\"af-lb\"><b>Viewing a balance</b><span>Low impact; allow unless the device is clearly compromised</span></div><em>Allow</em></div><div class=\"af-l\" style=\"--w:64.8%;--k:1\"><div class=\"af-lb\"><b>Adding a payee</b><span>Medium impact; step up on weak device trust or a recent SIM change</span></div><em>Step up</em></div><div class=\"af-l\" style=\"--w:73.6%;--k:2\"><div class=\"af-lb\"><b>First payment to a new payee</b><span>High impact; hold or call back when several risk signals combine</span></div><em>Hold</em></div><div class=\"af-l\" style=\"--w:82.4%;--k:3\"><div class=\"af-lb\"><b>Changing phone number or limits</b><span>Critical; strongest checks and a cooling-off period</span></div><em>Review</em></div></div>",
+   "<h2 class=\"af-h\">Pitfalls to avoid</h2>",
+   "<div class=\"af-grid \"><div class=\"af-c\"><b>Treating root as fraud</b><ul><li>Many genuine users have modified devices</li><li>Score root higher only when combined with other risk</li></ul></div><div class=\"af-c\"><b>Unknown is not safe</b><ul><li>Missing attestation can mean an emulator or an old phone</li><li>Track unknowns separately</li></ul></div><div class=\"af-c\"><b>Stale signals</b><ul><li>A SIM swap last year matters less than one yesterday</li><li>Decay signals over time</li></ul></div><div class=\"af-c\"><b>No feedback loop</b><ul><li>Feed confirmed fraud and false positives back</li><li>Re-tune weights regularly</li></ul></div></div>",
+   "<h2 class=\"af-h\">How SAVIS helps</h2>",
+   "<a href=\"#p-device-fingerprint-sdk\">Device Fingerprint SDK</a> and <a href=\"#p-rasp-plus\">RASP+</a> collect in-app signals, <a href=\"#p-device-intelligence\">Device Intelligence</a> combines them with platform verdicts and network data into a device trust score, and <a href=\"#p-fraud-prevention\">Fraud Prevention & Risk Management</a> turns that score into an allow, step-up, hold or block decision per operation.",
+   "<div class=\"af-key\"><b>Go deeper with SAVIS Research.</b> Free whitepapers: <a href=\"#report-fr-decisioning-2026\">Know the device, understand the context, decide the risk</a> · <a href=\"#report-mp-signals-2026\">Signals, privacy and platform policy for mobile app protection</a></div>"
+  ]
+ },
+ {
   "id": "sweden-sverigeid-state-eid-opens-applications-december-2026",
   "cat": "Industry news",
   "type": "news",
@@ -423,6 +530,57 @@
    "<h2 class=\"af-h\">Why it matters</h2>",
    "<p>Sweden is one of the few EU states where a private bank ID dominates, and SverigeID adds a state-run, card-bound credential at high assurance just as EUDI Wallets arrive. The slow connection of agencies shows that relying-party integration, not issuance, is often the bottleneck for a <a href=\"#p-national-eid-trust\">national eID trust platform</a> and for <a href=\"#p-smart-card-piv\">smart-card based credentials</a>.</p>",
    "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/swedens-state-e-id-opens-for-applications-with-few-services-connected/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (30 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "cat": "Insight",
+  "type": "insight",
+  "date": "1 December 2026",
+  "iso": "2026-12-01",
+  "id": "chile-data-protection-law-21719-postponed-2027",
+  "scene": "identity",
+  "pub": "2026-12-01T20:00:00+07:00",
+  "title": "Chile's data protection law moves to October 2027: what banks, fintechs and identity providers should do with the extra time",
+  "sum": "Law 21.719 was due to apply on 1 December 2026. Law 21.855, published on 23 November 2026, moved that date to 15 October 2027 but left the obligations unchanged. Here is what the law requires and how to use the extra ten months.",
+  "tags": [
+   "Ley 21.719",
+   "Ley 21.855",
+   "Chile data protection",
+   "protección de datos Chile",
+   "biometric data",
+   "automated decisions"
+  ],
+  "sources": [
+   {
+    "name": "Diario Oficial - Ley 21.855 (23 November 2026)",
+    "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf"
+   },
+   {
+    "name": "Diario Oficial - Ley 21.719 (13 December 2024)",
+    "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf"
+   },
+   {
+    "name": "Diario Constitucional - Law postponing data protection rules published",
+    "url": "https://www.diarioconstitucional.cl/legislativo/publican-ley-que-posterga-la-entrada-en-vigor-de-la-normativa-sobre-proteccion-de-datos-personales"
+   },
+   {
+    "name": "Ministry of Economy - Government proposes extending the implementation period (September 2026)",
+    "url": "https://www.economia.gob.cl/2026/09/01/gobierno-propone-ampliar-plazo-para-implementar-nueva-ley-de-proteccion-de-datos-y-institucionalidad.htm"
+   }
+  ],
+  "body": [
+   "<div class=\"af-key\"><b>In brief.</b> Chile's new personal data protection law, Law 21.719, was published in December 2024 and was set to apply from 1 December 2026. On 23 November 2026, Law 21.855 replaced that date with 15 October 2027 and enlarged the board of the new Personal Data Protection Agency. The principles, rights, obligations and sanctions did not change. For banks, fintechs and identity providers, the deadline moved; the work did not.</div>",
+   "<h2 class=\"af-h\">What changed on 23 November 2026</h2>",
+   "<div class=\"af-grid g3\"><div class=\"af-c\"><b>New date</b><p>Law 21.719 and the Agency's enforcement powers apply from 15 October 2027 instead of 1 December 2026.</p></div><div class=\"af-c\"><b>Stronger Agency board</b><p>The Consejo Directivo grows from three to five members with six-year, staggered terms; the first nominations go to the Senate in December 2026.</p></div><div class=\"af-c\"><b>What stays the same</b><p>Rights, legal bases, security and breach duties, international transfer rules and the sanctions regime.</p></div></div>",
+   "The Ministry of Economy said the extension was meant to let the Agency install itself, set standards and begin enforcement with clear criteria, and to give public bodies and companies time to adapt their systems. Until October 2027, Law 19.628 continues to apply in its current form.",
+   "<h2 class=\"af-h\">What Law 21.719 requires of identity and fraud teams</h2>",
+   "<div class=\"af-grid g3\"><div class=\"af-c\"><b>Biometric data is sensitive</b><p>The law lists biometric data among sensitive data and requires express consent and specific information before processing fingerprints, face, iris or voice for identification.</p></div><div class=\"af-c\"><b>Legal bases</b><p>Consent is the general rule; processing without consent is allowed for legal obligations, contracts and legitimate interest, which must not override the holder's rights.</p></div><div class=\"af-c\"><b>Automated decisions</b><p>Individuals may object to decisions based solely on automated processing, including profiling, that significantly affect them; safeguards such as human review apply even where exceptions exist.</p></div><div class=\"af-c\"><b>Rights</b><p>Access, rectification, deletion, objection, portability and blocking.</p></div><div class=\"af-c\"><b>Breach notification</b><p>Report to the Agency without undue delay when a breach poses a reasonable risk; notify individuals when sensitive or financial data is involved.</p></div><div class=\"af-c\"><b>Sanctions</b><p>Fines of up to 5,000, 10,000 and 20,000 UTM for minor, serious and very serious infringements, with revenue-based fines of 2% or 4% for repeat serious cases at larger companies.</p></div></div>",
+   "<h2 class=\"af-h\">Using the extra ten months</h2>",
+   "<div class=\"af-flow\"><div class=\"af-st\"><span class=\"af-n\">1</span><b>Map</b><p>Inventory where biometric templates, selfies, liveness videos and device data are processed, by whom and for how long.</p></div><div class=\"af-st\"><span class=\"af-n\">2</span><b>Justify</b><p>Record the legal basis for each purpose, especially fraud prevention under legitimate interest and biometrics under express consent.</p></div><div class=\"af-st\"><span class=\"af-n\">3</span><b>Explain</b><p>Add human review and clear reasons to automated onboarding and fraud decisions that can block a customer.</p></div><div class=\"af-st\"><span class=\"af-n\">4</span><b>Prove</b><p>Prepare breach playbooks, transfer clauses and a compliance or prevention program the Agency can review.</p></div></div>",
+   "<p class=\"af-note\">This article is general information, not legal advice. Confirm obligations with Chilean counsel and the Agency's guidance as it is issued.</p>",
+   "<h2 class=\"af-h\">How SAVIS helps</h2>",
+   "<a href=\"#p-trustca-ekyc-biometric\">TrustCA eKYC Biometric</a> supports consent capture and documented retention for biometric onboarding. <a href=\"#p-fraud-prevention\">Fraud Prevention & Risk Management</a> provides reason codes and case review for automated decisions, and <a href=\"#p-consent-management\">Consent Management</a> records what each customer agreed to and when.",
+   "<div class=\"af-key\"><b>Go deeper with SAVIS Research.</b> Free whitepapers: <a href=\"#report-ip-proofing-2026\">Remote identity proofing for qualified certificates: a blueprint aligned with ETSI TS 119 461</a> · <a href=\"#report-fr-graph-governance-2026\">Graph intelligence, AI agents and governed AI for fraud operations</a></div>"
   ]
  },
  {
