@@ -6,6 +6,7 @@ import "@/styles/layout.css";
 import "@/styles/vx.css";
 // Shared page classes (.sv-grid, .sv-steps, ...). Global, so a page never depends on which components it happens to import.
 import "@/styles/solutions.css";
+import "@/styles/case.css";
 import "@/styles/scenes.css";
 import "@/styles/arch-graph.css";
 import "@/styles/arch.css";

@@ -28,7 +28,7 @@ export function journeyFor(path: string): JourneyBarSpec | null {
       return { stage: 1, next: [["See our work at customers", "/customers"], ["Talk to an expert", "/contact"]] };
     case "products": {
       if (!id) return null;
-      const sheet = getProductDetail(id) ? (["View the datasheet", `/products/${id}/datasheet`] as [string, string]) : (["Visit the Trust Center", "/trust-center"] as [string, string]);
+      const sheet = getProductDetail(id) ? (["Download the datasheet", `/products/${id}/datasheet`] as [string, string]) : (["Visit the Trust Center", "/trust-center"] as [string, string]);
       return { stage: 2, next: [["See it in production", "/customers"], sheet, ["Request a demo", "/contact"]] };
     }
     case "customers":

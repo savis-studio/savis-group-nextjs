@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { WatchStrip } from "@/components/solutions/WatchStrip";
+import { industryProductKeys, watchFilms } from "@/lib/watch";
 import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/home/CaseCard";
 import { PageShell } from "@/components/page/PageShell";
@@ -134,6 +136,8 @@ export default async function IndustryPage({ params }: Props) {
           </div>
         </Section>
       )}
+
+      <WatchStrip films={watchFilms(industryProductKeys(ind.id))} />
 
       {clusterOfIndustry(ind.id) && <Packs fixed={clusterOfIndustry(ind.id)!} />}
 
