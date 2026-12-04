@@ -5,8 +5,11 @@ import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/home/CaseCard";
 import { PageShell } from "@/components/page/PageShell";
 import { BankIntegration } from "@/components/solutions/BankIntegration";
-import { JumpBar, LinkPills, NextSteps } from "@/components/solutions/Blocks";
+import { JumpBar, UcMini } from "@/components/solutions/Blocks";
 import { Button, Card, ProductCard, Section, SectionHead } from "@/components/ui";
+import { PillarCard } from "@/components/ui/PillarCard";
+import { filmOfProduct } from "@/lib/films-server";
+import { PILLAR_ICON } from "@/lib/thumbs";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { HeroCard } from "@/components/ui/HeroMosaic";
@@ -30,7 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ title: `${i.name} solutions`, description: i.pitch, path: `/industries/${i.id}` });
 }
 
-const FEATURED = 6;
 const shortName = (n: string) => n.split(",")[0];
 // Hand-picked "key solutions" per sector; other sectors show their first three recommended products.
 const FOCUS: Record<string, Array<{ title: string; desc?: string; href: string; thumb: string; cta: string }>> = {
@@ -45,7 +47,7 @@ export default async function IndustryPage({ params }: Props) {
   const ind = getIndustry((await params).id);
   if (!ind) notFound();
   const products = ind.picks.flatMap((s) => getProduct(s) ?? []);
-  const featured = products.slice(0, FEATURED);
+  const featured = products.slice(0, 6);
   const ucs = useCasesOfIndustry(ind.id);
   const cases = casesOfIndustry(ind.id).slice(0, 6);
   const categories = new Map(getCaseCategories().map((c) => [c.id, c.name]));
@@ -90,19 +92,20 @@ export default async function IndustryPage({ params }: Props) {
 
       <Section tone={focus.length > 1 ? "surface" : undefined} id="products">
         <SectionHead eyebrow="Recommended" title={`Products for ${short}`} />
-        <div className="sv-grid">
-          {featured.map((p) => (
-            <ProductCard key={p.slug} thumb={<Thumb spec={productThumb(p)} />} name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`} />
-          ))}
+        <div className="sv-grid5">
+          {products.map((p) => {
+            const film = filmOfProduct(p.slug);
+            return (
+              <ProductCard
+                key={p.slug}
+                thumb={film
+                  ? <span className="sv-prodposter" style={{ backgroundImage: `url(${film.poster})` }} aria-hidden="true"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg></i></span>
+                  : <Thumb spec={productThumb(p)} />}
+                name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`}
+              />
+            );
+          })}
         </div>
-        {products.length > FEATURED && (
-          <details className="sv-az" style={{ marginTop: "var(--space-30)" }}>
-            <summary>All {products.length} products for this sector</summary>
-            <div className="sv-az__list">
-              {products.slice(FEATURED).map((p) => <a key={p.slug} href={`/products/${p.slug}`}>{p.name}</a>)}
-            </div>
-          </details>
-        )}
       </Section>
 
 
@@ -111,8 +114,8 @@ export default async function IndustryPage({ params }: Props) {
       {pillars.length > 0 && (
         <Section tone={ind.id === "bfsi" ? "surface" : undefined} id="pillars">
           <SectionHead eyebrow="Pillars" title="Relevant solution pillars" />
-          <div className="sv-cols3">
-            {pillars.map((p) => <Card key={p.id} title={p.name} href={`/solutions/${p.id}`} cta="Explore" />)}
+          <div className="sv-hfg sv-hfg--fit" style={{ "--n": Math.min(pillars.length, 3) } as React.CSSProperties}>
+            {pillars.map((p) => <PillarCard key={p.id} art={<Thumb spec={{ cls: p.id, icon: PILLAR_ICON[p.id] ?? "shield", lbl: `~ind-${ind.id}-${p.id}` }} />} number={p.n} title={p.name} href={`/solutions/${p.id}`} />)}
           </div>
         </Section>
       )}
@@ -120,10 +123,20 @@ export default async function IndustryPage({ params }: Props) {
       {ucs.length > 0 && (
         <Section tone="surface" id="use-cases">
           <SectionHead eyebrow="Use cases" title="Typical use cases"><Button href="/use-cases" variant="ghost">All use cases →</Button></SectionHead>
-          <div className="sv-cols3">
-            {ucs.map((u) => (
-              <Card key={u.id} thumb={<Thumb spec={useCaseThumb(u)} />} title={u.name} href={`/use-cases/${u.id}`} cta="See how it works">{u.tagline}</Card>
-            ))}
+          <div className="sv-hfg sv-hfg--fit" style={{ "--n": Math.min(ucs.length, 4) } as React.CSSProperties}>
+            {ucs.map((u) => {
+              const up = pillarById(u.pillar);
+              return (
+                <SmartLink key={u.id} href={`/use-cases/${u.id}`} className="sv-card sv-card--link sv-ucx">
+                  <Thumb spec={useCaseThumb(u)} />
+                  <span className="sv-eyebrow">{up ? `${up.n} · ${up.name}` : ""}</span>
+                  <h3>{u.name}</h3>
+                  <p>{u.tagline}</p>
+                  <UcMini flow={u.flow} />
+                  <span className="sv-go">See the flow &amp; architecture →</span>
+                </SmartLink>
+              );
+            })}
           </div>
         </Section>
       )}

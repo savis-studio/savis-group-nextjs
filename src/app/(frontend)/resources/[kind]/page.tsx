@@ -4,6 +4,7 @@ import { PageShell } from "@/components/page/PageShell";
 import { FollowLinks, LibraryCta, LibraryTabs, type LibraryCtaProps } from "@/components/resources/LibraryParts";
 import { ResourceArt } from "@/components/resources/ResourceArt";
 import { ResourceListing, type LibraryItem } from "@/components/resources/ResourceListing";
+import { productFilms } from "@/lib/films-server";
 import { VideoButton } from "@/components/resources/VideoDialog";
 import { Section } from "@/components/ui";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -46,8 +47,8 @@ const LIBRARIES: Record<Kind, Library> = {
   },
   videos: {
     label: "Videos",
-    title: "SAVIS on video",
-    lead: "Our story and our services, in short videos.",
+    title: "Every product, explained on video",
+    lead: "Short videos on every SAVIS product and platform - how it works, where it fits and what it protects.",
     description: "Watch SAVIS videos: our history, vision, growth and global reach, and how SAVIS services work.",
     cta: { title: "Want a live walkthrough?", text: "Our engineers can demo any product on your use case.", action: "Book a demo" },
   },
@@ -106,22 +107,33 @@ function FeaturedBrief({ item }: { item: LibraryItem }) {
   );
 }
 
-function Videos() {
+/** The product videos of the mockup's video library, then the two company films. */
+function videoItems(): LibraryItem[] {
+  const products: LibraryItem[] = productFilms().map((f) => ({
+    id: f.product ?? f.title, title: f.title, text: f.text, topic: f.pillar, kind: "Product video", about: pillarShort(f.pillar), film: f,
+    art: { kind: "photo", src: f.poster }, links: [{ label: "Watch the video →", href: `/products/${f.product}` }],
+  }));
+  const company: LibraryItem[] = (Object.keys(FILMS) as FilmId[]).filter((id) => id !== "brand").map((id) => ({
+    id, title: FILMS[id].title, text: FILMS[id].text, kind: "Video", about: "SAVIS Group", film: id,
+    art: { kind: "photo", src: FILMS[id].poster }, links: [{ label: "Watch the video →", href: "/resources/videos" }],
+  }));
+  return [...products, ...company];
+}
+
+/** The brand film, large above the list ("The SAVIS story"). */
+function SavisStory() {
+  const f = FILMS.brand;
   return (
-    <>
-      <div className="sv-lib__tools"><h2>All videos</h2></div>
-      <div className="sv-lib__grid sv-lib__grid--videos">
-        {(Object.keys(FILMS) as FilmId[]).map((id) => (
-          <VideoButton key={id} film={id} className="sv-libcard sv-libcard--video">
-            <span className="sv-libcard__th"><ResourceArt art={{ kind: "photo", src: FILMS[id].poster }} /><span className="sv-mx__play" aria-hidden="true" /></span>
-            <span className="sv-libcard__meta"><b>Video</b> · SAVIS Group</span>
-            <b className="sv-libcard__title">{FILMS[id].title}</b>
-            <span className="sv-libcard__text">{FILMS[id].text}</span>
-            <span className="sv-libcard__acts">Watch the video →</span>
-          </VideoButton>
-        ))}
-      </div>
-    </>
+    <VideoButton film="brand" className="sv-libfeat">
+      <ResourceArt art={{ kind: "photo", src: f.poster }} />
+      <span>
+        <em>The SAVIS story</em>
+        <b>{f.title}</b>
+        <span>{f.text}</span>
+        <small>Brand video · 2 min</small>
+        <i>Watch video ▶</i>
+      </span>
+    </VideoButton>
   );
 }
 
@@ -133,7 +145,7 @@ export default async function LibraryPage({ params }: Props) {
   return (
     <PageShell
       path={`/resources/${kind}`}
-      eyebrow={lib.label}
+      eyebrow={kind === "videos" ? "SAVIS videos" : lib.label}
       title={lib.title}
       label={lib.label}
       trail={[{ label: "Resources", href: "/resources" }]}
@@ -151,7 +163,12 @@ export default async function LibraryPage({ params }: Props) {
             <ResourceListing title="All solution briefs" items={briefs} topics={topics()} perPage={9} skip={briefs[0].id} />
           </>
         )}
-        {kind === "videos" && <Videos />}
+        {kind === "videos" && (
+          <>
+            <SavisStory />
+            <ResourceListing title="All videos" items={videoItems()} topics={topics()} perPage={12} />
+          </>
+        )}
       </Section>
       <LibraryCta {...lib.cta} />
     </PageShell>

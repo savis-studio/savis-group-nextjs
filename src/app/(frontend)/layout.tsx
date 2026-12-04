@@ -15,6 +15,7 @@ import "@/styles/insights.css";
 import "@/styles/resources.css";
 import "@/styles/reports.css";
 import "@/styles/company.css";
+import "@/styles/hubs.css";
 import "./globals.css";
 import { newsThumb, thumbArt, vxArt } from "@/lib/thumbs";
 import { companyMenu, servicesMenu } from "@/components/layout/nav-data";
