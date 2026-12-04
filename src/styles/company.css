@@ -1,0 +1,9 @@
+/* Company pages: Trust Center, About and its sub pages. */
+.sv-tcfeat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+.sv-tcfeat>*{min-width:0}
+@media (max-width:860px){.sv-tcfeat{grid-template-columns:1fr}}
+.sv-tccert{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 18px 40px -22px rgba(11,31,77,.4)}
+.sv-tccert img{display:block;width:100%;height:auto}
+.sv-tccert span{position:absolute;left:12px;bottom:12px;padding:8px 14px;border-radius:var(--radius-pill);background:var(--brand);color:#fff;font:600 13px var(--font-body)}
+.sv-tccert:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sv-tccert__dlg img{display:block;max-width:min(92vw,720px);max-height:86vh;width:auto;height:auto;margin:auto}

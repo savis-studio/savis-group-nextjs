@@ -52,7 +52,8 @@ export default function AboutPage() {
     >
       <JumpBar
         links={[
-          { href: "#film", label: "Video" },
+          { href: "#glance", label: "SAVIS Group at a glance" },
+          { href: "#film", label: "Our story in motion" },
           { href: "#story", label: "Our story" },
           { href: "#strategy", label: "Global strategy 2026–2030" },
           { href: "#name", label: "Our name" },
@@ -93,7 +94,7 @@ export default function AboutPage() {
 
       <section className="sv-section sv-home__film" id="film">
         <div className="sv-wrap">
-          <SectionHead eyebrow="SAVIS in motion" title="Watch the SAVIS Group video" />
+          <SectionHead eyebrow="Our story in motion" title="From Hanoi 2004 to Vision 2030" />
           <FilmSection src={FILMS.brand.src} poster={FILMS.brand.poster} caption={FILMS.brand.label} />
         </div>
       </section>
@@ -176,7 +177,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="leadership">
-        <SectionHead eyebrow="Leadership" title="Board of Management and global sales leadership" />
+        <SectionHead eyebrow="Leadership" title="Board of Management" />
         {LEADERS.map((g) => (
           <div key={g.group} style={{ marginBottom: "var(--space-30)" }}>
             <h3 style={{ margin: "0 0 12px", fontSize: 18 }}>{g.group}</h3>

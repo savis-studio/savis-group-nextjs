@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { TreeDiagram } from "@/components/ui/HeroDiagrams";
 import { PageShell } from "@/components/page/PageShell";
 import { InfoCard, JumpBar } from "@/components/solutions/Blocks";
+import { CertViewer } from "@/components/trust/CertViewer";
+import { PageFilm } from "@/components/solutions/PageFilm";
 import { Button, Card, DataTable, KeyValueList, Section, SectionHead } from "@/components/ui";
 import { OPEN_STANDARDS, SECURITY_PRACTICES, TRUST_CERTS, TRUST_FEATURED } from "@/data/company-pages-2";
 import company from "@/data/mockup/company.json";
@@ -41,15 +43,20 @@ export default function TrustCenterPage() {
         actions={<Button href={DOCS}>Request documents</Button>}
       />
 
+      <PageFilm slug="film-trust" title="Our certifications, on video" text="EU eIDAS for TrustCA remote signing, timestamp and eSeal, the NEAC license, and ISO-certified management systems." label="SAVIS Trust Center: Security, compliance and certifications" />
+
       <Section id="certifications">
         <SectionHead eyebrow="Certifications & compliance" title="Independent assurance" />
+        <div className="sv-tcfeat">
+          <CertViewer src="/images/company/tayllorcox-certificate.webp" alt="TAYLLORCOX PCEB certificate PCEB 26/08/10 for TrustCA Qualified Remote Signing, QTSA and eSeal" />
         <div className="sv-card sv-info">
           <span className="sv-eyebrow">{TRUST_FEATURED.label}</span>
           <h3 style={{ margin: 0 }}>{TRUST_FEATURED.title}</h3>
           <p style={{ margin: 0 }}>{TRUST_FEATURED.text}</p>
           <KeyValueList items={TRUST_FEATURED.facts} />
           <p style={{ margin: 0, color: "var(--muted)" }}>{TRUST_FEATURED.verify}</p>
-          <div><Button href={DOCS}>Request the certificate and audit summary →</Button></div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}><Button href="/products/remote-signing">TrustCA Remote Signing</Button><Button href={DOCS} variant="ghost">Request the certificate and audit summary →</Button></div>
+        </div>
         </div>
         <div className="sv-grid" style={{ marginTop: "var(--space-30)" }}>
           {TRUST_CERTS.map(([tag, t, d]) => <Card key={t} title={t}>{tag}. {d}</Card>)}
