@@ -1,5 +1,505 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-04",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 4 Dec 2026: wallet car papers, Finland business IDs, Sparkassen age checks",
+  "sum": "EU deal puts vehicle registration in the EUDI Wallet, Finland picks Procivis for business IDs, Sparkassen launch age proofs and Spain issues biometric guidance.",
+  "tags": [
+   "EUDI Wallet",
+   "LPID",
+   "vehicle registration",
+   "age verification",
+   "biometrics",
+   "GDPR"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire – EU vehicle registration",
+    "url": "https://idtechwire.com/eu-deal-makes-mobile-vehicle-registration-certificates-the-default-issued-through-the-digital-identity-wallet/"
+   },
+   {
+    "name": "ID Tech Wire – Finland Procivis",
+    "url": "https://idtechwire.com/finland-picks-procivis-to-issue-digital-identities-for-companies-in-the-eu-wallet-system/"
+   },
+   {
+    "name": "ID Tech Wire – Sparkassen and Google",
+    "url": "https://idtechwire.com/sparkassen-and-google-launch-wallet-based-age-verification-across-germany/"
+   },
+   {
+    "name": "ID Tech Wire – AEPD guidance",
+    "url": "https://idtechwire.com/spains-data-protection-agency-sets-out-when-biometrics-can-be-used-for-access-control/"
+   }
+  ],
+  "body": [
+   "<p>Three weeks before the 24 December deadline for member states to offer EUDI Wallets, new use cases are being written into EU law and national rollouts. Vehicle documents are the latest addition, while Finland is preparing identity credentials for companies and German savings banks have launched a wallet-based age proof.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>EU · Vehicle documents in the wallet (2 Dec):</b> Council and Parliament negotiators provisionally agreed the roadworthiness package. Mobile vehicle registration certificates become the default format, issued through the EU Digital Identity Wallet, and roadworthiness certificates will be electronic by default. Authorities must share registration and inspection data and check whether a vehicle was reported stolen before re-registering it. Both institutions must still endorse the deal. (<a href=\"https://idtechwire.com/eu-deal-makes-mobile-vehicle-registration-certificates-the-default-issued-through-the-digital-identity-wallet/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>Finland · Business identities (3 Dec):</b> The Patent and Registration Office (PRH) has awarded Procivis, a subsidiary of Orell Füssli, the build of a system to issue Legal Person Identification Data (LPID) for companies in the EUDI Wallet ecosystem, after a public procurement. It will run on Procivis One, with a company portal, an admin portal and a backend linked to Suomi.fi; the DVV agency will sign the LPIDs. The value was not disclosed; Finland plans its national wallet for 2027. (<a href=\"https://idtechwire.com/finland-picks-procivis-to-issue-digital-identities-for-companies-in-the-eu-wallet-system/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>Germany · Wallet age proof (2 Dec):</b> Sparkassen customers can now create a 16+ or 18+ age credential in online banking and store it in Google Wallet. Only the age result is shared, using zero-knowledge cryptography, and the system is certified by the FSM. One merchant accepted it at launch, and some Sparkassen had not yet enabled it. (<a href=\"https://idtechwire.com/sparkassen-and-google-launch-wallet-based-age-verification-across-germany/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>Spain · Biometric access control (3 Dec):</b> Data protection authority AEPD published a guide on biometrics for access control. It separates identification from verification, requires a necessity and proportionality test against less intrusive options, and accepts consent only when real alternatives exist, especially at work. It says the GDPR does not ban biometrics outright. (<a href=\"https://idtechwire.com/spains-data-protection-agency-sets-out-when-biometrics-can-be-used-for-access-control/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Each new credential type, from car papers to company identities and age proofs, adds issuers and verifiers that must work with the EUDI Wallet trust framework. That widens demand for <a href=\"#p-digital-id-wallet\">digital ID wallets</a>, <a href=\"#p-eidas-readiness\">eIDAS 2.0 readiness</a> and privacy-preserving <a href=\"#p-face-biometrics\">biometric</a> checks that meet data protection rules.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/eu-deal-makes-mobile-vehicle-registration-certificates-the-default-issued-through-the-digital-identity-wallet/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (3 Dec 2026)</a>; <a href=\"https://idtechwire.com/finland-picks-procivis-to-issue-digital-identities-for-companies-in-the-eu-wallet-system/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (3 Dec 2026)</a>; <a href=\"https://idtechwire.com/sparkassen-and-google-launch-wallet-based-age-verification-across-germany/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (2 Dec 2026)</a>; <a href=\"https://idtechwire.com/spains-data-protection-agency-sets-out-when-biometrics-can-be-used-for-access-control/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (3 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-anz-pacific-2026-12-04",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "cyber",
+  "title": "ANZ & Pacific Digital Trust Radar, 4 Dec 2026: AI-agent card theft, Apple age selfies, Victoria DGS",
+  "sum": "AI agents helped steal 92,774 Australian card numbers, Apple adds selfie age checks in Australia and Victoria will break up its digital services department.",
+  "tags": [
+   "Australia",
+   "card fraud",
+   "AI agents",
+   "age assurance",
+   "Apple",
+   "Victoria government"
+  ],
+  "sources": [
+   {
+    "name": "iTnews – AI agents card theft",
+    "url": "https://www.itnews.com.au/news/ai-agents-helped-steal-93000-australian-card-numbers-630745"
+   },
+   {
+    "name": "ID Tech Wire – Apple selfie age checks",
+    "url": "https://idtechwire.com/iphone-users-in-four-countries-can-now-confirm-theyre-adults-with-a-selfie/"
+   },
+   {
+    "name": "iTnews – Victoria DGS",
+    "url": "https://www.itnews.com.au/news/vic-to-abolish-gov-department-with-digital-oversight-630784"
+   }
+  ],
+  "body": [
+   "<p>Early December brought a warning that AI agents are now being used to industrialise card theft, alongside a new age assurance option for Australian iPhone users and a reshuffle of digital government responsibilities in Victoria.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Australia & NZ · AI-agent card theft (3 Dec):</b> SOCRadar found an operator used open-source AI penetration tools against 26 payment and affiliate providers overseas between 17 and 25 November, taking more than 737,000 card records. 92,774 were issued by Australian banks, including 22,616 from Commonwealth Bank and 19,759 from NAB; about 97% matched billing data from a UK payment gateway. NZ cards from Kiwibank, ANZ NZ and Westpac NZ were also affected. AusPayNet noted overseas card-not-present fraud is far higher than domestic fraud. (<a href=\"https://www.itnews.com.au/news/ai-agents-helped-steal-93000-australian-card-numbers-630745\" target=\"_blank\" rel=\"noopener\">iTnews</a>)</li><li><b>Australia · Selfie age checks on iPhone (3 Dec):</b> With iOS 27.2, users in Australia, Brazil, Singapore and the UK can confirm they are adults with a selfie-based age estimate. Apple says processing happens on the device and its Private Cloud Compute and the image is deleted after the check; credit cards and ID scans remain alternatives. (<a href=\"https://idtechwire.com/iphone-users-in-four-countries-can-now-confirm-theyre-adults-with-a-selfie/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>Australia · Victoria's DGS to be abolished (1 Dec):</b> New Premier Jess Wilson said the Department of Government Services, which oversees digital transformation, cyber security and AI, will be abolished in its current form. Shared services move to Treasury and Finance, customer-facing functions to Premier and Cabinet, and Births, Deaths and Marriages to Justice and Community Safety. No start date was given. (<a href=\"https://www.itnews.com.au/news/vic-to-abolish-gov-department-with-digital-oversight-630784\" target=\"_blank\" rel=\"noopener\">iTnews</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Stolen card data from offshore gateways shows why card-not-present payments need strong authentication and data that is useless when stolen. <a href=\"#p-3d-secure\">3-D Secure</a>, <a href=\"#p-tokenization\">tokenization</a> and real-time <a href=\"#p-fraud-prevention\">fraud prevention</a> address exactly this gap, while device-based age checks show identity assurance moving onto the phone.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.itnews.com.au/news/ai-agents-helped-steal-93000-australian-card-numbers-630745\" target=\"_blank\" rel=\"noopener\">iTnews (3 Dec 2026)</a>; <a href=\"https://idtechwire.com/iphone-users-in-four-countries-can-now-confirm-theyre-adults-with-a-selfie/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (3 Dec 2026)</a>; <a href=\"https://www.itnews.com.au/news/vic-to-abolish-gov-department-with-digital-oversight-630784\" target=\"_blank\" rel=\"noopener\">iTnews (1 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-africa-digital-id-2026-12-04",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital government",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "gov",
+  "title": "Africa Digital ID Radar, 4 Dec 2026: Kenya voter roll at 25.3M, Kenya–EU DTC, Côte d'Ivoire wallet study",
+  "sum": "Kenya's voter register reaches 25.3 million, Kenya and the EU start a second Digital Transformation Center phase and Côte d'Ivoire studies a digital ID wallet.",
+  "tags": [
+   "Kenya",
+   "IEBC",
+   "voter registration",
+   "data adequacy",
+   "Côte d'Ivoire",
+   "digital identity wallet"
+  ],
+  "sources": [
+   {
+    "name": "Citizen Digital",
+    "url": "https://citizen.digital/article/iebc-dismisses-claims-of-murkomens-influence-internal-divisions-in-2027-elections-preparations-n395032"
+   },
+   {
+    "name": "TechAfrica News",
+    "url": "https://techafricanews.com/2026/12/02/kenya-eu-launch-second-phase-digital-transformation-centre-partnership/"
+   },
+   {
+    "name": "NotreAfrik",
+    "url": "https://notreafrik.com/identite-numerique-cote-ivoire-etude/"
+   }
+  ],
+  "body": [
+   "<p>Kenya dominated this week's African identity news, with election registration figures and a new phase of digital cooperation with the EU, while a scan of earlier reports surfaced Côte d'Ivoire's study of a national authentication platform and identity wallet.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Kenya · Voter register (3 Dec):</b> IEBC chair Erastus Ethekon told the Senate Committee on National Cohesion that the register now holds 25.3 million voters, up from 22 million, with a target of 28.4 million after a final mass registration drive in January and February 2027. The register is being cleaned of anomalies such as deceased voters before an independent audit required by law. (<a href=\"https://citizen.digital/article/iebc-dismisses-claims-of-murkomens-influence-internal-divisions-in-2027-elections-preparations-n395032\" target=\"_blank\" rel=\"noopener\">Citizen Digital</a>)</li><li><b>Kenya & EU · Digital Transformation Center (2 Dec):</b> ICT Cabinet Secretary William Kabogo Gitau and EU Deputy Ambassador Ondrej Šimek launched phase two of the partnership, focused on digital jobs, responsible AI and skills. Phase one included concluding technical negotiations on data adequacy and an Open Source Program Office set up with ITU support. No funding figure was given. (<a href=\"https://techafricanews.com/2026/12/02/kenya-eu-launch-second-phase-digital-transformation-centre-partnership/\" target=\"_blank\" rel=\"noopener\">TechAfrica News</a>)</li><li><b>Côte d'Ivoire · Wallet feasibility study (5 Oct, reported in this scan):</b> The Interior and Digital Transition ministers launched a feasibility study for a national authentication platform and digital identity wallet, led by ONECI under the AfDB co-financed PARAE e-government project. The national identification number has been issued to 11 million people; the report is due by January 2027. (<a href=\"https://notreafrik.com/identite-numerique-cote-ivoire-etude/\" target=\"_blank\" rel=\"noopener\">NotreAfrik</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Clean biometric registers, cross-border data rules and national authentication layers are the foundations of trusted digital services. They depend on <a href=\"#p-savis-abis\">biometric identification (ABIS)</a>, <a href=\"#p-national-eid-trust\">national eID trust platforms</a> and <a href=\"#p-digital-id-wallet\">digital ID wallets</a> that can interoperate with partners such as the EU.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://citizen.digital/article/iebc-dismisses-claims-of-murkomens-influence-internal-divisions-in-2027-elections-preparations-n395032\" target=\"_blank\" rel=\"noopener\">Citizen Digital (3 Dec 2026)</a>; <a href=\"https://techafricanews.com/2026/12/02/kenya-eu-launch-second-phase-digital-transformation-centre-partnership/\" target=\"_blank\" rel=\"noopener\">TechAfrica News (2 Dec 2026)</a>; <a href=\"https://notreafrik.com/identite-numerique-cote-ivoire-etude/\" target=\"_blank\" rel=\"noopener\">NotreAfrik (7 Oct 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "eu-commission-meta-dsa-scam-ads-preliminary-findings",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "cyber",
+  "title": "EU finds Meta may have breached the DSA over scam ads on Facebook and Instagram",
+  "sum": "The European Commission's preliminary findings say millions of scam ads reached billions of impressions; Meta faces fines of up to 6% of global turnover.",
+  "tags": [
+   "Digital Services Act",
+   "Meta",
+   "scam ads",
+   "deepfake fraud",
+   "European Commission",
+   "online fraud"
+  ],
+  "sources": [
+   {
+    "name": "European Commission – Shaping Europe's digital future",
+    "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and"
+   },
+   {
+    "name": "Cybersecurity News",
+    "url": "https://cybersecuritynews.com/facebook-instagram-scam-ads/"
+   }
+  ],
+  "body": [
+   "<p>On 3 December 2026 the European Commission said it had preliminarily found Meta in breach of the Digital Services Act for failing to protect Facebook and Instagram users from scam advertisements. According to the Commission, millions of deceptive ads generated billions of impressions in the EU, exposing users to the risk of severe financial losses. The findings focus on how Meta assesses and mitigates this risk.</p>",
+   "<p>Some of the ads used AI-generated or altered images and videos of public figures who supposedly profited from investments, sending users to fake websites or WhatsApp investment groups. The Commission said Meta's risk assessments barely changed the scam-ad risk rating over four annual reports, that it did too little to detect fake accounts publishing large volumes of ads, and that users lacked effective reporting tools.</p>",
+   "<p>Measures the Commission pointed to include verifying who is behind ads, letting users report many suspicious ads at once, sharing early warnings with trusted partners such as banks, and stronger checks before and after user reports. The proceedings were opened in April 2024. Meta rejected the findings, saying it had removed more than 159 million scam ads in the past year.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Preliminary findings announced 3 December 2026; no fine has been imposed.</li><li>Scale: millions of scam ads, billions of impressions in the EU.</li><li>Many ads used deepfakes of public figures to promote investment scams.</li><li>Possible fine if confirmed: up to 6% of Meta's worldwide annual turnover.</li><li>Next step: Meta can review the file and reply in writing; the European Board for Digital Services will be consulted.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>The case links platform regulation directly to payment fraud: the Commission wants advertisers verified and banks warned earlier. That raises demand for <a href=\"#p-id-verification\">identity verification</a>, <a href=\"#p-liveness-deepfake\">deepfake and liveness detection</a> and shared <a href=\"#p-fraud-prevention\">fraud prevention</a> signals between platforms and financial institutions.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and\" target=\"_blank\" rel=\"noopener\">European Commission (3 Dec 2026)</a>; <a href=\"https://cybersecuritynews.com/facebook-instagram-scam-ads/\" target=\"_blank\" rel=\"noopener\">Cybersecurity News (3 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-eu-digital-id-2026-12-03",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 3 Dec 2026: EU travel app deal, smart-glasses warning, Spain's MiDNI vote",
+  "sum": "EU agrees a digital travel credential app, the Commission warns on biometric smart glasses, Czech eDoklady returns and Spain tests MiDNI at the polls.",
+  "tags": [
+   "EU digital travel credential",
+   "AI Act",
+   "eDoklady",
+   "MiDNI",
+   "live facial recognition",
+   "DigiD"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/eu-reaches-deal-on-digital-travel-app-that-lets-travelers-submit-passport-data-before-a-trip/"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202612/biometric-features-in-smart-glasses-could-trigger-ai-act-rules-eu-commissioner-warns"
+   },
+   {
+    "name": "ČT24",
+    "url": "https://ct24.ceskatelevize.cz/clanek/domaci/utok-na-portal-obcana-umoznila-i-neaktualizace-casti-portalu-uvedl-reditel-dia-380130"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202612/spains-nationwide-digital-id-voting-debut-exposes-the-cost-of-tighter-verification"
+   },
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/met-police-awards-bedroq-263000-contract-for-live-facial-recognition-cameras/"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus"
+   }
+  ],
+  "body": [
+   "<p>Three weeks before the 24 December 2026 deadline for member states to offer EUDI Wallets, the first days of December brought an EU deal on a mobile travel credential, a regulatory warning on biometric smart glasses, and lessons from two national digital ID services under stress in the Czech Republic and Spain.</p>",
+   "<p>In the UK and the Netherlands, procurement decisions showed how facial recognition and identity infrastructure are being bought and who may own them.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>EU · Digital travel app (1–2 Dec):</b> Council and Parliament negotiators reached a provisional agreement on a free, optional EU app that lets travellers create a digital travel credential from their passport data for remote checks before reaching the Schengen border. It will link to the Entry/Exit System; eu-LISA will build it, no launch date is set and both institutions must still endorse the deal. (<a href=\"https://idtechwire.com/eu-reaches-deal-on-digital-travel-app-that-lets-travelers-submit-passport-data-before-a-trip/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>EU · Smart glasses and the AI Act (2 Dec):</b> Executive Vice-President Henna Virkkunen told the Telecoms Council that biometric features in AI glasses could fall under AI Act rules on remote biometric identification, biometric categorisation and emotion recognition. Belgium, Germany, France, the Netherlands and Spain asked for common guidance but no ban; a Dutch court ruling in the Consumentenbond case against Meta is expected by 24 December. (<a href=\"https://www.biometricupdate.com/202612/biometric-features-in-smart-glasses-could-trigger-ai-act-rules-eu-commissioner-warns\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>Czech Republic · eDoklady back online (1 Dec):</b> The Citizen Portal, the Public Administration Portal and the eDoklady app came back from 1 December. Digital and Information Agency director Bohdan Urban said an editorial module not updated since 2023 and a human error in access administration by supplier staff let attackers in; he said no personal data leaked and nothing was encrypted. Police and NÚKIB are investigating. (<a href=\"https://ct24.ceskatelevize.cz/clanek/domaci/utok-na-portal-obcana-umoznila-i-neaktualizace-casti-portalu-uvedl-reditel-dia-380130\" target=\"_blank\" rel=\"noopener\">ČT24</a>)</li><li><b>Spain · MiDNI at the polls (29 Nov):</b> The general election was the first nationwide use of QR verification for the MiDNI digital ID. Some QR codes took up to four minutes or returned errors until the National Police fixed the issue at 11:45. More than 1.75 million people had activated MiDNI, under 5% of voters; the ministry rented 61,603 readers for just over €7 million. (<a href=\"https://www.biometricupdate.com/202612/spains-nationwide-digital-id-voting-debut-exposes-the-cost-of-tighter-verification\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>UK · Met Police camera award (1 Dec):</b> MOPAC awarded Bedroq a £262,925.60 contract, signed 11 November, to supply, install and maintain live facial recognition cameras for 12 months plus an optional 12, excluding software licenses. The Met plans static cameras in the West End and Soho by the end of 2026. (<a href=\"https://idtechwire.com/met-police-awards-bedroq-263000-contract-for-live-facial-recognition-cameras/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>Netherlands · DigiD hosting (1 Dec):</b> The Dutch government has blocked Kyndryl's purchase of Solvinity, a cloud provider supporting DigiD, valued at about €100 million, on national security grounds. The next DigiD infrastructure procurement will run under defense and security procurement law; the current contract runs to August 2028. (<a href=\"https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>The Czech and Spanish cases show that a national digital ID is only as strong as its back end: patched portals, controlled admin access and verification that keeps working under peak load. The travel credential and the smart-glasses debate point to more device-based identity checks at borders and in public spaces, where <a href=\"#p-national-eid-trust\">national eID trust platforms</a>, <a href=\"#p-egate\">eGates</a> and <a href=\"#p-face-biometrics\">face biometrics</a> must meet both security and AI Act limits.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/eu-reaches-deal-on-digital-travel-app-that-lets-travelers-submit-passport-data-before-a-trip/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (2 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/biometric-features-in-smart-glasses-could-trigger-ai-act-rules-eu-commissioner-warns\" target=\"_blank\" rel=\"noopener\">Biometric Update (2 Dec 2026)</a>; <a href=\"https://ct24.ceskatelevize.cz/clanek/domaci/utok-na-portal-obcana-umoznila-i-neaktualizace-casti-portalu-uvedl-reditel-dia-380130\" target=\"_blank\" rel=\"noopener\">ČT24 (1 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/spains-nationwide-digital-id-voting-debut-exposes-the-cost-of-tighter-verification\" target=\"_blank\" rel=\"noopener\">Biometric Update (1 Dec 2026)</a>; <a href=\"https://idtechwire.com/met-police-awards-bedroq-263000-contract-for-live-facial-recognition-cameras/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (1 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus\" target=\"_blank\" rel=\"noopener\">Biometric Update (1 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-anz-pacific-2026-12-03",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "globe",
+  "title": "ANZ & Pacific Digital Trust Radar, 3 Dec 2026: AGDIS opens, Bunnings face ID, PNG DICT change",
+  "sum": "Australia's government Digital ID system opens to businesses, Bunnings picks Vix Vizion for facial recognition, and PNG's digital government lead moves on.",
+  "tags": [
+   "AGDIS",
+   "Australia Digital ID",
+   "myID",
+   "facial recognition retail",
+   "SevisPass",
+   "Papua New Guinea DICT"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/australia-opens-its-government-digital-id-system-to-businesses-and-private-providers/"
+   },
+   {
+    "name": "InnovationAus",
+    "url": "https://www.innovationaus.com/two-year-digital-id-lockout-ends-for-private-sector/"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202612/bunnings-picks-vix-vizion-for-australian-facial-recognition-rollout"
+   },
+   {
+    "name": "PNG Department of Information and Communications Technology",
+    "url": "https://www.ict.gov.pg/sekere-leaves-dict-after-six-years-of-service-and-leadership-in-digital-government-policy-and-delivery/"
+   }
+  ],
+  "body": [
+   "<p>The start of December brought the long-planned opening of Australia's government Digital ID system to the private sector, a national facial recognition rollout by one of the country's largest retailers, and a leadership change behind Papua New Guinea's SevisPass program.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Australia · AGDIS now open (1 Dec):</b> The Australian Government Digital ID System opened to businesses and private Digital ID providers on 1 December, ending a two-year exclusion. Organizations can apply as relying parties, identity service providers, attribute service providers or identity exchange providers. Higher-risk services will not accept private providers. Businesses using myID will contribute to its costs from 1 January 2027 at the latest, after a public consultation on the fee; individuals and government services pay nothing. (<a href=\"https://idtechwire.com/australia-opens-its-government-digital-id-system-to-businesses-and-private-providers/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>; <a href=\"https://www.innovationaus.com/two-year-digital-id-lockout-ends-for-private-sector/\" target=\"_blank\" rel=\"noopener\">InnovationAus</a>)</li><li><b>Australia · Bunnings facial recognition (2 Dec):</b> Bunnings chose Australian provider Vix Vizion to resume facial recognition at most Australian stores, starting in South Australia in February 2027, Victoria from mid-2027 and other states later in 2027. Non-matching templates are deleted in under two seconds, two staff must confirm a match, and alert images are deleted after 72 hours. Bunnings recorded 8,066 threatening or violent incidents in 2025–26. (<a href=\"https://www.biometricupdate.com/202612/bunnings-picks-vix-vizion-for-australian-facial-recognition-rollout\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>Papua New Guinea · DICT leadership (2 Dec):</b> Jessy Sekere, Deputy Secretary for Digital Government Delivery and Coordination at DICT for more than six years, has moved to the Internal Revenue Commission. He supported the SevisPNG program (SevisPass and SevisWallet), SevisDEx, GovCloud and the National Cyber Security Policy 2021. (<a href=\"https://www.ict.gov.pg/sekere-leaves-dict-after-six-years-of-service-and-leadership-in-digital-government-policy-and-delivery/\" target=\"_blank\" rel=\"noopener\">PNG DICT</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>With AGDIS open, Australian banks, telcos and retailers can accept government-grade Digital IDs instead of storing document copies, and private providers can compete for accreditation. That raises demand for <a href=\"#p-id-verification\">identity verification</a> and <a href=\"#p-iam-ciam\">customer identity platforms</a>, while retail facial recognition puts governance of <a href=\"#p-ai-camera\">AI camera systems</a> under closer scrutiny.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/australia-opens-its-government-digital-id-system-to-businesses-and-private-providers/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (1 Dec 2026)</a>; <a href=\"https://www.innovationaus.com/two-year-digital-id-lockout-ends-for-private-sector/\" target=\"_blank\" rel=\"noopener\">InnovationAus (Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/bunnings-picks-vix-vizion-for-australian-facial-recognition-rollout\" target=\"_blank\" rel=\"noopener\">Biometric Update (2 Dec 2026)</a>; <a href=\"https://www.ict.gov.pg/sekere-leaves-dict-after-six-years-of-service-and-leadership-in-digital-government-policy-and-delivery/\" target=\"_blank\" rel=\"noopener\">PNG DICT (2 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-africa-digital-id-2026-12-03",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "globe",
+  "title": "Africa Digital ID Radar, 3 Dec 2026: South Africa Smart ID at 868 banks, Ghana newborn PINs, DPI standards",
+  "sum": "South Africa takes Smart ID to 868 bank branches, Ghana pilots newborn PINs linked to mothers' Ghana Cards, and UNECA experts call for shared DPI standards.",
+  "tags": [
+   "South Africa Smart ID",
+   "Ghana Card",
+   "birth registration",
+   "UNECA",
+   "digital public infrastructure",
+   "Fayda"
+  ],
+  "sources": [
+   {
+    "name": "IOL",
+    "url": "https://iol.co.za/news/south-africa/2026-12-01-home-affairs-expands-smart-id-and-passport-services-to-868-bank-branches/"
+   },
+   {
+    "name": "3News",
+    "url": "https://3news.com/news/nia-birth-pin-mothers-ghana-card"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202612/experts-call-for-shared-standards-to-connect-africas-digital-public-infrastructure"
+   }
+  ],
+  "body": [
+   "<p>Three developments at the turn of the month show African ID programs moving closer to citizens: through bank branches in South Africa, through maternity and child-health services in Ghana, and through a push for common standards so national systems can work together.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>South Africa · Smart ID at banks (1 Dec):</b> Home Affairs Director-General Livhuwani Makhode told Parliament that 868 partner bank branches now offer Smart ID and passport services, against 113 non-modernized Home Affairs offices. About 1.19 million Smart ID applications and some 5,000 passports had gone through banks as at 27 November 2026. Home Affairs spent a one-off R20 million on an API gateway, Vodacom and MTN are eyeing the program from 2027, and the green ID book is to be phased out by 2030. (<a href=\"https://iol.co.za/news/south-africa/2026-12-01-home-affairs-expands-smart-id-and-passport-services-to-868-bank-branches/\" target=\"_blank\" rel=\"noopener\">IOL</a>)</li><li><b>Ghana · Newborn PIN pilot (1 Dec):</b> The National Identification Authority will pilot under-five registration in Upper West, Savannah and North East. Hospitals, clinics and weighing centers run with the Ghana Health Service will photograph newborns and issue a PIN linked to the mother's Ghana Card record; fingerprints are captured at age six. Enrollment of children aged 6–14 is complete in seven regions. (<a href=\"https://3news.com/news/nia-birth-pin-mothers-ghana-card\" target=\"_blank\" rel=\"noopener\">3News</a>)</li><li><b>Africa · Shared DPI standards (30 Nov):</b> At a UNECA webinar on a draft report on Digital Public Infrastructure in Africa, experts called for mapping existing projects and a technical working group on cross-border standards. Ethiopia's National ID Program said Fayda has registered more than 55 million people; the draft notes that only 36% of Africans use the internet. (<a href=\"https://www.biometricupdate.com/202612/experts-call-for-shared-standards-to-connect-africas-digital-public-infrastructure\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Linking birth registration to the national ID, and using banks as enrollment points, both depend on secure APIs and reliable biometric capture outside government offices. These are the building blocks of <a href=\"#p-savis-crvs\">CRVS systems</a>, <a href=\"#p-enrollment-suite\">biometric enrollment suites</a> and <a href=\"#p-mosip-integration\">MOSIP-based ID platforms</a> that shared African standards would make easier to connect.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://iol.co.za/news/south-africa/2026-12-01-home-affairs-expands-smart-id-and-passport-services-to-868-bank-branches/\" target=\"_blank\" rel=\"noopener\">IOL (1 Dec 2026)</a>; <a href=\"https://3news.com/news/nia-birth-pin-mothers-ghana-card\" target=\"_blank\" rel=\"noopener\">3News (1 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/experts-call-for-shared-standards-to-connect-africas-digital-public-infrastructure\" target=\"_blank\" rel=\"noopener\">Biometric Update (2 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "ecb-digital-euro-progress-report-pilot-2027",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Payments & open finance",
+  "region": "International",
+  "date": "2 December 2026",
+  "iso": "2026-12-02",
+  "scene": "finance",
+  "title": "ECB digital euro progress report: pilot with 36 PSPs set for second half of 2027",
+  "sum": "The ECB's first progress report on the digital euro's current phase sets a 2027 pilot with 36 payment providers and an updated rulebook after 4,000+ comments.",
+  "tags": [
+   "digital euro",
+   "ECB",
+   "CBDC",
+   "digital euro pilot",
+   "payment service providers",
+   "Eurosystem"
+  ],
+  "sources": [
+   {
+    "name": "European Central Bank",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html"
+   }
+  ],
+  "body": [
+   "<p>The European Central Bank published on 2 December 2026 its first progress report on the current phase of the digital euro project, which began in November 2025. The report covers 1 November 2025 to 31 October 2026 and sets out how the Eurosystem plans to test the currency before any decision to issue it.</p>",
+   "<p>A pilot will start in the second half of 2027. Eurosystem staff at the ECB and 19 national central banks will act as end users, and the Eurosystem will work with 36 payment service providers and with in-store, online and mobile merchants. The pilot will run a “beta digital euro” that is functionally and technically close to the planned product but has no legal tender status.</p>",
+   "<p>On the technical side, the ECB completed an updated Interim Rulebook after assessing more than 4,000 comments from market participants, finished selecting connectivity network service providers for the digital euro service platform, and signed agreements with European standard-setting organizations to reuse existing open standards. Executive Board member Piero Cipollone said a timely end to the legislative process would give all parties the legal certainty they need, as the Council and the European Parliament continue trilogue talks.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Reporting period: 1 November 2025 to 31 October 2026.</li><li>Pilot from H2 2027 with Eurosystem staff at the ECB and 19 national central banks as users.</li><li>36 payment service providers plus physical, online and mobile merchants take part.</li><li>Interim Rulebook updated after more than 4,000 comments.</li><li>Connectivity network providers selected; agreements signed with European standards bodies.</li><li>Stakeholder engagements rose from about 13 a month in 2025 to about 20 a month in 2026.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>A named pilot window and a fixed group of payment providers turn the digital euro from a policy debate into an integration project for banks, PSPs and merchants. Participants will need wallet front ends, secure key handling and tokenized payment flows, areas covered by <a href=\"#p-cbdc\">CBDC platforms</a>, <a href=\"#p-mobile-ewallet\">mobile e-wallets</a> and <a href=\"#p-payment-hsm\">payment HSMs</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html\" target=\"_blank\" rel=\"noopener\">European Central Bank (2 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-eu-digital-id-2026-12-02",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "2 December 2026",
+  "iso": "2026-12-02",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 2 Dec 2026: Denmark's second CPR breach, Docaposte Wallet Ready, Lithuania AFIS",
+  "sum": "Denmark weighs tighter CPR register access after a second breach, Docaposte launches EUDI Wallet tools, and Lithuania rebuilds its police fingerprint register.",
+  "tags": [
+   "EU Digital Identity Radar",
+   "Denmark CPR breach",
+   "EUDI Wallet relying party",
+   "remote identity proofing",
+   "Lithuania AFIS MegaMatcher",
+   "Online Safety Act age assurance"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update – Denmark CPR second breach",
+    "url": "https://www.biometricupdate.com/202611/denmark-weighs-tighter-company-access-to-population-register-after-second-breach"
+   },
+   {
+    "name": "ID Tech Wire – Docaposte Wallet Ready",
+    "url": "https://idtechwire.com/docaposte-launches-wallet-ready-for-organizations-preparing-for-the-eu-digital-identity-wallet/"
+   },
+   {
+    "name": "Biometric Update – aIDentix tops 1M checks",
+    "url": "https://www.biometricupdate.com/202611/bulgarias-aidentix-tops-1m-identity-verification-checks"
+   },
+   {
+    "name": "ID Tech Wire – Neurotechnology Lithuanian police register",
+    "url": "https://idtechwire.com/neurotechnology-to-rebuild-lithuanian-police-fingerprint-register-on-megamatcher/"
+   },
+   {
+    "name": "ID Tech Wire – Ofcom age-check fines",
+    "url": "https://idtechwire.com/ofcom-fines-four-porn-providers-875000-over-age-check-failures/"
+   }
+  ],
+  "body": [
+   "<p>Three weeks before the 24 December 2026 deadline for member states to offer EUDI Wallets, the last day of November brought a fresh data-protection warning from Denmark, new wallet-ready tools for banks and public bodies, and a biometric contract award in Lithuania.</p>",
+   "<p>In the UK, the regulator Ofcom kept up enforcement of the Online Safety Act's age-assurance rules with fines on four adult-content providers.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Denmark · Population register (30 Nov):</b> Monitoring added after September's breach of the Central Person Register (CPR) detected and stopped irregular lookups on 23 November, after records on about 11,000 people had been accessed. The September incident used a company's authorized account to run close to 15 million lookups between about 10 and 20 September, exposing names, addresses and CPR numbers of about 8.8 million people. A preliminary review of stricter rules for companies that query the register is due before Christmas; the ministry has pointed people to MitID online and AltID in person. <a href=\"https://www.biometricupdate.com/202611/denmark-weighs-tighter-company-access-to-population-register-after-second-breach\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>France · EUDI Wallet relying parties (30 Nov):</b> Docaposte, La Poste's digital subsidiary, launched Wallet Ready, a platform that verifies credentials presented from a European Digital Identity Wallet, logs each check, and lets organizations issue their own attestations. It can be hosted in France or installed on-premise, carries the \"Ready for France Identité\" label, and targets banks (remote account opening, credit), insurers and public administrations. <a href=\"https://idtechwire.com/docaposte-launches-wallet-ready-for-organizations-preparing-for-the-eu-digital-identity-wallet/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a></li><li><b>Bulgaria · Remote identity proofing (30 Nov):</b> The aIDentix platform from Sofia-based DSS has passed one million verification requests. It was certified for identity proofing under eIDAS 2.0 by Czech conformity assessment body TAYLLORCOX PCEB, now reads documents from 173 countries, and serves UniCredit Bulbank, UBB, Paypercut and TBI. Next steps include business verification (KYB) and qualified electronic signatures. <a href=\"https://www.biometricupdate.com/202611/bulgarias-aidentix-tops-1m-identity-verification-checks\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Lithuania · Police biometrics (30 Nov):</b> Neurotechnology won an open public tender (awarded), co-funded by the EU Internal Security Fund, to build a new version of the Lithuanian Police Department's Dactyloscopic Data Register on MegaMatcher, covering ten-print, palm-print and latent searches and links to Prüm, Eurodac, SIS and ECRIS. The system has passed first-stage accuracy testing; the contract value was not disclosed. <a href=\"https://idtechwire.com/neurotechnology-to-rebuild-lithuanian-police-fingerprint-register-on-megamatcher/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a></li><li><b>UK · Age assurance (30 Nov):</b> Ofcom fined four adult-content providers a total of £875,000 for failing to use \"highly effective\" age checks under the Online Safety Act, including £430,000 for Web Prime Inc and £285,000 for the Porntrex provider; three were also penalised for not answering information requests. <a href=\"https://idtechwire.com/ofcom-fines-four-porn-providers-875000-over-age-check-failures/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Denmark's two incidents show that bulk lookup access to a national register is itself an identity risk, which favors query monitoring, strong authentication for relying parties and a shift to wallet-based proofs such as <a href=\"#p-savis-idms\">SAVIS IDMS</a>. Tools like Wallet Ready and certified remote proofing point to where banks will spend before the wallet acceptance deadline, a space covered by <a href=\"#p-eidas-readiness\">eIDAS Readiness</a> and <a href=\"#p-savis-abis\">SAVIS ABIS</a> on the biometric side.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/denmark-weighs-tighter-company-access-to-population-register-after-second-breach\" target=\"_blank\" rel=\"noopener\">Biometric Update (30 Nov 2026)</a>; <a href=\"https://idtechwire.com/docaposte-launches-wallet-ready-for-organizations-preparing-for-the-eu-digital-identity-wallet/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (30 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/bulgarias-aidentix-tops-1m-identity-verification-checks\" target=\"_blank\" rel=\"noopener\">Biometric Update (30 Nov 2026)</a>; <a href=\"https://idtechwire.com/neurotechnology-to-rebuild-lithuanian-police-fingerprint-register-on-megamatcher/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (30 Nov 2026)</a>; <a href=\"https://idtechwire.com/ofcom-fines-four-porn-providers-875000-over-age-check-failures/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (30 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "sweden-sverigeid-state-eid-opens-applications-december-2026",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "1 December 2026",
+  "iso": "2026-12-01",
+  "scene": "gov",
+  "title": "Sweden's state e-ID SverigeID opens for applications, with few services connected at launch",
+  "sum": "Sweden's police began taking applications for SverigeID, a free high-assurance state e-ID tied to the ID card, on 1 December; few agencies accept it yet.",
+  "tags": [
+   "SverigeID",
+   "Sweden state e-ID",
+   "national ID card",
+   "BankID",
+   "high assurance eID",
+   "Sweden Connect"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire – Sweden's state e-ID opens for applications",
+    "url": "https://idtechwire.com/swedens-state-e-id-opens-for-applications-with-few-services-connected/"
+   }
+  ],
+  "body": [
+   "<p>Sweden's police started accepting applications for SverigeID, the state-issued electronic identity, on 1 December 2026. The service meets the highest assurance level for electronic identification, a level the bank-run BankID does not reach, and is intended to make the country less exposed to large IT attacks and identity fraud.</p>",
+   "<p>SverigeID is requested together with a national ID card at a police station and costs nothing beyond the card fee. Cards issued before 1 December cannot be used, so existing holders need a new card. Logging in uses the physical card, an app and a QR code. Registered residents without Swedish citizenship can also apply, using an ID card without a travel function that police began issuing on the same day.</p>",
+   "<p>Uptake will depend on where the e-ID can be used. At launch only a handful of government agencies are connected and no banks or private companies can join yet. Police expect most agencies to connect in spring 2027, while the Tax Agency, Transport Administration and Social Insurance Agency have asked to stay outside the shared system for now, according to Swedish press reports cited by ID Tech Wire.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Applications opened 1 December 2026; the service is still described as under development.</li><li>Highest assurance level; login with ID card, app and QR code.</li><li>No extra fee beyond the national ID card; pre-December cards are not eligible.</li><li>BankID has 8.8 million users and about 8,000 connected companies and agencies; SverigeID is meant to complement it, and BankID is set to join the Sweden Connect federation.</li><li>The Swedish Bankers' Association expects the new cards to help about 800,000 registered residents without citizenship obtain a BankID.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Sweden is one of the few EU states where a private bank ID dominates, and SverigeID adds a state-run, card-bound credential at high assurance just as EUDI Wallets arrive. The slow connection of agencies shows that relying-party integration, not issuance, is often the bottleneck for a <a href=\"#p-national-eid-trust\">national eID trust platform</a> and for <a href=\"#p-smart-card-piv\">smart-card based credentials</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/swedens-state-e-id-opens-for-applications-with-few-services-connected/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (30 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "czech-edoklady-citizen-portal-offline-cyberattack",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "30 November 2026",
+  "iso": "2026-11-30",
+  "scene": "cyber",
+  "title": "Czech Republic takes eDoklady digital ID app and Citizen Portal offline after website hack",
+  "sum": "Czechia took eDoklady and two government portals offline from 29 November after a CMS hack; the agency says no personal data leak has been found so far.",
+  "tags": [
+   "eDoklady",
+   "Czech Citizen Portal",
+   "cyberattack",
+   "mobile ID outage",
+   "NÚKIB",
+   "Valetka EUDI Wallet"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update – Czech eDoklady offline after portal hack",
+    "url": "https://www.biometricupdate.com/202611/czech-digital-id-app-edoklady-goes-offline-after-citizen-portal-hack"
+   }
+  ],
+  "body": [
+   "<p>The Czech Republic's mobile identity app eDoklady, the Citizen Portal and the Public Administration Portal were unavailable from Sunday 29 November 2026 after an attacker broke into the content management system behind the Citizen Portal website and changed several pages. Screenshots shared online showed the header \"HACKED BY GOTHIC PANDA ENTERPRISES\"; authorities have not attributed the attack.</p>",
+   "<p>The Digital and Information Agency (DIA), which runs the services, took the Citizen Portal down and disabled the other two as a precaution. It says the CMS is separate from the systems that hold citizens' data and that it has found no leak of personal data so far. The national anti-cybercrime unit NCTEKK leads the criminal investigation, and the cyber security agency NÚKIB is working with DIA. On Monday morning there was still no restoration date, although DIA said all three services were technically ready to restart.</p>",
+   "<p>The outage had immediate effects: police told citizens to carry physical identity documents because officers could not check digital IDs through eDoklady, and could not issue extracts from the Central Weapons Register.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Offline since 29 November 2026: eDoklady, Citizen Portal, Public Administration Portal.</li><li>Entry point: the CMS used to manage the Citizen Portal website.</li><li>eDoklady passed 1 million users in May; 48,568 organizations, including 7,751 public authorities, are registered to verify through it.</li><li>Valetka, the Czech EUDI Wallet being built by a Wultra-led consortium for the end of 2027, was not involved.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>A defacement of a public website was enough to take a national mobile ID offline and push police back to plastic cards, a reminder that wallet and portal front ends need the same segmentation, monitoring and fallback planning as the identity core. Relevant controls include a <a href=\"#p-savis-soc\">security operations center</a>, <a href=\"#p-zero-trust-gateway\">zero-trust access</a> and offline verification options in the <a href=\"#p-digital-id-wallet\">digital ID wallet</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202611/czech-digital-id-app-edoklady-goes-offline-after-citizen-portal-hack\" target=\"_blank\" rel=\"noopener\">Biometric Update (30 Nov 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "kenya-ecitizen-leak-32-million-records-fingerprints",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "30 November 2026",
+  "iso": "2026-11-30",
+  "scene": "cyber",
+  "title": "Kenya eCitizen leak: files said to hold 32 million records with fingerprints; eCitizen denies loss",
+  "sum": "Leaked files reportedly hold 32 million eCitizen records with fingerprints and passport copies; eCitizen denies any data loss and seeks a forensic review.",
+  "tags": [
+   "Kenya eCitizen",
+   "data breach",
+   "biometric data leak",
+   "ByteToBreach",
+   "eKYC security",
+   "Africa digital ID"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire – Hackers leak Kenyan eCitizen records",
+    "url": "https://idtechwire.com/hackers-leak-kenyan-ecitizen-records-including-fingerprints-after-claimed-breach/"
+   },
+   {
+    "name": "Education News – eCitizen dismisses breach claims",
+    "url": "https://educationnews.co.ke/news/ecitizen-dismisses-claims-of-massive-data-breach-allegedly-affecting-32-million-kenyans"
+   }
+  ],
+  "body": [
+   "<p>The claimed breach of Kenya's eCitizen government services platform has moved from a forum post to leaked files. According to the Nation, as reported by ID Tech Wire on 30 November 2026, files released by the group ByteToBreach contain records on 32,128,394 people, including passport copies and photos, national ID numbers, dates of birth, KRA tax PINs, fingerprints and Social Health Authority digital health ID numbers.</p>",
+   "<p>Logs cited in the reporting suggest the attackers got in on 15 November through a file-upload vulnerability in a database used for electronic identity checks and then installed a web shell. The group says it took 600GB of KYC documents, 100GB of database content and 40GB of source code, and claims a possible compromise of authentication systems used by the Social Health Authority, the Directorate of Criminal Investigations and the National Police Service; none of these bodies has confirmed a compromise.</p>",
+   "<p>eCitizen director David Kiprono rejected the claims in a statement on 28 November, saying the platform has had no successful attack causing data loss in about 14 years, describing the 740GB leak as alleged and unverified, and calling for independent forensic examination of the data. The State Department for Immigration and Citizen Services said on 24 November it was investigating reports of unauthorised access.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Records shown in leaked files: 32,128,394 people (per the Nation).</li><li>Data types: fingerprints, passport copies, ID numbers, dates of birth, KRA PINs, SHA health IDs.</li><li>Reported entry: file-upload flaw in an eKYC database, 15 November 2026.</li><li>eCitizen denies data loss and wants an independent forensic review; no official confirmation of what was taken.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>If confirmed, the leak of fingerprints alongside document images would be among the most serious identity data exposures in Africa, because biometrics cannot be reissued like passwords. It underlines the case for encrypting stored KYC data, isolating biometric templates in an <a href=\"#p-savis-abis\">ABIS</a> rather than shared databases, and using <a href=\"#p-data-encryption\">data encryption</a> and <a href=\"#p-liveness-deepfake\">liveness checks</a> so that stolen images cannot be reused for onboarding.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/hackers-leak-kenyan-ecitizen-records-including-fingerprints-after-claimed-breach/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (30 Nov 2026)</a>; <a href=\"https://educationnews.co.ke/news/ecitizen-dismisses-claims-of-massive-data-breach-allegedly-affecting-32-million-kenyans\" target=\"_blank\" rel=\"noopener\">Education News (30 Nov 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-01",
   "cat": "Industry news",
   "type": "news",
