@@ -37,8 +37,8 @@ export default function PartnersPage() {
       cta={false}
     >
       <Section>
-        <SectionHead eyebrow="Partner Portal" title="One place for partners to work with SAVIS" />
-        <p style={{ maxWidth: 760, color: "var(--muted)" }}>For registered SAVIS partners. New to the program? Apply to become a partner.</p>
+        <SectionHead eyebrow="Partner Portal" title="For registered SAVIS partners" />
+        <p style={{ maxWidth: 760, color: "var(--muted)" }}>One place for partners to work with SAVIS. New to the program? Apply to become a partner.</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: "var(--space-18)" }}>
           <Button href={`mailto:${SALES_EMAIL}?subject=Partner%20Portal%20access`}>Request Partner Portal access</Button>
           <Button href={APPLY} variant="ghost">Become a partner</Button>
@@ -81,7 +81,7 @@ export default function PartnersPage() {
       </Section>
 
       <Section tone="surface">
-        <SectionHead eyebrow="Partner program" title="Ways to partner" />
+        <SectionHead eyebrow="Partner program" title="Four ways to partner" />
         <div className="sv-cols3">
           {(company.partnerTiers as Array<[string, string]>).map(([n, d]) => <Card key={n} title={n} href={APPLY} cta="Become a partner">{d}</Card>)}
         </div>

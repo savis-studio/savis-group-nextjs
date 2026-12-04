@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
-import { Button, Card, Section, SectionHead } from "@/components/ui";
-import { INDUSTRY_GROUPS, getIndustry } from "@/lib/content";
+import type { CSSProperties } from "react";
+import { Button, Section, SectionHead } from "@/components/ui";
+import { Chip } from "@/components/ui/Chip";
+import { SmartLink } from "@/components/ui/SmartLink";
+import { INDUSTRY_GROUPS, getIndustry, pillarById } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { HubDiagram } from "@/components/ui/HeroDiagrams";
 import { IndustryThumb } from "@/components/ui/Thumb";
 import { industryThumb } from "@/lib/thumbs";
 
 const PATH = "/industries";
+const SPOTLIGHT = ["government", "bfsi", "telco"];
 
 export const metadata: Metadata = buildMetadata({
   title: "Industries",
@@ -23,6 +27,7 @@ export default function IndustriesPage() {
       title="Solutions shaped by sector."
       label="Industries"
       aside={<HubDiagram />}
+      cta={false}
       lead="Pick your sector to see the products, use cases and case studies that matter most."
       trail={[{ label: "Solutions & Products", href: "/solutions" }]}
       actions={
@@ -32,22 +37,50 @@ export default function IndustriesPage() {
         </>
       }
     >
-      {INDUSTRY_GROUPS.map(([title, ids], i) => (
-        <Section key={title} tone={i % 2 ? "surface" : "default"}>
-          <SectionHead eyebrow="Sector" title={title} />
-          <div className="sv-grid">
-            {ids.flatMap((id, i) => {
+      <section className="sv-spot">
+        <div className="sv-wrap">
+          <SectionHead eyebrow="Spotlight" title="Where SAVIS runs at national scale" />
+          <div className="sv-cols3">
+            {SPOTLIGHT.map((id, i) => {
               const ind = getIndustry(id);
-              if (!ind) return [];
-              return [
-                <Card key={id} thumb={<IndustryThumb {...industryThumb(ind.name, i)} />} title={ind.name} href={`/industries/${id}`} cta="Explore">
-                  {ind.pitch}
-                </Card>,
-              ];
+              if (!ind) return null;
+              return (
+                <SmartLink key={id} href={`/industries/${id}`} className="sv-spot__c">
+                  <IndustryThumb {...industryThumb(ind.name, i)} />
+                  <b>{ind.name}</b>
+                  <span>{ind.pitch}</span>
+                  <span className="sv-go">Explore →</span>
+                </SmartLink>
+              );
             })}
           </div>
-        </Section>
-      ))}
+        </div>
+      </section>
+
+      <Section>
+        <SectionHead eyebrow="All industries" title="Find your sector" />
+        {INDUSTRY_GROUPS.map(([title, ids]) => (
+          <div key={title} className="sv-sector">
+            <h3>{title}</h3>
+            <div className="sv-hfg sv-hfg--fit" style={{ "--n": Math.min(ids.length, 4) } as CSSProperties}>
+              {ids.flatMap((id, i) => {
+                const ind = getIndustry(id);
+                if (!ind) return [];
+                return [
+                  <SmartLink key={id} href={`/industries/${id}`} className="sv-card sv-card--link sv-ucx">
+                    <IndustryThumb {...industryThumb(ind.name, i)} />
+                    <h3>{ind.name}</h3>
+                    <p>{ind.pitch}</p>
+                    <span className="sv-pillar__tags">{ind.pillars.flatMap((pid) => pillarById(pid) ?? []).map((pl) => <Chip key={pl.id}>{pl.name}</Chip>)}</span>
+                    <span className="sv-go">Explore your industry →</span>
+                  </SmartLink>,
+                ];
+              })}
+            </div>
+          </div>
+        ))}
+        <div style={{ marginTop: "var(--space-30)" }}><Button href="/use-cases" variant="ghost">Browse the use case library →</Button></div>
+      </Section>
     </PageShell>
   );
 }

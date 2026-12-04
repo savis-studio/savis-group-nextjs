@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { productThumb } from "@/lib/thumbs";
 import { Thumb } from "@/components/ui/Thumb";
+import { PageFilm } from "@/components/solutions/PageFilm";
 import { PageShell } from "@/components/page/PageShell";
 import { InfoCard, LinkPills } from "@/components/solutions/Blocks";
 import { Steps } from "@/components/solutions/Layers";
@@ -36,8 +37,11 @@ export default function PqcLabPage() {
         </>
       }
     >
+      <PageFilm slug="film-pqclab" title="Inside the Quantum PQC Lab" text="From inventory to roadmap: how a lab engagement prepares you for post-quantum cryptography." label="Quantum PQC Lab: Testing the post-quantum future" />
+
       <Section>
-        <SectionHead eyebrow="Inside the lab" title="Quantum communication & secure digital infrastructure" />
+        <SectionHead eyebrow="Inside the lab" title="The SAVIS Quantum Lab" />
+        <h3 style={{ margin: "0 0 8px" }}>Quantum communication &amp; secure digital infrastructure</h3>
         <p style={{ maxWidth: 760, color: "var(--muted)", lineHeight: 1.6 }}>
           QKD, secure OTN, high-speed encryption and post-quantum cryptography, side by side with the AI &amp; IoT Lab.
         </p>
