@@ -85,7 +85,6 @@ export const CHALLENGE_SERVICES: Record<string, string[]> = {
   "open-banking": ["Software Engineering", "System Integration"],
 };
 
-export const ABOUT_STATS: Pair[] = [["22+", "years of digital trust"], ["200+", "international partners"], ["5,000+", "customers"]];
 
 export const TRACK_RECORD: Pair[] = [
   ["Central bank modernization", "World Bank-funded program to modernize Vietnam’s central bank, the State Bank of Vietnam."],
