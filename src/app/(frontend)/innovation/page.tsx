@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NewsTile } from "@/components/home/NewsTile";
-import { AtomDiagram } from "@/components/ui/HeroDiagrams";
+import { PAGE_HERO_SCENES } from "@/data/page-hero-scenes";
 import { PageShell } from "@/components/page/PageShell";
 import { InfoCard } from "@/components/solutions/Blocks";
 import { Button, Card, Section, SectionHead } from "@/components/ui";
@@ -25,7 +25,7 @@ export default async function InnovationPage() {
   return (
     <PageShell
       path={PATH}
-      aside={<AtomDiagram />}
+      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PAGE_HERO_SCENES.innovation }} />}
       eyebrow="Innovation"
       title="Building the trust layer for the next decade."
       label="Innovation"

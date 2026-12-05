@@ -120,7 +120,7 @@ export default async function ProductPage({ params }: Props) {
       path={path}
       eyebrow={group?.slug === "trust-services" ? "TrustCA QTSP eIDAS 2.0 · A brand of SAVIS GROUP" : pillar && group ? `${pillar.n} · ${group.name}` : undefined}
       title={p.name}
-      aside={p.slug === "ai-camera" ? <div style={{ display: "flex", justifyContent: "center", minWidth: 0 }}><CamCarousel /></div> : heroDeviceOf(p.slug) ? <HeroDevice slug={p.slug} /> : scene ? <div className="sv-scene-hero" dangerouslySetInnerHTML={{ __html: scene }} /> : <HeroCard spec={productThumb(p)} />}
+      aside={p.slug === "ai-camera" ? <div style={{ display: "flex", justifyContent: "center", minWidth: 0 }}><CamCarousel /></div> : heroDeviceOf(p.slug) ? <HeroDevice slug={p.slug} /> : scene ? <div className="sv-scene-hero sv-scene-hero--prod" dangerouslySetInnerHTML={{ __html: scene }} /> : <HeroCard spec={productThumb(p)} />}
       lead={p.desc}
       cta={false}
       trail={[
@@ -292,7 +292,7 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       <Section tone="surface" id="deployment">
-        <SectionHead eyebrow="Deployment & delivery" title="Run it your way" />
+        <SectionHead eyebrow="Deployment & delivery" title="Run it your way" size={28} />
         <div className="sv-cols4">
           {DEPLOYMENT.map(([t, text], i) => (
             <BannerCard key={t} ban={productCardBanner(p.slug, "Deployment & delivery", i) ?? { ...pickCardArt(t, text, i), seed: i * 7 + 3 }}>
@@ -317,14 +317,14 @@ export default async function ProductPage({ params }: Props) {
 
       {inds.length > 0 && (
         <Section>
-          <SectionHead eyebrow="Industries" title="Used in" />
+          <SectionHead eyebrow="Industries" title="Used in" size={28} />
           <LinkPills>{inds.map((i) => <SmartLink key={i.id} href={`/industries/${i.id}`}>{i.name}</SmartLink>)}</LinkPills>
         </Section>
       )}
 
       {related.length > 0 && (
         <Section tone="surface">
-          <SectionHead eyebrow={group ? group.name : "Related products"} title="Related products" />
+          <SectionHead eyebrow={group ? group.name : "Related products"} title="Related products" size={28} />
           <div className="sv-prodrow">
             {related.map((x) => (
               <ProductTile key={x.slug} p={x} />

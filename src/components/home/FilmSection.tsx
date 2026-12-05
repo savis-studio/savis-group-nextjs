@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/film.css";
 import { useRef, useState } from "react";
 
 export interface FilmSectionProps {
