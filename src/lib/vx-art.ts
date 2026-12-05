@@ -8,6 +8,25 @@ let vxN=0;const hsh=x=>{let h=7;for(const c of String(x))h=(h*31+c.charCodeAt(0)
 const mo=(path,dur,r,fill,delay)=>`<circle class="mo" r="${r||3.5}" fill="${fill||A}"><animateMotion dur="${dur}s" begin="${delay||0}s" repeatCount="indefinite" path="${path}"/></circle>`;
 const box=(x,y,w,h,rx,ex)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||8}" fill="${G}" stroke="${S}" stroke-width="1.2" ${ex||""}/>`;
 const ln=(d,cls)=>`<path d="${d}" stroke="${S}" stroke-opacity=".45" stroke-width="1.4" fill="none"/><path class="fl ${cls||""}" d="${d}" stroke="${A}" stroke-width="1.6" fill="none"/>`;
+
+/* The mockup draws every connector from centre to centre underneath translucent shapes, so the moving line shows through
+   the boxes. Straight connectors are shortened here so they start and end at the edge of the shapes they join. */
+const trimScene=(svg)=>{
+ const shapes=[];
+ for(const m of svg.matchAll(/<(rect|circle)\s[^>]*>/g)){const a=m[0];if(/fill="none"/.test(a)||/fill-opacity="\.(0|1)\d?"/.test(a))continue;
+  const o={};for(const at of a.matchAll(/\s([a-z]+)="(-?[\d.]+)"/g))o[at[1]]=+at[2];const n=k=>(k in o?o[k]:null);
+  if(m[1]==="rect"){const x=n("x"),y=n("y"),w=n("width"),h=n("height");if(x==null||w==null||w>200||h>170)continue;shapes.push({k:"r",x,y,w,h,area:w*h});}
+  else{const cx=n("cx"),cy=n("cy"),r=n("r");if(cx==null||r==null||r<8)continue;shapes.push({k:"c",cx,cy,r,area:Math.PI*r*r});}}
+ const inside=(s,px,py,pad)=>s.k==="r"?(px>=s.x-pad&&px<=s.x+s.w+pad&&py>=s.y-pad&&py<=s.y+s.h+pad):(Math.hypot(px-s.cx,py-s.cy)<=s.r+pad);
+ const edge=(px,py,qx,qy)=>{const a=shapes.filter(s=>inside(s,px,py,0)&&!inside(s,qx,qy,0)).sort((u,v)=>u.area-v.area)[0];if(!a)return [px,py];
+  for(let i=0;i<=500;i++){const k=i/500,x=px+(qx-px)*k,y=py+(qy-py)*k;if(!inside(a,x,y,1.5))return [x,y];}return [px,py];};
+ const re=/M(-?[\d.]+) (-?[\d.]+) L(-?[\d.]+) (-?[\d.]+)(?=")/g;
+ const map={};
+ for(const m of svg.matchAll(re)){const [x1,y1,x2,y2]=[+m[1],+m[2],+m[3],+m[4]];
+  const a=edge(x1,y1,x2,y2),b=edge(x2,y2,x1,y1);if(a[0]===x1&&a[1]===y1&&b[0]===x2&&b[1]===y2)continue;
+  map[m[0]]="M"+a[0].toFixed(1)+" "+a[1].toFixed(1)+" L"+b[0].toFixed(1)+" "+b[1].toFixed(1);}
+ return svg.replace(re,m=>map[m]||m);
+};
 const ARTS={
  pki(s){const v=s%3;
   if(v===1){const X=[44,124,204,284];return X.slice(0,3).map((x,i)=>ln(`M${x+27} 96 L${X[i+1]-27} 96`)).join("")+mo("M66 96 L262 96",3)+mo("M66 96 L262 96",3,3,W,1.5)
@@ -110,8 +129,8 @@ const ARTS={
   <rect x="170" y="44" width="70" height="20" rx="10" fill="${G}"/></g>`;}
 };
 const KEY={growth:"growth",award:"award",heart:"heart",ai:"ai",iot:"iot",people:"people",id:"id",face:"face",sign:"sign",pen:"sign",doc:"sign",card:"card",bank:"bank",api:"api",wallet:"wallet",key:"key",root:"pki",pki:"pki",layers:"bulb",shield:"shield",tower:"shield",gov:"gov",chip:"chip",bolt:"chip",border:"border",bus:"bus",car:"bus",mega:"mega",news:"news",law:"law",bulb:"bulb",finger:"face",gauge:"news",code:"api",cart:"card",health:"gov",cap:"gov",play:"mega",book:"law",brief:"bulb",headset:"shield",tools:"chip",compass:"border"};
-return function vxArt(icon,seed,vb,lbl){const k=KEY[icon]||"shield";const s=seed==null?(lbl?hsh(lbl.split("|").pop()):vxN++):seed;const f=k==="bank"?ARTS.api(s,1):ARTS[k](s);const tag=lbl&&lbl[0]!=="~"&&!/^[a-z0-9-]+$/.test(lbl)?lbl.split("|")[0]:null;
- return `<span class="vx" aria-hidden="true"><svg viewBox="${vb||"0 0 320 200"}" preserveAspectRatio="xMidYMid meet" fill="none">${f}${tag?`<g><rect x="12" y="12" width="${Math.min(200,tag.length*5.6+20).toFixed(0)}" height="22" rx="11" fill="rgba(5,15,50,.45)" stroke="rgba(255,255,255,.35)"/><text x="22" y="27" font-size="10" font-weight="600" fill="#fff">${tag.length>34?tag.slice(0,33)+"…":tag}</text></g>`:""}</svg></span>`;};
+return function vxArt(icon,seed,vb,lbl){const k=KEY[icon]||"shield";const s=seed==null?(lbl?hsh(lbl.split("|").pop()):vxN++):seed;const f=trimScene(k==="bank"?ARTS.api(s,1):ARTS[k](s));const tag=lbl&&lbl[0]!=="~"&&!/^[a-z0-9-]+$/.test(lbl)?lbl.split("|")[0]:null;
+ return `<span class="vx" aria-hidden="true"><svg viewBox="${vb||"0 0 320 200"}" preserveAspectRatio="xMidYMid meet" fill="none">${tag&&tag.length>14?`<g transform="translate(160 114) scale(.86) translate(-160 -100)">${f}</g>`:f}${tag?`<g><rect x="12" y="12" width="${Math.min(200,tag.length*5.6+20).toFixed(0)}" height="22" rx="11" fill="rgba(5,15,50,.45)" stroke="rgba(255,255,255,.35)"/><text x="22" y="27" font-size="10" font-weight="600" fill="#fff">${tag.length>34?tag.slice(0,33)+"…":tag}</text></g>`:""}</svg></span>`;};
 })();
 
 export const vxArt: (icon: string, seed?: number | null, vb?: string | null, lbl?: string) => string = build;

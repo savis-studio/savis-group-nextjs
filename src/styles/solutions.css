@@ -410,8 +410,9 @@ a.sv-deliver em{font-style:normal;font-size:14px;color:#4F5B75}
 .sv-pfilm--strip b{font:600 14px/1.3 var(--font-body)}
 .sv-pfilm--strip>span:last-child{font-size:12px;color:#4F5B75}
 .sv-scene-hero{display:flex;justify-content:center;align-items:center;min-height:300px}
-.sv-scene-hero .s3{width:min(100%,380px)}
-.sv-scene-hero .s3{transform:scale(.88)}
+.sv-scene-hero .s3{width:380px;max-width:100%}
+.sv-hero__aside:has(.sv-scene-hero){flex:1 1 320px;display:flex;justify-content:center}
+.sv-hero__txt:has(+ .sv-hero__aside .sv-scene-hero){flex-basis:520px}
 .sv-grps{gap:20px}
 .sv-grp{padding:20px 22px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-card)}
 .sv-grp h3{font-size:16px}
@@ -443,3 +444,23 @@ a.sv-deliver em{font-style:normal;font-size:14px;color:#4F5B75}
 .sv-prod:hover .sv-prod__th img{transform:scale(1.05)}
 .sv-prod__th em{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .sv-prod__th em::after{content:"";margin-left:3px;border-left:11px solid #0052FF;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sv-scene-hero--prod{height:282px;min-height:0;align-items:flex-start}
+/* Case study and use case hubs: a wide 2×2 mosaic whose second and fourth cards sit lower */
+.sv-mosaic--uc{width:100%;gap:14px}
+.sv-mosaic--uc .sv-mosaic__c:nth-child(2),.sv-mosaic--uc .sv-mosaic__c:nth-child(4){transform:translateY(22px)}
+.sv-mosaic--uc .sv-mosaic__c{border-radius:var(--radius-md);box-shadow:0 20px 40px rgba(0,10,50,.35)}
+.sv-hero__aside:has(.sv-mosaic--uc){flex:1 1 380px}
+.sv-hero__txt:has(+ .sv-hero__aside .sv-mosaic--uc){flex:1.05 1 480px}
+@media (max-width:900px){.sv-mosaic--uc{display:none}}
+.sv-mosaic--uc .sv-mosaic__c .uc-steps{display:block}
+.sv-hero:has(.sv-mosaic--uc){padding-block:46px 48px}
+.sv-hero:has(.sv-mosaic--uc) .sv-hero__in{gap:44px}
+.sv-hero__aside:has(.sv-mosaic--uc){flex:1 1 0;min-width:320px}
+.sv-hero__txt:has(+ .sv-hero__aside .sv-mosaic--uc){flex:1.05 1 0;min-width:320px}
+/* the breadcrumb sits in the text column, and column and mosaic share one centre line */
+@media (min-width:901px){
+.sv-hero:has(.sv-mosaic--uc) .sv-hero__in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:44px;row-gap:0;align-items:start}
+.sv-hero:has(.sv-mosaic--uc) .sv-hero__in>.sv-crumbs{grid-column:1;grid-row:2;margin:0 0 20px}
+.sv-hero:has(.sv-mosaic--uc) .sv-hero__txt{grid-column:1;grid-row:3;flex:none}
+.sv-hero:has(.sv-mosaic--uc) .sv-hero__aside{grid-column:2;grid-row:1/-1;align-self:center;min-width:0}
+}

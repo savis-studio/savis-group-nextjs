@@ -71,3 +71,13 @@
   .sv-acc>p,.sv-acc>ul{margin-left:18px}
 }
 @media (prefers-reduced-motion:reduce){.sv-acc,.sv-acc summary>i{transition:none}}
+
+/* Poster button of the Watch band (mockup .fv-btn) */
+.fv-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(8,22,56,.45);background:#0B1F4D}
+.fv-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fv-btn{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;padding:0;overflow:hidden;cursor:pointer;background:#0B1F4D center/cover no-repeat}
+.fv-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(5,15,50,.55))}
+.fv-btn i{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.95);z-index:1;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .25s}
+.fv-btn i::after{content:"";position:absolute;left:34px;top:26px;border-left:24px solid #0052FF;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.fv-btn:hover i{transform:scale(1.08)}
+.fv-btn em{position:absolute;left:18px;bottom:16px;z-index:1;color:#fff;font-style:normal;font-weight:700;font-size:15px;text-align:left;max-width:calc(100% - 36px)}

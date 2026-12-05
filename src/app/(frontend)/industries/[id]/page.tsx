@@ -92,7 +92,7 @@ export default async function IndustryPage({ params }: Props) {
       )}
 
       <Section tone={focus.length > 1 ? "surface" : undefined} id="products">
-        <SectionHead eyebrow="Recommended" title={`Products for ${short}`} />
+        <SectionHead eyebrow="Recommended" title={`Products for ${short}`} size={30} />
         <div className="sv-grid5">
           {products.map((p) => <ProductTile key={p.slug} p={p} />)}
         </div>
@@ -103,7 +103,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {pillars.length > 0 && (
         <Section tone={ind.id === "bfsi" ? "surface" : undefined} id="pillars">
-          <SectionHead eyebrow="Pillars" title="Relevant solution pillars" />
+          <SectionHead eyebrow="Pillars" title="Relevant solution pillars" size={28} />
           <div className="sv-hfg sv-hfg--fit" style={{ "--n": Math.min(pillars.length, 3) } as React.CSSProperties}>
             {pillars.map((p) => <PillarCard key={p.id} art={<Thumb spec={{ cls: p.id, icon: PILLAR_ICON[p.id] ?? "shield", lbl: `~ind-${ind.id}-${p.id}` }} />} number={p.n} title={p.name} href={`/solutions/${p.id}`} />)}
           </div>
@@ -112,7 +112,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {ucs.length > 0 && (
         <Section tone="surface" id="use-cases">
-          <SectionHead eyebrow="Use cases" title="Typical use cases"><Button href="/use-cases" variant="ghost">All use cases →</Button></SectionHead>
+          <SectionHead eyebrow="Use cases" title="Typical use cases" size={28}><Button href="/use-cases" variant="ghost">All use cases →</Button></SectionHead>
           <div className="sv-hfg sv-hfg--fit" style={{ "--n": Math.min(ucs.length, 4) } as React.CSSProperties}>
             {ucs.map((u) => {
               const up = pillarById(u.pillar);
@@ -133,7 +133,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {cases.length > 0 && (
         <Section id="customers">
-          <SectionHead eyebrow="Case studies" title={`Proven in ${short.split(" &")[0]}`}><Button href="/customers" variant="ghost">All case studies →</Button></SectionHead>
+          <SectionHead eyebrow="Case studies" title={`Proven in ${short.split(" &")[0]}`} size={28}><Button href="/customers" variant="ghost">All case studies →</Button></SectionHead>
           <div className="sv-cols3">
             {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
           </div>

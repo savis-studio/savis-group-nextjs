@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { HubDiagram } from "@/components/ui/HeroDiagrams";
+import { PAGE_HERO_SCENES } from "@/data/page-hero-scenes";
 import { PageShell } from "@/components/page/PageShell";
-import { InfoCard } from "@/components/solutions/Blocks";
-import { Button, Card, CtaBanner, Section, SectionHead } from "@/components/ui";
+import { PORTAL_ICON } from "@/data/partner-portal-icon";
+import { SmartLink } from "@/components/ui/SmartLink";
+import { BannerCard } from "@/components/ui/Thumb";
+import { hashSeed, pickCardArt, type CardArt } from "@/lib/thumbs";
+import "@/styles/partners.css";
+import { Button, Section, SectionHead } from "@/components/ui";
 import company from "@/data/mockup/company.json";
 import { MEMBER_LOGO, MEMBER_URL, PARTNER_LOGO, TECH_PARTNER_GROUPS } from "@/data/partner-logos";
 import { SALES_EMAIL } from "@/lib/site";
@@ -24,11 +28,17 @@ const BENEFITS = [
   "Regional support from ten SAVIS offices",
 ];
 
+const tiers = (() => {
+  const out: Array<{ k: CardArt; n: string; d: string }> = [];
+  (company.partnerTiers as Array<[string, string]>).forEach(([n, d], i) => out.push({ k: pickCardArt(n, d, i, out[i - 1]?.k), n, d }));
+  return out;
+})();
+
 export default function PartnersPage() {
   return (
     <PageShell
       path={PATH}
-      aside={<HubDiagram />}
+      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PAGE_HERO_SCENES.partners }} />}
       eyebrow="Partners"
       title="Grow with the SAVIS partner ecosystem."
       label="Partners"
@@ -36,16 +46,22 @@ export default function PartnersPage() {
       actions={<Button href={APPLY} onBand>Become a partner</Button>}
       cta={false}
     >
-      <Section>
-        <SectionHead eyebrow="Partner Portal" title="For registered SAVIS partners" />
-        <p style={{ maxWidth: 760, color: "var(--muted)" }}>One place for partners to work with SAVIS. New to the program? Apply to become a partner.</p>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: "var(--space-18)" }}>
-          <Button href={`mailto:${SALES_EMAIL}?subject=Partner%20Portal%20access`}>Request Partner Portal access</Button>
-          <Button href={APPLY} variant="ghost">Become a partner</Button>
+      <Section id="partner-portal">
+        <div className="pp-box">
+          <span dangerouslySetInnerHTML={{ __html: PORTAL_ICON }} style={{ display: "contents" }} />
+          <div>
+            <span className="sv-eyebrow" style={{ color: "#C4F3FF" }}>Partner Portal</span>
+            <h2>For registered SAVIS partners</h2>
+            <p>One place for partners to work with SAVIS. New to the program? Apply to become a partner.</p>
+          </div>
+          <div className="pp-act">
+            <Button href={`mailto:${SALES_EMAIL}?subject=Partner%20Portal%20access`} style={{ background: "#fff", color: "var(--band)" }}>Request Partner Portal access</Button>
+            <Button href={APPLY} variant="ghost" onBand>Become a partner</Button>
+          </div>
         </div>
       </Section>
 
-      <Section tone="surface">
+      <Section>
         <SectionHead eyebrow="Technology partners" title="Global technology partners, focused on digital trust" />
         <p style={{ margin: "0 0 var(--space-30)", color: "var(--muted)" }}>Grouped by SAVIS solution area.</p>
         <div className="sv-pl">
@@ -62,7 +78,7 @@ export default function PartnersPage() {
         </div>
       </Section>
 
-      <Section>
+      <Section tone="surface">
         <SectionHead eyebrow="Memberships" title="Standards bodies and industry associations" />
         <div className="sv-mw">
           {(company.memberships as Array<[string, string]>).map(([n, d]) => {
@@ -80,18 +96,18 @@ export default function PartnersPage() {
         </div>
       </Section>
 
-      <Section tone="surface">
-        <SectionHead eyebrow="Partner program" title="Four ways to partner" />
-        <div className="sv-cols3">
-          {(company.partnerTiers as Array<[string, string]>).map(([n, d]) => <Card key={n} title={n} href={APPLY} cta="Become a partner">{d}</Card>)}
-        </div>
-        <div style={{ marginTop: "var(--space-30)" }}><InfoCard label="What partners get" items={BENEFITS} /></div>
-      </Section>
-
       <Section>
-        <CtaBanner title="Become a SAVIS partner" action={<Button href={APPLY} onBand>Become a partner</Button>}>
-          Tell us about your market and customers.
-        </CtaBanner>
+        <SectionHead eyebrow="Partner program" title="Four ways to partner" />
+        <div className="sv-cols4 pp-5">
+          {tiers.map(({ k, n, d }, i) => (
+            <BannerCard key={n} ban={{ ...k, seed: hashSeed(n + i) % 97 }} className="cp-link">
+              <h3 style={{ fontSize: 18 }}>{n}</h3>
+              <p>{d}</p>
+              <SmartLink href={APPLY} className="cp-more">Become a partner →</SmartLink>
+            </BannerCard>
+          ))}
+        </div>
+        <div style={{ marginTop: 28 }}><ul className="sv-ticks">{BENEFITS.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </Section>
     </PageShell>
   );
