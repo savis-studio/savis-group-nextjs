@@ -1,5 +1,190 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-05",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "5 December 2026",
+  "iso": "2026-12-05",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 5 Dec 2026: IT-Wallet for all, UK DWP AI-enabled attack, AMLA contact points",
+  "sum": "Italy opens IT-Wallet to every CIE holder, the UK says AI tools enabled the DWP attack, and AMLA reports on contact points for payment firms.",
+  "tags": [
+   "IT-Wallet",
+   "EUDI Wallet",
+   "DWP cyberattack",
+   "AMLA",
+   "digital euro",
+   "Europe digital identity"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire – Italy IT-Wallet",
+    "url": "https://idtechwire.com/italy-opens-it-wallet-in-the-io-app-to-all-citizens-and-residents/"
+   },
+   {
+    "name": "ID Tech Wire – UK DWP attack",
+    "url": "https://idtechwire.com/ai-update-uk-says-ai-tools-enabled-the-attack-that-took-benefits-services-offline/"
+   },
+   {
+    "name": "Regulation Tomorrow (Norton Rose Fulbright)",
+    "url": "https://regulationtomorrow.com/2026/12/amla-report-on-central-contact-point-framework"
+   },
+   {
+    "name": "Better Europe",
+    "url": "https://www.bettereurope.eu/2026/12/eu-friday-4-december/"
+   }
+  ],
+  "body": [
+   "<p>With less than three weeks to the 24 December deadline for national EUDI Wallets, Italy has opened its wallet to all eligible users. In the UK, the government says AI tools enabled the attack that took benefits services offline, and the EU's new anti-money laundering authority has set out early findings on supervising payment firms that work through agents.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Italy · IT-Wallet open to all (4 Dec):</b> The Department for Digital Transformation opened IT-Wallet in the IO app to all citizens and residents with an electronic identity card (CIE), after a gradual opening to randomly selected users in late November. Activation is voluntary. It holds the driving licence (usable as an identity document), health card/EHIC, European Disability Card, residence certificate, school and university records. Checks in person use the Valida Documenti app, and an \"Entra con IT-Wallet\" login button will gradually appear on online services. (<a href=\"https://idtechwire.com/italy-opens-it-wallet-in-the-io-app-to-all-citizens-and-residents/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>UK · AI-enabled attack on DWP (4 Dec):</b> The Department for Work and Pensions said the attack it detected on 26 November was enabled by AI tools. Online services were suspended, though regular payments continued. The attacker reached some back-end digital credentials, but no evidence was found that customer data or passwords were accessed. The Universal Credit online platform is back, and the Cabinet Office has launched a rapid review of cyber defences across government departments. (<a href=\"https://idtechwire.com/ai-update-uk-says-ai-tools-enabled-the-attack-that-took-benefits-services-offline/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>EU · AMLA on central contact points (3 Dec):</b> AMLA published a report on how host countries require central contact points for e-money institutions and payment providers operating through agents or distributors. Many national authorities have little practical experience, the meaning of an establishment other than a branch is unclear, and implementation differs. The findings feed into AMLA's technical standards under AMLD6, with the final draft due to the Commission in 2028. (<a href=\"https://regulationtomorrow.com/2026/12/amla-report-on-central-contact-point-framework\" target=\"_blank\" rel=\"noopener\">Regulation Tomorrow</a>)</li><li><b>EU · Digital euro (4 Dec):</b> ECB President Christine Lagarde voiced a \"very deep and ardent hope\" that negotiators reach a trilogue agreement on the digital euro before the end of December. (<a href=\"https://www.bettereurope.eu/2026/12/eu-friday-4-december/\" target=\"_blank\" rel=\"noopener\">Better Europe</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Italy's opening puts a mass-market wallet with a driving licence and health card into daily use just before the EU deadline, while the DWP case shows how AI speeds up attacks on government back ends and stored credentials. Both raise the bar for <a href=\"#p-digital-id-wallet\">digital ID wallets</a>, <a href=\"#p-credential-management\">credential management</a> and <a href=\"#p-zero-trust-gateway\">zero trust access</a> to public services.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/italy-opens-it-wallet-in-the-io-app-to-all-citizens-and-residents/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a>; <a href=\"https://idtechwire.com/ai-update-uk-says-ai-tools-enabled-the-attack-that-took-benefits-services-offline/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a>; <a href=\"https://regulationtomorrow.com/2026/12/amla-report-on-central-contact-point-framework\" target=\"_blank\" rel=\"noopener\">Regulation Tomorrow (4 Dec 2026)</a>; <a href=\"https://www.bettereurope.eu/2026/12/eu-friday-4-december/\" target=\"_blank\" rel=\"noopener\">Better Europe (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "eu-econ-backs-psd3-psr-second-reading-plenary-vote",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "finance",
+  "title": "EU PSD3 and PSR clear Parliament committee ahead of 14 December plenary vote",
+  "sum": "ECON backed the payment services package 45–2 (PSR) and 43–2 (PSD3), setting up final adoption before Christmas and fraud refund rules from late 2028.",
+  "tags": [
+   "PSD3",
+   "Payment Services Regulation",
+   "APP fraud",
+   "Verification of Payee",
+   "open banking",
+   "European Parliament"
+  ],
+  "sources": [
+   {
+    "name": "The Paypers",
+    "url": "https://thepaypers.com/regulations/news/eu-parliament-committee-backs-psd3-and-psr-ahead-of-plenary-vote"
+   }
+  ],
+  "body": [
+   "<p>The European Parliament's Economic and Monetary Affairs Committee (ECON) has approved its second-reading recommendations on the EU payment services package. The Payment Services Regulation (PSR) passed by 45 votes to 2, and the third Payment Services Directive (PSD3) by 43 votes to 2 with two abstentions. The plenary vote is indicatively set for 14 December 2026.</p>",
+   "<p>The package replaces PSD2 and the E-Money Directive. The Council adopted its first-reading positions at the end of October, and because this is an early second-reading agreement, Parliament can only reject or amend the text by an absolute majority of its members. If it approves, the package would be adopted before Christmas.</p>",
+   "<p>Most rules will apply much later. The PSR applies 21 months after entry into force, while the name check for all credit transfers and the related liability rules apply after 27 months. If publication falls between mid-January and the end of March 2027, the fraud refund and open banking changes would apply from about November 2028 to January 2029, and the universal name check from about May to July 2029.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Votes in ECON: PSR 45–2; PSD3 43–2 with 2 abstentions. Plenary indicatively on 14 December 2026.</li><li>Payment providers must refund unauthorized transactions by the end of the next business day, unless they have justified grounds to suspect fraud or gross negligence.</li><li>Where a fraudster impersonates the customer's own bank or provider, the provider must refund the full amount if the customer reported promptly and filed a police report. Investment, romance and fake police officer scams are not covered.</li><li>Payee providers that fail to apply the name check must compensate the payer's provider. Online platforms that ignore notified fraudulent content can lose their DSA liability exemption.</li><li>Banks must offer a permissions dashboard to view and withdraw open banking consents; shops may hand out cash without a purchase, up to EUR 150 per withdrawal.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>The package moves liability for impersonation fraud and failed payee checks onto payment providers, so banks will need reliable payee name matching, stronger customer authentication and real-time fraud analytics well before 2028. Relevant building blocks include <a href=\"#p-fraud-prevention\">fraud prevention</a>, <a href=\"#p-mobile-identity-sca\">mobile identity and SCA</a> and <a href=\"#p-open-banking-suite\">open banking</a> consent management.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://thepaypers.com/regulations/news/eu-parliament-committee-backs-psd3-and-psr-ahead-of-plenary-vote\" target=\"_blank\" rel=\"noopener\">The Paypers (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "new-zealand-woolworths-facial-recognition-trial-auckland",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "data",
+  "title": "New Zealand: Woolworths trials facial recognition in two Auckland supermarkets",
+  "sum": "Woolworths NZ is testing facial recognition at Takanini and Mount Roskill to flag watchlisted people, citing a 360% rise in incidents over four years.",
+  "tags": [
+   "New Zealand",
+   "facial recognition",
+   "Woolworths",
+   "retail crime",
+   "Privacy Commissioner",
+   "biometrics"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/woolworths-new-zealand-trials-facial-recognition-in-two-auckland-supermarkets/"
+   }
+  ],
+  "body": [
+   "<p>Woolworths New Zealand has started a facial recognition trial in two Auckland supermarkets, at Takanini and Mount Roskill, to identify people on store watchlists. The retailer says a person will check every match before any action is taken.</p>",
+   "<p>The company points to a 360% increase in incidents over the past four years, with knives and machetes increasingly carried in stores. Head of safety Denva Wren said some staff had received threats to kill and had been stalked. Earlier this year Woolworths tested systems from four unnamed providers in a support office area with no customers, checking algorithm accuracy and how alerts moved through each system. The company says it wants to ensure there is no bias, particularly for Māori and Pasifika communities.</p>",
+   "<p>Rival Foodstuffs has trialled facial recognition since 2022. Last year the Privacy Commissioner found the safeguards in that trial made the intrusion acceptable but listed issues to fix before wider or permanent use. The office of caretaker justice minister Paul Goldsmith said safeguards for the technology are still a work in progress.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Stores: Takanini and Mount Roskill, Auckland. Purpose: flag people on store watchlists, with human review of every match.</li><li>Vendor and trial length were not disclosed; four providers were tested earlier in 2026.</li><li>Woolworths' Australian parent plans a similar trial in Canberra, where two support staff would validate a match before the store is told.</li><li>Foodstuffs has used facial recognition since 2022; the government says safeguards are still being developed.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Retail use of facial recognition is spreading across Australia and New Zealand under close privacy scrutiny, so accuracy, bias testing and human review are becoming procurement conditions. This is where proven <a href=\"#p-face-biometrics\">face biometrics</a>, <a href=\"#p-ai-camera\">AI camera analytics</a> and <a href=\"#p-consent-management\">consent and privacy controls</a> matter.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/woolworths-new-zealand-trials-facial-recognition-in-two-auckland-supermarkets/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire, citing RNZ Checkpoint (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "drc-rdc-pass-tridentity-ance-agreement",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "gov",
+  "title": "DR Congo: Tridentity and ANCE sign agreement setting roles in RDC Pass digital ID",
+  "sum": "Trident's Congolese unit will register and verify people and companies for RDC Pass, while certification authority ANCE keeps standards and supervision.",
+  "tags": [
+   "DR Congo",
+   "RDC Pass",
+   "digital identity",
+   "Trident Digital Tech",
+   "ANCE",
+   "eKYC"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/tridents-congolese-unit-signs-agreement-with-certification-authority-defining-its-role-in-the-rdc-pass-digital-id/"
+   }
+  ],
+  "body": [
+   "<p>Tridentity Digital Tech DRC Africa SAS, the Congolese subsidiary of Trident Digital Tech, signed an institutional, technical and commercial cooperation agreement on 3 December 2026 with the National Authority for Electronic Certification (ANCE) covering RDC Pass, the country's national digital identity system.</p>",
+   "<p>Under the agreement, Tridentity registers individuals and legal entities and verifies them against existing official documents such as civil status records, passports and driving licences. The verified data links a unique digital identifier to an electronic certificate. ANCE keeps the power to set electronic certification standards and its control and supervisory role.</p>",
+   "<p>Rollout plans include a pre-registration phase and registration points in public institutions and partner banks, with the identity delivered through the Tridentity mobile app. A first group of 50 registration agents began training in Kinshasa in September 2026 for the pilot phase.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>June 2025: the government named Trident Digital Tech the exclusive provider of eKYC services under a public-private partnership covering more than 80 million mobile subscribers.</li><li>13 June 2026: President Félix Tshisekedi launched the RDC Pass platform.</li><li>Roles: Tridentity handles enrolment and verification; ANCE sets standards and supervises.</li><li>Channels: Tridentity app, public institutions and partner banks.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Separating enrolment from certification oversight is a common model for public-private digital ID, and it depends on trusted links between identity records and certificates. That calls for <a href=\"#p-national-pki\">national PKI</a>, <a href=\"#p-enrollment-suite\">enrolment systems</a> and <a href=\"#p-id-verification\">identity verification</a> that regulators can audit.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/tridents-congolese-unit-signs-agreement-with-certification-authority-defining-its-role-in-the-rdc-pass-digital-id/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "nigeria-nimc-id-linked-credit-card-consumer-credit",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "30 November 2026",
+  "iso": "2026-11-30",
+  "scene": "finance",
+  "title": "Nigeria: NIMC unveils national ID-linked credit card to widen consumer credit",
+  "sum": "NIMC says up to 50 lenders may offer the ID-linked card; its CREDICORP partnership has already verified more than 502,000 Nigerians for credit.",
+  "tags": [
+   "Nigeria",
+   "NIMC",
+   "CREDICORP",
+   "consumer credit",
+   "national ID card",
+   "financial inclusion"
+  ],
+  "sources": [
+   {
+    "name": "Legit.ng",
+    "url": "https://www.legit.ng/business-economy/economy/1744115-fg-introduces-national-linked-card-nigerians-buy-goods-credit/"
+   }
+  ],
+  "body": [
+   "<p>Nigeria's National Identity Management Commission (NIMC) has unveiled a national identity-linked credit card that lets eligible Nigerians access credit and pay for purchases. Director-General Abisoye Coker-Odusote presented it at the first National Consumer Credit Summit in Abuja, where President Bola Tinubu also spoke.</p>",
+   "<p>The card is part of NIMC's electronic identity card programme. Lenders would use verified national identity records to support credit decisions, and up to 50 financial institutions may offer it on their own terms. NIMC's partnership with the Nigerian Consumer Credit Corporation (CREDICORP) has already enabled identity verification for more than 502,177 Nigerians and supported 37 local financial institutions and seven domestic industries.</p>",
+   "<p>Coker-Odusote said wider access must be matched by responsible lending, naming affordability, transparency, data privacy and consumer protection as safeguards. She added that the National Identity Management Commission Act 2026 strengthened NIMC's role in identity authentication, interoperability and trusted data exchange.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Up to 50 financial institutions may issue the ID-linked card.</li><li>More than 502,177 Nigerians verified through the NIMC–CREDICORP partnership; 37 local lenders and seven industries supported.</li><li>Government target: 50% of the working population with access to consumer credit by 2030.</li><li>Application process, eligibility and participating lenders have not yet been detailed.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Tying lending decisions to verified national identity cuts fraud and lets lenders serve people without a credit history, but it needs secure card credentials and real-time identity checks. This is where <a href=\"#p-national-eid-trust\">national eID trust services</a>, <a href=\"#p-trustonboard\">digital onboarding</a> and <a href=\"#p-fraud-prevention\">fraud prevention</a> come together.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.legit.ng/business-economy/economy/1744115-fg-introduces-national-linked-card-nigerians-buy-goods-credit/\" target=\"_blank\" rel=\"noopener\">Legit.ng (1 Dec 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-04",
   "cat": "Industry news",
   "type": "news",

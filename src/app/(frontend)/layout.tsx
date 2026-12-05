@@ -15,6 +15,7 @@ import "@/styles/arch-graph.css";
 import "@/styles/arch.css";
 import "@/styles/devices.css";
 import "@/styles/insights.css";
+import "@/styles/press-asocio.css";
 import "@/styles/resources.css";
 import "@/styles/reports.css";
 import "@/styles/company.css";
