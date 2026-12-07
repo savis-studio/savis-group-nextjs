@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/page/PageShell";
 import { Section, SectionHead } from "@/components/ui";
 import { getCases, getDetailSlugs, getIndustries, getPillars, getProduct, getProducts, getUseCases, groupsOfPillar } from "@/lib/content";
-import { INSIGHT_GROUPS, newestFirst } from "@/lib/insight-groups";
+import { INSIGHT_GROUPS, cmsCases, newestFirst } from "@/lib/insight-groups";
 import { getArticles } from "@/lib/insights";
 import { getReports, reportPath } from "@/lib/reports";
 import { buildMetadata } from "@/lib/seo";
@@ -61,7 +61,7 @@ export default async function SitemapPage() {
         <Block title="Datasheets" entries={datasheets} />
         <Block title="Industries" entries={[["All industries", "/industries"], ...getIndustries().map((i): Entry => [i.name, `/industries/${i.id}`])]} />
         <Block title="Use cases" entries={[["All use cases", "/use-cases"], ...getUseCases().map((u): Entry => [u.name, `/use-cases/${u.id}`])]} />
-        <Block title="Customers and case studies" entries={[["All customers", "/customers"], ...getCases().map((c): Entry => [c.title, `/customers/${c.id}`])]} />
+        <Block title="Customers and case studies" entries={[["All customers", "/customers"], ...cmsCases(articles).map((a): Entry => [a.title, `/insights/${a.id}`]), ...getCases().map((c): Entry => [c.title, `/customers/${c.id}`])]} />
       </Section>
       <Section tone="surface">
         <SectionHead eyebrow="Read" title="Reports and insights" />

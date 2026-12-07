@@ -1,5 +1,492 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-07",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "7 December 2026",
+  "iso": "2026-12-07",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 7 Dec 2026: digital euro adopts VoP, KEB Hana CoP fine, PLD deadline",
+  "sum": "Digital euro will reuse EPC QR and Verification of Payee standards, the UK PSR fines KEB Hana over Confirmation of Payee, and the PLD deadline arrives.",
+  "tags": [
+   "digital euro",
+   "Verification of Payee",
+   "Confirmation of Payee",
+   "Product Liability Directive",
+   "CLOUD Act",
+   "sovereign cloud"
+  ],
+  "sources": [
+   {
+    "name": "ECB (3 Dec 2026)",
+    "url": "https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews261203.en.html"
+   },
+   {
+    "name": "FF News (3 Dec 2026)",
+    "url": "https://ffnews.com/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures-2441713c"
+   },
+   {
+    "name": "Fieldfisher (snapshot 26 Nov 2026)",
+    "url": "https://www.fieldfisher.com/en-pt/locations/portugal/insights/the-new-product-liability-directive-portugal-and-key-eu-markets-prepare-for-9-december-2026"
+   },
+   {
+    "name": "Biometric Update (1 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus"
+   }
+  ],
+  "body": [
+   "<p>This radar collects payment-security and regulatory items from the past week that bear on identity and trust providers in Europe. The ECB is reusing existing European payment standards for the digital euro, the UK payments regulator has fined a bank for missing its Confirmation of Payee deadline, and the new EU product liability regime, which counts software and AI as products, reaches its transposition deadline.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Digital euro to reuse EPC QR and Verification of Payee standards (3 Dec).</b> The ECB and the European Payments Council signed an MoU so the digital euro reuses EPC standards for QR-code payments in shops, online and on mobile, and for Verification of Payee; the ECB is also assessing SEPA Request to Pay. These add to the CPACE, nexo and Berlin Group standards chosen earlier in 2026. <a href=\"https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews261203.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a></li><li><b>UK PSR fines KEB Hana over late Confirmation of Payee (3 Dec).</b> The London branch was fined £193,700 after a 30% settlement discount (£276,700 before discount) for implementing CoP on 10 July 2025 instead of by 31 October 2024; 5,567 payments worth about £161.9 million went through without CoP checks. Breaches of Specific Direction 17 and General Direction 1. <a href=\"https://ffnews.com/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures-2441713c\" target=\"_blank\" rel=\"noopener\">FF News</a></li><li><b>Product Liability Directive transposition deadline, 9 Dec.</b> Directive (EU) 2024/2853 applies to products placed on the market after 8 December 2026 and expressly treats software, including AI systems and cloud or SaaS supply, as a product. Germany and Italy have transposed; France and Spain had not as of 26 November. <a href=\"https://www.fieldfisher.com/en-pt/locations/portugal/insights/the-new-product-liability-directive-portugal-and-key-eu-markets-prepare-for-9-december-2026\" target=\"_blank\" rel=\"noopener\">Fieldfisher</a></li><li><b>US pushes back on cloud sovereignty rules (1 Dec).</b> A 23 November cable from Secretary of State Rubio tells US diplomats to counter rules restricting CLOUD Act reach, naming France's SecNumCloud and the EU's proposed Cloud and AI Development Act. Context for identity infrastructure: the Dutch DigiD hosting contract with Solvinity runs to August 2028, and Swiss plans to use AWS for parts of the e-ID trust infrastructure were reportedly blocked. <a href=\"https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Payee verification is becoming a baseline for every European payment rail, from SEPA transfers to the digital euro, and UK enforcement shows the cost of being late. With software now within strict product liability and governments weighing where trust infrastructure is hosted, providers of identity, signing and payment security need documented security controls and sovereign deployment options. Related SAVIS capabilities: <a href=\"#p-fraud-prevention\">Fraud Prevention</a>, <a href=\"#p-open-banking-suite\">Open Banking Suite</a> and <a href=\"#p-eidas-readiness\">eIDAS Readiness</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews261203.en.html\" target=\"_blank\" rel=\"noopener\">ECB (3 Dec 2026)</a>; <a href=\"https://ffnews.com/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures-2441713c\" target=\"_blank\" rel=\"noopener\">FF News (3 Dec 2026)</a>; <a href=\"https://www.fieldfisher.com/en-pt/locations/portugal/insights/the-new-product-liability-directive-portugal-and-key-eu-markets-prepare-for-9-december-2026\" target=\"_blank\" rel=\"noopener\">Fieldfisher (snapshot 26 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus\" target=\"_blank\" rel=\"noopener\">Biometric Update (1 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "australia-woolworths-group-cyber-incident-14-million-records",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "6 December 2026",
+  "iso": "2026-12-06",
+  "scene": "cyber",
+  "title": "Australia: Woolworths cyber incident hits database of about 14 million customer records",
+  "sum": "Woolworths Group says attackers accessed a database of about 14 million Australian customer records, exposing names, contacts, birth dates and Rewards numbers.",
+  "tags": [
+   "Australia",
+   "Woolworths",
+   "data breach",
+   "Everyday Rewards",
+   "OAIC",
+   "phishing"
+  ],
+  "sources": [
+   {
+    "name": "Woolworths Group (4 Dec 2026, updated 6 Dec 2026)",
+    "url": "https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+   }
+  ],
+  "body": [
+   "<p>Woolworths Group has disclosed unauthorized external access to a customer database that holds approximately 14 million Australian member and customer records. The retailer first notified customers on 4 December and published an update on 6 December; it says the number of people actually affected is still being assessed.</p>",
+   "<p>The exposed data includes first and last names, email addresses, phone numbers, postal addresses, dates of birth and Everyday Rewards card numbers. Woolworths says credit card and banking details, passwords, transaction histories, passports and driver's licenses were not exposed, and that New Zealand and business customers are not affected. The company has notified the Australian Cyber Security Center and the Office of the Australian Information Commissioner and is working with government agencies and external cyber experts.</p>",
+   "<p>The affected database has been contained and taken offline. Access to the Everyday Rewards app and website is temporarily restricted with no restoration date given, Bank for Christmas members cannot spend Rewards dollars for now, and digital gift cards cannot be viewed in the app. Shopping in store and on woolworths.com.au continues. The company warns customers to expect phishing emails, SMS and calls impersonating Woolworths or Everyday Rewards.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Scope: database of about 14 million Australian member and customer records; number affected still under assessment.</li><li>Exposed: names, emails, phone numbers, addresses, dates of birth, Everyday Rewards card numbers.</li><li>Not exposed (per Woolworths): card and bank details, passwords, transaction history, passports, driver's licenses.</li><li>Notified: ACSC and OAIC. NZ and business customers not affected.</li><li>Everyday Rewards app and website access restricted; database offline until investigations conclude.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>A dataset that combines names, contact details and dates of birth is well suited to impersonation scams and weakens any identity check that still relies on knowledge-based questions such as date of birth. Australian retailers and banks face pressure to move to stronger verification, monitor for misuse and harden customer data stores ahead of the Christmas shopping peak. Related SAVIS capabilities: <a href=\"#p-fraud-prevention\">Fraud Prevention</a>, <a href=\"#p-id-verification\">ID Verification</a> and <a href=\"#p-savis-soc\">SAVIS SOC</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html\" target=\"_blank\" rel=\"noopener\">Woolworths Group, cyber incident notice (4 Dec 2026, updated 6 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "greece-gsis-cyberattack-taxisnet-passwords-2fa",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "6 December 2026",
+  "iso": "2026-12-06",
+  "scene": "cyber",
+  "title": "Greece: cyberattack on GSIS government systems ongoing; 2FA to expand across apps",
+  "sum": "Greece confirmed a cyberattack on GSIS systems on 4 Dec; officials urge TAXISnet password changes and will extend one-time-code 2FA to more government apps.",
+  "tags": [
+   "Greece",
+   "GSIS",
+   "TAXISnet",
+   "cyberattack",
+   "two-factor authentication",
+   "digital government"
+  ],
+  "sources": [
+   {
+    "name": "ProtoThema (6 Dec 2026)",
+    "url": "https://en.protothema.gr/2026/12/06/cyberattack-on-greek-government-systems-ongoing-as-official-urges-users-to-change-taxisnet-passwords/"
+   },
+   {
+    "name": "TechQuire (6 Dec 2026)",
+    "url": "https://tech-quire.com/articles/greece-taxisnet-cyberattack-gsis-credentials/"
+   }
+  ],
+  "body": [
+   "<p>Greece's Ministry of Digital Governance confirmed on Friday 4 December a cyberattack on systems of the General Secretariat for Information Systems (GSIS). The National Cybersecurity Authority and the National Intelligence Service (EYP) are investigating. On 6 December, GSIS Secretary-General Dimosthenis Anagnostopoulos told ERTNews that the attack was still ongoing and that teams had worked through the night to keep services running and protect citizens' data.</p>",
+   "<p>Anagnostopoulos urged citizens to change their passwords, particularly for the TAXISnet tax portal, and to keep devices updated. He said two-factor authentication, using a one-time code sent to a mobile phone or digital wallet, will be added to more government applications in the coming days, building on earlier work at the tax authority AADE. Asked about reports of a North Korea link, he said there was no information establishing who the attackers are. Proto Thema reported on 5 December, citing unnamed sources, that intruders obtained usernames and passwords for tax accounts; the number of accounts is not known.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>4 Dec: Ministry of Digital Governance confirms attack on GSIS systems; National Cybersecurity Authority and EYP investigating.</li><li>6 Dec: attack described as ongoing; citizens told to change TAXISnet passwords.</li><li>2FA via one-time code to phone or digital wallet to extend to more government apps in the coming days.</li><li>No attribution; officials say there is no evidence identifying the attackers.</li><li>The myAADE portal was offline for nearly three hours on 5 Dec, later attributed to an upgrade.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Password-only logins to national tax and e-government portals remain a single point of failure. Greece's response, moving more services to one-time codes and wallet-based confirmation, shows how incidents accelerate the shift to phishing-resistant authentication tied to national eID. Related SAVIS capabilities: <a href=\"#p-passwordless\">Passwordless</a>, <a href=\"#p-national-eid-trust\">National eID Trust</a> and <a href=\"#p-savis-soc\">SAVIS SOC</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://en.protothema.gr/2026/12/06/cyberattack-on-greek-government-systems-ongoing-as-official-urges-users-to-change-taxisnet-passwords/\" target=\"_blank\" rel=\"noopener\">ProtoThema (6 Dec 2026)</a>; <a href=\"https://tech-quire.com/articles/greece-taxisnet-cyberattack-gsis-credentials/\" target=\"_blank\" rel=\"noopener\">TechQuire (6 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "drc-onip-national-identification-launch-kinshasa-december-2026",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital government",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "gov",
+  "title": "DR Congo: ONIP confirms national identification starts in December 2026, Kinshasa first",
+  "sum": "DR Congo's ONIP will start national identification in Kinshasa in December 2026 with Ghana's Margins ID Group as technical partner under a June 2026 PPP.",
+  "tags": [
+   "DR Congo",
+   "ONIP",
+   "national ID card",
+   "Margins ID Group",
+   "foundational ID",
+   "Kinshasa"
+  ],
+  "sources": [
+   {
+    "name": "Actualite.cd (4 Dec 2026)",
+    "url": "https://actualite.cd/2026/12/04/onip-le-lancement-des-operations-didentification-nationale-confirme-pour-decembre-2026"
+   }
+  ],
+  "body": [
+   "<p>The Democratic Republic of Congo's national population identification office, ONIP, has confirmed that national identification operations will begin in December 2026. Kinshasa will be the first province, with other provinces following gradually on a schedule ONIP will announce province by province.</p>",
+   "<p>ONIP's technical partner is Ghana's Margins ID Group, the company behind the Ghana Card, which is also working on The Gambia's GAM ID. The public-private partnership contract was signed on 1 June 2026, and a financing agreement for the central site was concluded with the Ministry of Finance on 21 October 2026. The electoral commission CENI has handed ONIP its 2022 voter list, and joint Kinshasa–Accra missions have worked on the design of the new national ID card. ONIP is led by director general Marcellin Basengezi Mukolo and reports to Interior Minister Jacquemain Shabani.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Start: December 2026, Kinshasa first, then other provinces in phases.</li><li>Technical partner: Margins ID Group (Ghana), PPP signed 1 June 2026.</li><li>Central-site financing agreement with the Ministry of Finance: 21 October 2026 (value not disclosed).</li><li>Data input: CENI's 2022 voter register transferred to ONIP.</li><li>Legal basis: 2023 Digital Code and March 2022 decrees on the population file and national ID card.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>This is the operational start of DR Congo's foundational ID program. The rollout order, deduplication against the voter register and the card design will shape later services such as SIM registration, banking KYC and the RDC Pass digital ID. Related SAVIS capabilities: <a href=\"#p-savis-idms\">SAVIS IDMS</a>, <a href=\"#p-savis-abis\">SAVIS ABIS</a> and <a href=\"#p-enrollment-suite\">Enrollment Suite</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://actualite.cd/2026/12/04/onip-le-lancement-des-operations-didentification-nationale-confirme-pour-decembre-2026\" target=\"_blank\" rel=\"noopener\">Actualite.cd (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "kenya-high-court-dtb-pin-reset-fraud-ruling",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "bank",
+  "title": "Kenya: High Court orders DTB refund after fraudulent PIN reset, citing duty to verify",
+  "sum": "Kenya's High Court dismissed Diamond Trust Bank's appeal, ordering a KSh703,760 refund: banks must show they verified a request before resetting credentials.",
+  "tags": [
+   "Kenya",
+   "Diamond Trust Bank",
+   "account takeover",
+   "PIN reset fraud",
+   "identity verification",
+   "banking liability"
+  ],
+  "sources": [
+   {
+    "name": "Techpoint Africa (3 Dec 2026)",
+    "url": "https://techpoint.africa/news/dtb-pin-fraud-ruling/"
+   }
+  ],
+  "body": [
+   "<p>Kenya's High Court in Nairobi has dismissed an appeal by Diamond Trust Bank (DTB) and ordered it to repay a customer KSh703,760 plus interest and costs. Justice Peter Mulwa delivered the ruling on 25 November; Techpoint Africa reported it on 3 December.</p>",
+   "<p>In March 2023 customer Fredrick Cheruiyot Sang was robbed of his phones, bank cards and national ID. Someone then reset his DTB banking PIN using a scanned amendment form, and eight transfers left his account on 13 March 2023. DTB argued that its terms treat a correct password as proof of identity. The court rejected this because the complaint was that the PIN had been reset without the customer's authority, holding that the bank \"had to demonstrate that it verified the request before changing the credential.\"</p>",
+   "<p>The ruling follows a July judgment in which the High Court upheld an award against Family Bank, and a pending fraud suit against Safaricom and M-PESA. The report notes that the decision does not entitle every fraud victim to a refund.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Court: High Court, Nairobi; Justice Peter Mulwa; ruling 25 November 2026.</li><li>Award: KSh703,760 plus interest and costs against DTB.</li><li>Fraud route: PIN reset with a scanned amendment form after phones, cards and ID were stolen.</li><li>Principle: a stolen phone or a correct PIN does not by itself make the customer liable; the bank must show it verified the credential change.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Credential resets and SIM or device changes are a common route to account takeover in mobile-first markets. Kenyan courts are placing the burden on banks to prove strong identity checks at those moments, which favors biometric re-verification and device binding over paper forms. Related SAVIS capabilities: <a href=\"#p-trustonboard\">TrustOnboard</a>, <a href=\"#p-liveness-deepfake\">Liveness &amp; Deepfake Detection</a> and <a href=\"#p-device-intelligence\">Device Intelligence</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://techpoint.africa/news/dtb-pin-fraud-ruling/\" target=\"_blank\" rel=\"noopener\">Techpoint Africa (3 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-eu-digital-id-2026-12-06",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "6 December 2026",
+  "iso": "2026-12-06",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 6 Dec 2026: UK DVS data code, Tesco face search, ICO rebukes Helios",
+  "sum": "UK code lets certified verifiers query public records, Tesco takes Auror face search to 3,000 shops, ICO reprimands the Home Office over Helios.",
+  "tags": [
+   "UK digital verification services",
+   "Data (Use and Access) Act",
+   "retrospective facial recognition",
+   "ICO reprimand",
+   "border watchlist",
+   "ASSA ABLOY Gunnebo"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update (4 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/key-question-remains-as-uk-code-for-dvs-data-sharing-takes-effect"
+   },
+   {
+    "name": "Biometric Update (1 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/tesco-expands-auror-crime-intelligence-platform-to-3000-shops-across-uk"
+   },
+   {
+    "name": "Biometric Update (30 Nov 2026)",
+    "url": "https://www.biometricupdate.com/202611/ico-reprimands-uk-home-office-over-border-watchlist-errors"
+   },
+   {
+    "name": "ID Tech Wire (4 Dec 2026)",
+    "url": "https://idtechwire.com/assa-abloy-completes-acquisition-of-gunnebo-entrance-control/"
+   }
+  ],
+  "body": [
+   "<p>A quiet weekend in Europe leaves this radar focused on the UK, where the rules for digital verification services moved from draft to force and two biometric stories show both the reach and the risks of face matching at scale.</p>",
+   "<p>The headline item is the UK code of practice that lets certified digital verification services (DVS) obtain answers from records held by public authorities. Issued by DCMS and its Office for Digital Identities and Attributes under the Data (Use and Access) Act 2025, the code passed Parliament without debate and is now in force. It leaves one gap open: it does not say how the validity of shared data or credentials will be proven.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>UK DVS data-sharing code in force (4 Dec).</b> Sets out when authorities share a full credential and when only one attribute, with data minimization such as yes/no age answers; Section 45 of the Act governs DVS data requests; sharing should be cost-neutral, but each authority sets its own fees. <a href=\"https://www.biometricupdate.com/202612/key-question-remains-as-uk-code-for-dvs-data-sharing-takes-effect\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Tesco takes Auror face search to 3,000 UK shops (1 Dec).</b> Staff upload in-store and bodycam footage and a central hub runs retrospective facial recognition to link incidents; a 40-store trial from January identified 293 repeat offenders across 200 stores, with the top 10% linked to 68% of losses. <a href=\"https://www.biometricupdate.com/202612/tesco-expands-auror-crime-intelligence-platform-to-3000-shops-across-uk\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>ICO reprimands the Home Office over Helios (30 Nov).</b> The Border Force watchlist tool, built with BAE Systems, had no effective way to report and quickly fix inaccurate personal data from 2 October 2024 to 25 October 2025, breaching Article 5(1)(d) UK GDPR and section 38(1) DPA 2018. <a href=\"https://www.biometricupdate.com/202611/ico-reprimands-uk-home-office-over-border-watchlist-errors\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>ASSA ABLOY completes Gunnebo Entrance Control deal (1 Dec).</b> The speed-gate and transit-gate maker (2025 sales about €151 million, ~670 staff, based in Maresfield, UK) joins the Pedestrian segment of Entrance Systems. <a href=\"https://idtechwire.com/assa-abloy-completes-acquisition-of-gunnebo-entrance-control/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>The UK is building a regulated market where private verifiers can check attributes against government records, much as EUDI Wallet relying parties will in the EU. Proof that shared data is authentic, through signed credentials and audit trails, is the piece still missing. Meanwhile, the Helios case shows that face matching and watchlists need correction workflows as much as accuracy. Relevant SAVIS capabilities: <a href=\"#p-id-verification\">ID Verification</a>, <a href=\"#p-face-biometrics\">Face Biometrics</a> and <a href=\"#p-ai-camera\">AI Camera</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/key-question-remains-as-uk-code-for-dvs-data-sharing-takes-effect\" target=\"_blank\" rel=\"noopener\">Biometric Update (4 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/tesco-expands-auror-crime-intelligence-platform-to-3000-shops-across-uk\" target=\"_blank\" rel=\"noopener\">Biometric Update (1 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/ico-reprimands-uk-home-office-over-border-watchlist-errors\" target=\"_blank\" rel=\"noopener\">Biometric Update (30 Nov 2026)</a>; <a href=\"https://idtechwire.com/assa-abloy-completes-acquisition-of-gunnebo-entrance-control/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "somalia-oshen-labs-ndts-digital-academic-credentials",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "data",
+  "title": "Somalia: Oshen Labs pitches NDTS for verifiable digital academic credentials",
+  "sum": "Startup Oshen Labs offers NDTS, a QR-verifiable digital certificate platform for Somali universities, and has contacted the national ID agency NIRA.",
+  "tags": [
+   "Somalia digital credentials",
+   "verifiable credentials",
+   "academic certificate verification",
+   "NIRA Somalia",
+   "Oshen Labs NDTS"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update (4 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/oshen-labs-targets-somalias-academic-credential-verification-gap"
+   }
+  ],
+  "body": [
+   "<p>Somali startup Oshen Labs is offering universities its National Digital Trust System (NDTS), a platform for issuing digital academic credentials that graduates can share and that receiving institutions can check by QR code or through a verification portal. Each credential carries a unique identifier and cryptographic proof, and a check confirms its authenticity, the issuing institution and its status.</p>",
+   "<p>Co-founder and managing director Hassan Mohamed says the company has been in contact with Somalia's National Identification and Registration Authority (NIRA) but has not yet held formal talks with the government, and is approaching universities directly. He suggests that linking NDTS to the national ID would let universities confirm a student's identity before issuing a credential.</p>",
+   "<p>Somalia's national digital ID, launched in 2023 with World Bank funding, is reported to have about two million enrolments, and the government plans to roll out Halmeel, a unified digital government platform built around the ID, in 2027.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>NDTS: digital academic credentials with unique IDs and cryptographic proof, verified via QR code or portal.</li><li>Oshen Labs has contacted NIRA; no formal government agreement yet.</li><li>Somalia's national digital ID (2023, World Bank-backed): about 2 million enrolled.</li><li>Halmeel unified digital government platform planned for 2027.</li><li>Target markets: East Africa and the Horn of Africa.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Forged or unrecognized certificates make cross-border study and hiring hard for graduates from fragile states. Verifiable credentials anchored to a national ID are a practical first use case for digital trust beyond the ID itself. Relevant SAVIS capabilities: <a href=\"#p-decentralized-identity\">Decentralized Identity</a>, <a href=\"#p-ecertify\">eCertify</a> and <a href=\"#p-savis-idms\">SAVIS IDMS</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/oshen-labs-targets-somalias-academic-credential-verification-gap\" target=\"_blank\" rel=\"noopener\">Biometric Update (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "png-dict-itu-child-online-protection-workshop",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "gov",
+  "title": "Papua New Guinea: DICT and ITU workshop flags gap in child online protection law",
+  "sum": "PNG's DICT and the ITU held a child online protection workshop; officials said no dedicated law exists and pointed to the Cybersecurity and VC Bills.",
+  "tags": [
+   "Papua New Guinea",
+   "child online protection",
+   "DICT",
+   "ITU",
+   "Verifiable Credential Bill",
+   "Cybercrime Code Act"
+  ],
+  "sources": [
+   {
+    "name": "PNG DICT (3 Dec 2026)",
+    "url": "https://www.ict.gov.pg/dict-and-partners-discuss-stronger-protection-for-children-online/"
+   }
+  ],
+  "body": [
+   "<p>Papua New Guinea's Department of Information and Communications Technology (DICT), through its National Cybersecurity Coordination Center, held a one-day Child Online Protection workshop with the International Telecommunication Union (ITU) at the DICT office in Port Moresby.</p>",
+   "<p>Officials told participants that PNG has no specific law on child online protection. The Department of Justice and Attorney General is reviewing amendments to the Cybercrime Code Act and the Censorship Act, and DICT Deputy Secretary Flierl Shongol pointed to the Cybersecurity Bill, the Verifiable Credential Bill and the Data Protection Policy as initiatives that could support protection measures.</p>",
+   "<p>NICTA, the Office of Censorship, the National Office for Child and Family Services and the Cyber Safety and Social Media Management Desk also took part. Findings will feed future policy and legislative discussions; no timetable or specific measures were announced.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Organizers: DICT (NCCC) with the ITU, Port Moresby.</li><li>No dedicated child online protection law in PNG today.</li><li>DJAG reviewing Cybercrime Code Act and Censorship Act amendments.</li><li>Cybersecurity Bill, Verifiable Credential Bill and Data Protection Policy cited as building blocks.</li><li>Next step: a whole-of-government approach; no timeline given.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>By citing its planned Verifiable Credential Bill in an online safety discussion, PNG gives an early signal that identity and attribute checks may become part of child protection online. Relevant SAVIS capabilities: <a href=\"#p-national-eid-trust\">National eID Trust</a>, <a href=\"#p-id-verification\">ID Verification</a> and <a href=\"#p-cyber-security\">Cyber Security</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.ict.gov.pg/dict-and-partners-discuss-stronger-protection-for-children-online/\" target=\"_blank\" rel=\"noopener\">PNG DICT (3 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-eu-digital-id-2026-12-05",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "5 December 2026",
+  "iso": "2026-12-05",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 5 Dec 2026: IT-Wallet for all, UK DWP AI-enabled attack, AMLA contact points",
+  "sum": "Italy opens IT-Wallet to every CIE holder, the UK says AI tools enabled the DWP attack, and AMLA reports on contact points for payment firms.",
+  "tags": [
+   "IT-Wallet",
+   "EUDI Wallet",
+   "DWP cyberattack",
+   "AMLA",
+   "digital euro",
+   "Europe digital identity"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire – Italy IT-Wallet",
+    "url": "https://idtechwire.com/italy-opens-it-wallet-in-the-io-app-to-all-citizens-and-residents/"
+   },
+   {
+    "name": "ID Tech Wire – UK DWP attack",
+    "url": "https://idtechwire.com/ai-update-uk-says-ai-tools-enabled-the-attack-that-took-benefits-services-offline/"
+   },
+   {
+    "name": "Regulation Tomorrow (Norton Rose Fulbright)",
+    "url": "https://regulationtomorrow.com/2026/12/amla-report-on-central-contact-point-framework"
+   },
+   {
+    "name": "Better Europe",
+    "url": "https://www.bettereurope.eu/2026/12/eu-friday-4-december/"
+   }
+  ],
+  "body": [
+   "<p>With less than three weeks to the 24 December deadline for national EUDI Wallets, Italy has opened its wallet to all eligible users. In the UK, the government says AI tools enabled the attack that took benefits services offline, and the EU's new anti-money laundering authority has set out early findings on supervising payment firms that work through agents.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Italy · IT-Wallet open to all (4 Dec):</b> The Department for Digital Transformation opened IT-Wallet in the IO app to all citizens and residents with an electronic identity card (CIE), after a gradual opening to randomly selected users in late November. Activation is voluntary. It holds the driving licence (usable as an identity document), health card/EHIC, European Disability Card, residence certificate, school and university records. Checks in person use the Valida Documenti app, and an \"Entra con IT-Wallet\" login button will gradually appear on online services. (<a href=\"https://idtechwire.com/italy-opens-it-wallet-in-the-io-app-to-all-citizens-and-residents/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>UK · AI-enabled attack on DWP (4 Dec):</b> The Department for Work and Pensions said the attack it detected on 26 November was enabled by AI tools. Online services were suspended, though regular payments continued. The attacker reached some back-end digital credentials, but no evidence was found that customer data or passwords were accessed. The Universal Credit online platform is back, and the Cabinet Office has launched a rapid review of cyber defences across government departments. (<a href=\"https://idtechwire.com/ai-update-uk-says-ai-tools-enabled-the-attack-that-took-benefits-services-offline/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>EU · AMLA on central contact points (3 Dec):</b> AMLA published a report on how host countries require central contact points for e-money institutions and payment providers operating through agents or distributors. Many national authorities have little practical experience, the meaning of an establishment other than a branch is unclear, and implementation differs. The findings feed into AMLA's technical standards under AMLD6, with the final draft due to the Commission in 2028. (<a href=\"https://regulationtomorrow.com/2026/12/amla-report-on-central-contact-point-framework\" target=\"_blank\" rel=\"noopener\">Regulation Tomorrow</a>)</li><li><b>EU · Digital euro (4 Dec):</b> ECB President Christine Lagarde voiced a \"very deep and ardent hope\" that negotiators reach a trilogue agreement on the digital euro before the end of December. (<a href=\"https://www.bettereurope.eu/2026/12/eu-friday-4-december/\" target=\"_blank\" rel=\"noopener\">Better Europe</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Italy's opening puts a mass-market wallet with a driving licence and health card into daily use just before the EU deadline, while the DWP case shows how AI speeds up attacks on government back ends and stored credentials. Both raise the bar for <a href=\"#p-digital-id-wallet\">digital ID wallets</a>, <a href=\"#p-credential-management\">credential management</a> and <a href=\"#p-zero-trust-gateway\">zero trust access</a> to public services.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/italy-opens-it-wallet-in-the-io-app-to-all-citizens-and-residents/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a>; <a href=\"https://idtechwire.com/ai-update-uk-says-ai-tools-enabled-the-attack-that-took-benefits-services-offline/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a>; <a href=\"https://regulationtomorrow.com/2026/12/amla-report-on-central-contact-point-framework\" target=\"_blank\" rel=\"noopener\">Regulation Tomorrow (4 Dec 2026)</a>; <a href=\"https://www.bettereurope.eu/2026/12/eu-friday-4-december/\" target=\"_blank\" rel=\"noopener\">Better Europe (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "eu-econ-backs-psd3-psr-second-reading-plenary-vote",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "finance",
+  "title": "EU PSD3 and PSR clear Parliament committee ahead of 14 December plenary vote",
+  "sum": "ECON backed the payment services package 45–2 (PSR) and 43–2 (PSD3), setting up final adoption before Christmas and fraud refund rules from late 2028.",
+  "tags": [
+   "PSD3",
+   "Payment Services Regulation",
+   "APP fraud",
+   "Verification of Payee",
+   "open banking",
+   "European Parliament"
+  ],
+  "sources": [
+   {
+    "name": "The Paypers",
+    "url": "https://thepaypers.com/regulations/news/eu-parliament-committee-backs-psd3-and-psr-ahead-of-plenary-vote"
+   }
+  ],
+  "body": [
+   "<p>The European Parliament's Economic and Monetary Affairs Committee (ECON) has approved its second-reading recommendations on the EU payment services package. The Payment Services Regulation (PSR) passed by 45 votes to 2, and the third Payment Services Directive (PSD3) by 43 votes to 2 with two abstentions. The plenary vote is indicatively set for 14 December 2026.</p>",
+   "<p>The package replaces PSD2 and the E-Money Directive. The Council adopted its first-reading positions at the end of October, and because this is an early second-reading agreement, Parliament can only reject or amend the text by an absolute majority of its members. If it approves, the package would be adopted before Christmas.</p>",
+   "<p>Most rules will apply much later. The PSR applies 21 months after entry into force, while the name check for all credit transfers and the related liability rules apply after 27 months. If publication falls between mid-January and the end of March 2027, the fraud refund and open banking changes would apply from about November 2028 to January 2029, and the universal name check from about May to July 2029.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Votes in ECON: PSR 45–2; PSD3 43–2 with 2 abstentions. Plenary indicatively on 14 December 2026.</li><li>Payment providers must refund unauthorized transactions by the end of the next business day, unless they have justified grounds to suspect fraud or gross negligence.</li><li>Where a fraudster impersonates the customer's own bank or provider, the provider must refund the full amount if the customer reported promptly and filed a police report. Investment, romance and fake police officer scams are not covered.</li><li>Payee providers that fail to apply the name check must compensate the payer's provider. Online platforms that ignore notified fraudulent content can lose their DSA liability exemption.</li><li>Banks must offer a permissions dashboard to view and withdraw open banking consents; shops may hand out cash without a purchase, up to EUR 150 per withdrawal.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>The package moves liability for impersonation fraud and failed payee checks onto payment providers, so banks will need reliable payee name matching, stronger customer authentication and real-time fraud analytics well before 2028. Relevant building blocks include <a href=\"#p-fraud-prevention\">fraud prevention</a>, <a href=\"#p-mobile-identity-sca\">mobile identity and SCA</a> and <a href=\"#p-open-banking-suite\">open banking</a> consent management.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://thepaypers.com/regulations/news/eu-parliament-committee-backs-psd3-and-psr-ahead-of-plenary-vote\" target=\"_blank\" rel=\"noopener\">The Paypers (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "new-zealand-woolworths-facial-recognition-trial-auckland",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "data",
+  "title": "New Zealand: Woolworths trials facial recognition in two Auckland supermarkets",
+  "sum": "Woolworths NZ is testing facial recognition at Takanini and Mount Roskill to flag watchlisted people, citing a 360% rise in incidents over four years.",
+  "tags": [
+   "New Zealand",
+   "facial recognition",
+   "Woolworths",
+   "retail crime",
+   "Privacy Commissioner",
+   "biometrics"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/woolworths-new-zealand-trials-facial-recognition-in-two-auckland-supermarkets/"
+   }
+  ],
+  "body": [
+   "<p>Woolworths New Zealand has started a facial recognition trial in two Auckland supermarkets, at Takanini and Mount Roskill, to identify people on store watchlists. The retailer says a person will check every match before any action is taken.</p>",
+   "<p>The company points to a 360% increase in incidents over the past four years, with knives and machetes increasingly carried in stores. Head of safety Denva Wren said some staff had received threats to kill and had been stalked. Earlier this year Woolworths tested systems from four unnamed providers in a support office area with no customers, checking algorithm accuracy and how alerts moved through each system. The company says it wants to ensure there is no bias, particularly for Māori and Pasifika communities.</p>",
+   "<p>Rival Foodstuffs has trialled facial recognition since 2022. Last year the Privacy Commissioner found the safeguards in that trial made the intrusion acceptable but listed issues to fix before wider or permanent use. The office of caretaker justice minister Paul Goldsmith said safeguards for the technology are still a work in progress.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Stores: Takanini and Mount Roskill, Auckland. Purpose: flag people on store watchlists, with human review of every match.</li><li>Vendor and trial length were not disclosed; four providers were tested earlier in 2026.</li><li>Woolworths' Australian parent plans a similar trial in Canberra, where two support staff would validate a match before the store is told.</li><li>Foodstuffs has used facial recognition since 2022; the government says safeguards are still being developed.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Retail use of facial recognition is spreading across Australia and New Zealand under close privacy scrutiny, so accuracy, bias testing and human review are becoming procurement conditions. This is where proven <a href=\"#p-face-biometrics\">face biometrics</a>, <a href=\"#p-ai-camera\">AI camera analytics</a> and <a href=\"#p-consent-management\">consent and privacy controls</a> matter.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/woolworths-new-zealand-trials-facial-recognition-in-two-auckland-supermarkets/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire, citing RNZ Checkpoint (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "drc-rdc-pass-tridentity-ance-agreement",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "gov",
+  "title": "DR Congo: Tridentity and ANCE sign agreement setting roles in RDC Pass digital ID",
+  "sum": "Trident's Congolese unit will register and verify people and companies for RDC Pass, while certification authority ANCE keeps standards and supervision.",
+  "tags": [
+   "DR Congo",
+   "RDC Pass",
+   "digital identity",
+   "Trident Digital Tech",
+   "ANCE",
+   "eKYC"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire",
+    "url": "https://idtechwire.com/tridents-congolese-unit-signs-agreement-with-certification-authority-defining-its-role-in-the-rdc-pass-digital-id/"
+   }
+  ],
+  "body": [
+   "<p>Tridentity Digital Tech DRC Africa SAS, the Congolese subsidiary of Trident Digital Tech, signed an institutional, technical and commercial cooperation agreement on 3 December 2026 with the National Authority for Electronic Certification (ANCE) covering RDC Pass, the country's national digital identity system.</p>",
+   "<p>Under the agreement, Tridentity registers individuals and legal entities and verifies them against existing official documents such as civil status records, passports and driving licences. The verified data links a unique digital identifier to an electronic certificate. ANCE keeps the power to set electronic certification standards and its control and supervisory role.</p>",
+   "<p>Rollout plans include a pre-registration phase and registration points in public institutions and partner banks, with the identity delivered through the Tridentity mobile app. A first group of 50 registration agents began training in Kinshasa in September 2026 for the pilot phase.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>June 2025: the government named Trident Digital Tech the exclusive provider of eKYC services under a public-private partnership covering more than 80 million mobile subscribers.</li><li>13 June 2026: President Félix Tshisekedi launched the RDC Pass platform.</li><li>Roles: Tridentity handles enrolment and verification; ANCE sets standards and supervises.</li><li>Channels: Tridentity app, public institutions and partner banks.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Separating enrolment from certification oversight is a common model for public-private digital ID, and it depends on trusted links between identity records and certificates. That calls for <a href=\"#p-national-pki\">national PKI</a>, <a href=\"#p-enrollment-suite\">enrolment systems</a> and <a href=\"#p-id-verification\">identity verification</a> that regulators can audit.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/tridents-congolese-unit-signs-agreement-with-certification-authority-defining-its-role-in-the-rdc-pass-digital-id/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "nigeria-nimc-id-linked-credit-card-consumer-credit",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "30 November 2026",
+  "iso": "2026-11-30",
+  "scene": "finance",
+  "title": "Nigeria: NIMC unveils national ID-linked credit card to widen consumer credit",
+  "sum": "NIMC says up to 50 lenders may offer the ID-linked card; its CREDICORP partnership has already verified more than 502,000 Nigerians for credit.",
+  "tags": [
+   "Nigeria",
+   "NIMC",
+   "CREDICORP",
+   "consumer credit",
+   "national ID card",
+   "financial inclusion"
+  ],
+  "sources": [
+   {
+    "name": "Legit.ng",
+    "url": "https://www.legit.ng/business-economy/economy/1744115-fg-introduces-national-linked-card-nigerians-buy-goods-credit/"
+   }
+  ],
+  "body": [
+   "<p>Nigeria's National Identity Management Commission (NIMC) has unveiled a national identity-linked credit card that lets eligible Nigerians access credit and pay for purchases. Director-General Abisoye Coker-Odusote presented it at the first National Consumer Credit Summit in Abuja, where President Bola Tinubu also spoke.</p>",
+   "<p>The card is part of NIMC's electronic identity card programme. Lenders would use verified national identity records to support credit decisions, and up to 50 financial institutions may offer it on their own terms. NIMC's partnership with the Nigerian Consumer Credit Corporation (CREDICORP) has already enabled identity verification for more than 502,177 Nigerians and supported 37 local financial institutions and seven domestic industries.</p>",
+   "<p>Coker-Odusote said wider access must be matched by responsible lending, naming affordability, transparency, data privacy and consumer protection as safeguards. She added that the National Identity Management Commission Act 2026 strengthened NIMC's role in identity authentication, interoperability and trusted data exchange.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Up to 50 financial institutions may issue the ID-linked card.</li><li>More than 502,177 Nigerians verified through the NIMC–CREDICORP partnership; 37 local lenders and seven industries supported.</li><li>Government target: 50% of the working population with access to consumer credit by 2030.</li><li>Application process, eligibility and participating lenders have not yet been detailed.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Tying lending decisions to verified national identity cuts fraud and lets lenders serve people without a credit history, but it needs secure card credentials and real-time identity checks. This is where <a href=\"#p-national-eid-trust\">national eID trust services</a>, <a href=\"#p-trustonboard\">digital onboarding</a> and <a href=\"#p-fraud-prevention\">fraud prevention</a> come together.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.legit.ng/business-economy/economy/1744115-fg-introduces-national-linked-card-nigerians-buy-goods-credit/\" target=\"_blank\" rel=\"noopener\">Legit.ng (1 Dec 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-04",
   "cat": "Industry news",
   "type": "news",

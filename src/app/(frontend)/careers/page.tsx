@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { OrbitDiagram } from "@/components/ui/HeroDiagrams";
+import DATA from "@/data/mockup/careers-sections.json";
+import { CareersBody } from "@/components/careers/CareersBody";
 import { PageShell } from "@/components/page/PageShell";
-import { InfoCard } from "@/components/solutions/Blocks";
-import { Button, Card, CtaBanner, Section, SectionHead } from "@/components/ui";
-import { CAREERS_URL, CAREER_BUILD, CAREER_PERKS, CAREER_TEAMS } from "@/data/company-pages-2";
+import { Button } from "@/components/ui";
 import { buildMetadata } from "@/lib/seo";
 
 const PATH = "/careers";
@@ -18,44 +17,17 @@ export default function CareersPage() {
   return (
     <PageShell
       path={PATH}
-      aside={<OrbitDiagram />}
+      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DATA.hero }} />}
       eyebrow="Careers"
       title="Build the trust layer with the S-ers."
       label="Careers"
       lead="Work on technology that protects identities, signatures and payments for millions of people, from Hanoi and offices on four continents."
       actions={
-        <>
-          <Button href={CAREERS_URL} onBand>View open roles ↗</Button>
-          <Button href="/about/culture" variant="ghost" onBand>Explore our culture</Button>
-        </>
+        <Button href="#open-roles" onBand>View open roles</Button>
       }
       cta={false}
     >
-      <Section>
-        <SectionHead eyebrow="What you would build" title="Technology that protects millions of people" />
-        <div className="sv-cols3">
-          {CAREER_BUILD.map(([t, d, href]) => <Card key={t} title={t} href={href} cta="Explore">{d}</Card>)}
-        </div>
-      </Section>
-
-      <Section tone="surface">
-        <SectionHead eyebrow="Teams" title="Where you could work" />
-        <div className="sv-grid">
-          {CAREER_TEAMS.map(([tag, t, d, href]) => <Card key={t} title={t} href={href} cta="Explore">{tag}: {d}</Card>)}
-        </div>
-      </Section>
-
-      <Section>
-        <SectionHead eyebrow="Why SAVIS" title="What you get" />
-        <InfoCard label="At SAVIS" items={CAREER_PERKS} />
-        <div style={{ marginTop: "var(--space-30)" }}><Button href={CAREERS_URL}>Open roles: career.savis.vn ↗</Button></div>
-      </Section>
-
-      <Section tone="surface">
-        <CtaBanner title="Life at SAVIS: work hard, play hard - and look after each other" action={<Button href="/about/culture" onBand>Explore our culture</Button>}>
-          Teambuilding, S-Awards, S-Health Care Day and the stories behind our culture.
-        </CtaBanner>
-      </Section>
+      <CareersBody />
     </PageShell>
   );
 }

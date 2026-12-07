@@ -132,7 +132,7 @@ export default async function GroupPage({ params }: Props) {
 
       {inds.length > 0 && (
         <Section tone="surface">
-          <SectionHead eyebrow="Industries" title={`Where ${name} is used`} />
+          <SectionHead eyebrow="Industries" title={`Where ${name} is used`} size={30} />
           <LinkPills>{inds.map((i) => <SmartLink key={i.id} href={`/industries/${i.id}`}>{i.name}</SmartLink>)}</LinkPills>
         </Section>
       )}

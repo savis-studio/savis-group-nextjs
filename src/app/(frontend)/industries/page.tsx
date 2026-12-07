@@ -6,7 +6,7 @@ import { Chip } from "@/components/ui/Chip";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { INDUSTRY_GROUPS, getIndustry, pillarById } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
-import { HubDiagram } from "@/components/ui/HeroDiagrams";
+import { PAGE_HERO_SCENES } from "@/data/page-hero-scenes";
 import { IndustryThumb } from "@/components/ui/Thumb";
 import { industryThumb } from "@/lib/thumbs";
 
@@ -26,7 +26,7 @@ export default function IndustriesPage() {
       eyebrow="Industries"
       title="Solutions shaped by sector."
       label="Industries"
-      aside={<HubDiagram />}
+      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PAGE_HERO_SCENES.industries }} />}
       cta={false}
       lead="Pick your sector to see the products, use cases and case studies that matter most."
       trail={[{ label: "Solutions & Products", href: "/solutions" }]}

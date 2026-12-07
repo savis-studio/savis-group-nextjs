@@ -77,7 +77,7 @@ export default function PqcLabPage() {
 
       {related.length > 0 && (
         <Section tone="surface">
-          <SectionHead eyebrow="From lab to production" title="Related solutions" />
+          <SectionHead eyebrow="From lab to production" title="Related solutions" size={30} />
           <div className="sv-grid">
             {related.map((p) => <ProductTile key={p.slug} p={p} />)}
           </div>

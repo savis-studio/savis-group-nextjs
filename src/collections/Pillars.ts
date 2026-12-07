@@ -6,9 +6,13 @@ import { revalidateSite } from "./revalidate";
 /** Solution pillar with its product groups. Drives the Solutions & Products menu and the footer. */
 export const Pillars: CollectionConfig = {
   slug: "pillars",
-  admin: { useAsTitle: "name", defaultColumns: ["n", "name", "slug"] },
+  admin: {
+    useAsTitle: "name",
+    defaultColumns: ["n", "name", "slug"],
+    description: "Solution pillars in the menus. Changes here only affect the header and footer menus. The pages themselves (/solutions/...) are not read from here, so a new entry links to a missing page and a changed name or slug does not change the page. Only an administrator can add entries.",
+  },
   defaultSort: "n",
-  access: { read: publicRead, create: isStaff, update: isStaff, delete: isAdmin },
+  access: { read: publicRead, create: isAdmin, update: isStaff, delete: isAdmin },
   versions: { maxPerDoc: 25 },
   hooks: { afterChange: [revalidateSite, auditChange], afterDelete: [auditDelete] },
   fields: [

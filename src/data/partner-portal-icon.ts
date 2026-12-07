@@ -1,0 +1,2 @@
+/** The 3D icon of the Partner Portal box, as the mockup draws it. */
+export const PORTAL_ICON: string = "<span class=\"i3d teal coral\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"9\" r=\"3.5\"></circle><path d=\"M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5\"></path><circle cx=\"17\" cy=\"8\" r=\"2.5\"></circle><path d=\"M17 13c2.5 0 4 1.5 4.6 4\"></path></svg></span>";

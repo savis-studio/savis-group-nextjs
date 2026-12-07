@@ -3,11 +3,12 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { InsightsTabs } from "@/components/insights/InsightsTabs";
 import { PageShell } from "@/components/page/PageShell";
-import { HubFilter } from "@/components/hubs/HubFilter";
+import { InsightListing } from "@/components/insights/InsightListing";
 import { NextSteps } from "@/components/solutions/Blocks";
-import { Button, Section, SectionHead } from "@/components/ui";
+import { Section, SectionHead } from "@/components/ui";
 import { getCaseCategories, getCases, getClientGroups } from "@/lib/content";
-import { INSIGHT_GROUPS } from "@/lib/insight-groups";
+import { CmsCaseCard } from "@/components/insights/InsightCards";
+import { INSIGHT_GROUPS, cmsCases } from "@/lib/insight-groups";
 import { getArticles } from "@/lib/insights";
 import { buildMetadata } from "@/lib/seo";
 import { HeroMosaic } from "@/components/ui/HeroMosaic";
@@ -26,45 +27,47 @@ export default async function CustomersPage() {
   const tabs = INSIGHT_GROUPS.filter((g) => articles.some(g.pick));
   const cases = getCases();
   const cats = getCaseCategories() as Array<{ id: string; name: string; lead?: string }>;
+  const fromCms = cmsCases(articles);
+  const catName = new Map(cats.map((c) => [c.id, c.name]));
   return (
     <PageShell
       path={PATH}
+      className="sv-insights"
       eyebrow="Case study"
       title="Trust, deployed in production."
       label="Case studies"
       trail={[{ label: "Insights", href: "/insights" }]}
-      aside={<HeroMosaic bare items={cases.slice(0, 4).map((c) => ({ key: c.id, spec: caseThumb(c as never), title: (c as { client: string }).client }))} />}
+      aside={<HeroMosaic bare wide items={cases.slice(0, 4).map((c) => ({ key: c.id, spec: caseThumb(c as never), title: (c as { client: string }).client }))} />}
       lead="National PKI, bank CAs, open banking and digital government - real projects, real results."
-      actions={
-        <>
-          <Button href="/contact" onBand>Discuss Your Project</Button>
-          <Button href="/industries" variant="ghost" onBand>Browse industries</Button>
-        </>
-      }
       cta={false}
     >
       <InsightsTabs groups={tabs} current="cases" base="/insights" />
-      <HubFilter
-        label="Filter case studies"
-        chips={[
-          { id: "all", label: "All", count: cases.length },
-          ...cats.filter((c) => cases.some((x) => x.cat === c.id)).map((c) => ({ id: c.id, label: c.name, count: cases.filter((x) => x.cat === c.id).length })),
-          { id: "trusted", label: "Trusted by", href: "#clients" },
-        ]}
-      >
-        <Section>
-          <div className="sv-hfg sv-hfg--3">
-            {cases.map((x) => (
-              <div key={x.id} data-hf-g={x.cat} className="sv-hf__c">
-                <SmartLink href={`/customers/${x.id}`} className="sv-hfc">
+      <InsightListing banded
+          items={[...fromCms.map((n) => ({
+            id: `cms-${n.id}`,
+            category: "Case study",
+            text: [n.title, n.sum, n.date, ...n.tags].filter(Boolean).join(" "),
+            node: <CmsCaseCard item={n} />,
+          })), ...cases.map((x) => {
+            const c = x as { id: string; client: string; title: string; summary: string; results?: string[]; cat: string; year?: number | string };
+            const client = `${c.client}${c.year ? ` · ${c.year}` : ""}`;
+            return {
+              id: c.id,
+              category: catName.get(c.cat),
+              text: [c.client, c.title, c.summary, catName.get(c.cat), ...(c.results ?? [])].filter(Boolean).join(" "),
+              node: (
+                <SmartLink href={`/customers/${c.id}`} className="sv-hfc">
                   <Thumb spec={caseThumb(x as never)} />
-                  <span className="sv-hfc__b"><em>{x.client}{(x as { year?: number | string }).year ? ` · ${(x as { year?: number | string }).year}` : ""}</em><b>{x.title}</b><span>{x.summary}</span></span>
+                  <span className="sv-hfc__b"><em>{client}</em><b>{c.title}</b><span>{c.results?.[0] ?? c.summary}</span></span>
                 </SmartLink>
-              </div>
-            ))}
-          </div>
-        </Section>
-      </HubFilter>
+              ),
+            };
+          })]}
+          categories={[...(fromCms.length ? ["Case study"] : []), ...cats.filter((c) => cases.some((x) => x.cat === c.id)).map((c) => c.name)]}
+          searchLabel="Search case studies"
+          emptyLabel="No case studies match your search. Try another keyword or category."
+          jump={{ label: "Trusted by", href: "clients" }}
+        />
       <Section tone="surface" id="clients">
         <SectionHead eyebrow="Trusted by" title="Government, banks and enterprises" />
         {getClientGroups().map(([group, names]) => (
