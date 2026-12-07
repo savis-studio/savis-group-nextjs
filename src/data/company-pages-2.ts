@@ -135,11 +135,11 @@ export const SECURITY_PRACTICES = [
 ];
 
 export const OPEN_STANDARDS: Array<[layer: string, standards: string, products: string]> = [
-  ["Authentication", "FIDO2: WebAuthn L3, CTAP 2.1–2.3 · OIDC, OAuth 2.0, FAPI · SAML 2.0", "FIDO2 Passwordless, Identity, IAM & CIAM"],
+  ["Authentication", "FIDO2: WebAuthn L3, CTAP 2.1–2.3 · OIDC, OAuth 2.0, FAPI · SAML 2.0", "FIDO2 Passwordless Identity, IAM & CIAM"],
   ["Payments", "EMV 3DS 2.3.1 · W3C SPC · PSD2 RTS dynamic linking", "3D Secure 2.0, API Security & Transaction Signing"],
   ["Wallets & credentials", "OpenID4VCI/VP · SD-JWT VC · ISO 18013-5/-7 · W3C VC 2.0", "Digital ID Wallet"],
   ["Signing & trust", "ETSI EN 419 241, EN 419 221-5 · CSC API · Trusted Lists · RFC 5280, 3647", "SAM Appliance, TrustCA"],
   ["Cards & devices", "ICAO 9303 · ISO/IEC 7816, 14443 · Key Attestation, App Attest", "TrustPass, TrustShield"],
-  ["Biometrics & assurance", "ISO/IEC 30107-3 (PAD) · ISO/IEC 29115 · NIST 800-63", "SAVIS TrustOnboard, Mobile Identity"],
-  ["PKI Cryptography", "FIPS 140-3 L3 · NIST FIPS 203, 204 (ML-KEM, ML-DSA)", "GP HSM, Quantum Safe Gateway"],
+  ["Biometrics & assurance", "ISO/IEC 30107-3 (PAD) · ISO/IEC 29115 · NIST 800-63", "SAVIS TrustOnboard, Mobile Identity PKI"],
+  ["Cryptography", "FIPS 140-3 L3 · NIST FIPS 203, 204 (ML-KEM, ML-DSA)", "GP HSM, Quantum Safe Gateway"],
 ];

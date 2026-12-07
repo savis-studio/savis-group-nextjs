@@ -1,0 +1,111 @@
+/* Generated from the mockup: styles of the product detail extras. */
+.article.pr { max-width: 1000px; }
+.pr h2 { font-weight: 700; font-size: clamp(24px, 2.8vw, 32px); margin: 44px 0px 16px; color: var(--ink); line-height: 1.25; }
+.pr h2 span { display: block; font: 700 14px var(--font-body); color: var(--brand); letter-spacing: 0.14em; margin-bottom: 6px; }
+.pr-dl { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+.pr-lead { font-size: 20px; line-height: 1.6; color: var(--ink); border-left: 3px solid var(--brand); padding-left: 18px; }
+.pr-ul { display: flex; flex-direction: column; gap: 10px; padding-left: 20px; margin: 0px 0px 1.1em; }
+.pr-ul li::marker { color: var(--brand); }
+.pr-award { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; align-items: center; margin: 28px 0px; padding: 24px; border-radius: 24px; background: var(--band); color: rgb(255, 255, 255); }
+.pr-award dl { margin: 0px; display: flex; flex-direction: column; gap: 2px; }
+.pr-award dt { font: 700 12px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: rgb(196, 243, 255); margin-top: 12px; }
+.pr-award dt:first-child { margin-top: 0px; }
+.pr-award dd { margin: 0px; font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.3; }
+.pr-award figure { margin: 0px; }
+.pr-award img { width: 100%; height: auto; border-radius: 14px; display: block; }
+.pr-award figcaption { font-size: 14px; color: rgb(226, 234, 255); margin-top: 8px; font-style: italic; }
+.pr-tbl { overflow-x: auto; margin: 20px 0px 28px; border: 1px solid var(--line); border-radius: 16px; }
+.pr-tbl table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 16px; line-height: 1.5; }
+.pr-tbl thead th { background: rgb(11, 31, 77); color: rgb(255, 255, 255); text-align: left; padding: 12px 16px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+.pr-tbl td, .pr-tbl tbody th { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+.pr-tbl tbody th { color: var(--ink); font-weight: 700; }
+.pr-tbl tbody tr:nth-child(2n) { background: var(--surface); }
+.pr-q { margin: 28px 0px; padding: 28px 30px; border-radius: 24px; background: linear-gradient(135deg, rgb(11, 31, 77), rgb(0, 82, 255)); color: rgb(255, 255, 255); }
+.pr-q p { font-family: var(--font-display); font-size: clamp(18px, 2vw, 24px); line-height: 1.5; margin: 0px 0px 14px; }
+.pr-q cite { font-style: normal; font-size: 16px; color: rgb(226, 234, 255); }
+.pr-q cite b { color: rgb(255, 255, 255); }
+.pr-about { margin-top: 28px; padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
+.pr-about b { color: var(--ink); }
+.pr-about p { margin: 6px 0px 0px; }
+.prf { margin: 28px 0px; padding: clamp(18px, 3vw, 32px); border-radius: 24px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.4; }
+.prf-cap { display: flex; flex-direction: column; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); position: relative; }
+.prf-cap::after { content: ""; position: absolute; left: 0px; bottom: -1px; width: 120px; height: 3px; background: linear-gradient(90deg, rgb(0, 82, 255), rgb(0, 212, 255)); }
+.prf-cap span { font: 700 12px var(--font-body); letter-spacing: 0.14em; color: var(--brand); }
+.prf-cap b { font-family: var(--font-display); font-size: clamp(18px, 2vw, 24px); color: var(--ink); line-height: 1.3; }
+.prf-legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end; color: var(--muted); }
+.prf-legend span { display: flex; align-items: center; gap: 6px; }
+.prf-legend i { width: 10px; height: 10px; border-radius: 50%; }
+.prf-legend .live { background: rgb(0, 82, 255); }
+.prf-legend .ext { background: rgb(0, 212, 255); }
+.prf-eb { font: 700 12px var(--font-body); letter-spacing: 0.14em; color: var(--ink); margin-top: 6px; }
+.prf-g4, .prf-g5, .prf-g6, .prf-g3 { display: grid; gap: 10px; }
+.prf-g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.prf-g5 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.prf-g6 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.prf-g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.prf-stat { padding: 16px; border-radius: 14px; background: var(--raised); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.prf-stat b { font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); background: linear-gradient(90deg, rgb(0, 82, 255), rgb(0, 168, 232)) text; color: transparent; }
+.prf-stat strong { color: var(--ink); font-size: 14px; }
+.prf-stat span { color: var(--muted); }
+.prf-down { text-align: center; color: var(--brand); font-size: 16px; line-height: 1; }
+.prf-core { border-radius: 20px; padding: 18px; background: linear-gradient(135deg, rgb(11, 31, 77) 0%, rgb(10, 42, 110) 60%, rgb(0, 82, 255) 140%); color: rgb(255, 255, 255); display: flex; flex-direction: column; gap: 10px; border-top: 4px solid rgb(0, 212, 255); }
+.prf-core-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.prf-core-h b { font-family: var(--font-display); font-size: 24px; }
+.prf-core-h span { color: rgb(226, 234, 255); }
+.prf-tile { padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); display: flex; flex-direction: column; gap: 3px; }
+.prf-tile b { font-size: 14px; }
+.prf-tile span { color: rgb(226, 234, 255); font-size: 12px; }
+.prf-tile.ext { background: rgba(0, 82, 255, 0.28); border-color: rgba(0, 212, 255, 0.55); }
+.prf-tile em { align-self: flex-start; margin-top: 4px; font: 700 12px var(--font-body); letter-spacing: 0.12em; padding: 3px 7px; border-radius: 5px; background: rgb(0, 212, 255); color: rgb(11, 31, 77); }
+.prf-trust { padding: 14px; border-radius: 14px; background: var(--raised); border-right-color: ; border-right-style: ; border-right-width: ; border-bottom-color: ; border-bottom-style: ; border-bottom-width: ; border-left-color: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-top: 3px solid rgb(0, 82, 255); display: flex; flex-direction: column; gap: 4px; }
+.prf-trust:last-child { border-top-color: rgb(0, 212, 255); }
+.prf-trust b { color: var(--ink); font-size: 14px; }
+.prf-trust span { color: var(--muted); }
+.prf-trust code { font: 700 12px var(--font-body); color: var(--brand); margin-top: auto; padding-top: 6px; }
+.prf-data { padding: 14px; border-radius: 14px; background: var(--chip); border-right-color: ; border-right-style: ; border-right-width: ; border-bottom-color: ; border-bottom-style: ; border-bottom-width: ; border-left-color: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-top: 3px solid rgb(11, 31, 77); display: flex; flex-direction: column; gap: 3px; }
+.prf-data b { color: var(--ink); font-size: 14px; }
+.prf-data span { color: var(--muted); }
+.prf-src { margin: 6px 0px 0px; font-size: 12px; color: var(--muted); }
+.prf2 { background: linear-gradient(135deg, rgb(11, 31, 77), rgb(10, 42, 110) 55%, rgb(0, 82, 255)); border: 0px; color: rgb(255, 255, 255); }
+.prf-cap.dark { border-color: rgba(255, 255, 255, 0.18); }
+.prf-cap.dark span { color: rgb(196, 243, 255); }
+.prf-cap.dark b { color: rgb(255, 255, 255); }
+.prf-src.dark { color: rgb(226, 234, 255); }
+.prf2-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px 20px; margin-top: 8px; }
+.prf2-step { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.prf2-step .prf2-txt { align-self: stretch; }
+.prf2-txt { display: flex; flex-direction: column; gap: 6px; }
+.prf2-txt b { font-family: var(--font-display); font-size: 18px; line-height: 1.25; }
+.prf2-txt p { margin: 0px; color: rgb(201, 214, 242); font-size: 14px; line-height: 1.5; }
+.prf2-n { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgb(0, 212, 255); color: rgb(11, 31, 77); font-weight: 800; font-size: 14px; }
+.prf2-txt code { align-self: flex-start; font: 700 12px var(--font-body); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.45); color: rgb(255, 255, 255); }
+.prp { width: 200px; height: 390px; border-radius: 26px; border: 6px solid rgb(5, 14, 38); background: rgb(255, 255, 255); color: rgb(11, 31, 77); display: flex; flex-direction: column; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; }
+.prp-bar { display: flex; justify-content: space-between; padding: 6px 12px; font: 700 12px var(--font-body); }
+.prp-body { flex: 1 1 0%; padding: 0px 10px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; overflow: hidden; }
+.prp-head { border-radius: 12px; padding: 10px; background: linear-gradient(135deg, rgb(0, 82, 255), rgb(0, 168, 232)); color: rgb(255, 255, 255); display: flex; flex-direction: column; gap: 3px; }
+.prp-head span { font: 700 12px var(--font-body); letter-spacing: 0.1em; opacity: 0.9; }
+.prp-head b { font-family: var(--font-display); font-size: 16px; }
+.prp-head i { font-style: normal; font-size: 12px; padding: 4px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.2); }
+.prp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 4px; text-align: center; }
+.prp-grid div { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; color: rgb(51, 51, 68); }
+.prp-grid i { width: 22px; height: 22px; border-radius: 7px; opacity: 0.9; }
+.prp-sub { font-size: 12px; }
+.prp-note { border: 1px solid rgb(225, 231, 245); border-radius: 8px; padding: 7px; display: flex; flex-direction: column; gap: 2px; }
+.prp-note span { color: rgb(102, 102, 119); font-size: 12px; }
+.prp-eb { font: 700 12px var(--font-body); letter-spacing: 0.12em; color: rgb(0, 82, 255); margin-top: 4px; }
+.prp-t { font-family: var(--font-display); font-size: 14px; }
+.prp-map { height: 90px; border-radius: 8px; background: repeating-linear-gradient(0deg, rgb(238, 243, 253) 0px, rgb(238, 243, 253) 13px, rgb(225, 233, 250) 13px, rgb(225, 233, 250) 14px), repeating-linear-gradient(90deg, transparent 0px, transparent 13px, rgb(225, 233, 250) 13px, rgb(225, 233, 250) 14px); background-blend-mode: multiply; position: relative; }
+.prp-map i { position: absolute; left: 46%; top: 30%; width: 16px; height: 16px; border-radius: 50% 50% 50% 0px; transform: rotate(-45deg); background: rgb(0, 82, 255); box-shadow: rgba(0, 82, 255, 0.18) 0px 0px 0px 6px; }
+.prp-kv { border: 1px solid rgb(225, 231, 245); border-radius: 8px; padding: 2px 7px; }
+.prp-kv div { display: flex; justify-content: space-between; gap: 6px; padding: 4px 0px; border-top: 1px solid rgb(238, 242, 250); }
+.prp-kv div:first-child { border-top: 0px; }
+.prp-kv span { color: rgb(102, 102, 119); }
+.prp-kv b.hot { color: rgb(0, 82, 255); }
+.prp-p { margin: 0px; color: rgb(85, 85, 102); font-size: 12px; line-height: 1.4; }
+.prp-card { border-radius: 10px; padding: 9px 58px 9px 9px; color: rgb(255, 255, 255); position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 44px; }
+.prp-card span { font-size: 12px; opacity: 0.85; }
+.prp-card em { position: absolute; right: 7px; top: 7px; font-variant-ligatures: ; font-variant-caps: ; font-variant-numeric: ; font-variant-east-asian: ; font-variant-alternates: ; font-variant-position: ; font-variant-emoji: ; font-weight: ; font-stretch: ; font-size: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-style: normal; padding: 2px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.22); }
+.prp-card.c1 { background: rgb(11, 31, 77); }
+.prp-card.c2 { background: linear-gradient(135deg, rgb(0, 82, 255), rgb(61, 123, 255)); }
+.prp-card.c3 { background: linear-gradient(135deg, rgb(0, 137, 199), rgb(0, 212, 255)); }
+.prp-btn { margin: 8px 10px 12px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: rgb(255, 255, 255); background: linear-gradient(90deg, rgb(0, 82, 255), rgb(0, 168, 232)); }

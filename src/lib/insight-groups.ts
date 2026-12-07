@@ -7,6 +7,9 @@ const dated = (n: ArticleDetail) => !n.date.includes("[Date]");
 const time = (n: ArticleDetail) => Date.parse(n.iso ?? n.date) || 0;
 export const newestFirst = (a: ArticleDetail, b: ArticleDetail) => time(b) - time(a);
 
+/** Case studies written in the CMS (Category "Case Studies"); the bundled mockup stories come from the case library instead. */
+export const cmsCases = (all: ArticleDetail[]) => all.filter((n) => n.type === "case-study" && n.body !== null && dated(n)).sort(newestFirst);
+
 export interface InsightGroup {
   /** URL hash of the tab: /insights#<id>. */
   id: "news" | "press" | "regulation" | "insights" | "bulletins";
@@ -32,8 +35,8 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
   {
     id: "press", label: "Press Releases", title: "News from SAVIS Group", more: "All press releases",
     lead: "Announcements, awards, partnerships and events from SAVIS Group.",
-    intro: "Announcements, awards, partnerships, events and case studies from SAVIS Group.",
-    latest: "Latest press release", pick: (n) => (n.type === "press" || n.type === "case-study") && dated(n),
+    intro: "Announcements, awards, partnerships and events from SAVIS Group.",
+    latest: "Latest press release", pick: (n) => n.type === "press" && dated(n),
   },
   {
     id: "regulation", label: "Regulation & Policy", title: "Laws and standards to watch", more: "All regulation & policy",

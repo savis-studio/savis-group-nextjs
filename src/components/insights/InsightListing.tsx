@@ -23,13 +23,14 @@ export function pageList(pages: number, current: number): Array<number | "gap"> 
   return [1, "gap", current - 1, current, current + 1, "gap", pages];
 }
 
-function Select({ label, all, options, value, onChange }: { label: string; all: string; options: string[]; value: string; onChange: (v: string) => void }) {
+function Select({ label, all, options, value, onChange, jump }: { label: string; all: string; options: string[]; value: string; onChange: (v: string) => void; jump?: { label: string; href: string } }) {
   return (
     <label className="sv-filter__sel">
       <span className="sr-only">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <select value={value} onChange={(e) => { if (jump && e.target.value === "__jump") { window.location.hash = jump.href; return; } onChange(e.target.value); }}>
         <option value="">{all}</option>
         {options.map((o) => <option key={o} value={o}>{o}</option>)}
+        {jump && <option value="__jump">{jump.label}</option>}
       </select>
     </label>
   );
@@ -40,7 +41,7 @@ function Select({ label, all, options, value, onChange }: { label: string; all: 
  * twelve a page. Everything comes rendered from the server; this only chooses what to show. A filter without choices
  * is left out.
  */
-export function InsightListing({ items, categories = [], regions = [], rows = false }: { items: ListingItem[]; categories?: string[]; regions?: string[]; rows?: boolean }) {
+export function InsightListing({ items, categories = [], regions = [], rows = false, searchLabel = "Search articles", emptyLabel = "No articles match your search. Try another keyword or category.", jump, banded = false }: { items: ListingItem[]; categories?: string[]; regions?: string[]; rows?: boolean; searchLabel?: string; emptyLabel?: string; jump?: { label: string; href: string }; banded?: boolean }) {
   const perPage = rows ? 12 : PER_PAGE;
   const [category, setCategory] = useState("");
   const [region, setRegion] = useState("");
@@ -59,24 +60,26 @@ export function InsightListing({ items, categories = [], regions = [], rows = fa
   const filter = (set: (v: string) => void) => (v: string) => { set(v); setPage(1); };
   const turn = (p: number) => { setPage(p); top.current?.scrollIntoView({ block: "start" }); };
 
-  return (
-    <div className="sv-listing" ref={top}>
-      <div className="sv-filter">
-        {categories.length > 0 && <Select label="Category" all="All categories" options={categories} value={category} onChange={filter(setCategory)} />}
-        {regions.length > 0 && <Select label="Region" all="All regions" options={regions} value={region} onChange={filter(setRegion)} />}
-        <label className="sv-filter__q">
-          <span className="sr-only">Search</span>
-          <input type="search" placeholder="Search articles" autoComplete="off" value={query} onChange={(e) => filter(setQuery)(e.target.value)} />
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        </label>
-      </div>
+  const filterBar = (
+    <div className="sv-filter">
+      {categories.length > 0 && <Select label="Category" all="All categories" options={categories} value={category} onChange={filter(setCategory)} jump={jump} />}
+      {regions.length > 0 && <Select label="Region" all="All regions" options={regions} value={region} onChange={filter(setRegion)} />}
+      <label className="sv-filter__q">
+        <span className="sr-only">Search</span>
+        <input type="search" placeholder={searchLabel} autoComplete="off" value={query} onChange={(e) => filter(setQuery)(e.target.value)} />
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      </label>
+    </div>
+  );
+  const body = (
+    <>
       <p className="sv-listing__count" aria-live="polite">
         {hits.length ? `Showing ${from + 1}-${from + shown.size} of ${hits.length}` : ""}
       </p>
       <div className={rows ? "sv-lgrid sv-lgrid--rows" : "sv-lgrid"}>
         {items.map((i) => <div key={i.id} hidden={!shown.has(i.id)}>{i.node}</div>)}
       </div>
-      {!hits.length && <p className="sv-listing__empty">No articles match your search. Try another keyword or category.</p>}
+      {!hits.length && <p className="sv-listing__empty">{emptyLabel}</p>}
       {pages > 1 && (
         <nav className="sv-pager" aria-label="Pagination">
           <button type="button" aria-label="Previous page" disabled={current === 1} onClick={() => turn(current - 1)}>‹</button>
@@ -87,6 +90,20 @@ export function InsightListing({ items, categories = [], regions = [], rows = fa
           <button type="button" className="sv-pager__next" aria-label="Next page" disabled={current === pages} onClick={() => turn(current + 1)}>›</button>
         </nav>
       )}
+    </>
+  );
+  if (banded) {
+    return (
+      <div className="sv-listing" ref={top}>
+        <div className="sv-listing__band"><div className="sv-wrap">{filterBar}</div></div>
+        <section className="sv-section sv-listing__body"><div className="sv-wrap">{body}</div></section>
+      </div>
+    );
+  }
+  return (
+    <div className="sv-listing" ref={top}>
+      {filterBar}
+      {body}
     </div>
   );
 }

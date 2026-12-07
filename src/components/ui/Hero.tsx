@@ -26,17 +26,17 @@ export function Hero({ eyebrow, title, accent, lead, crumbs, aside, className, b
     <section className={cn("sv-hero", Boolean(backdrop) && "sv-hero--backdrop", className)}>
       {backdrop}
       <div className="sv-wrap sv-hero__in">
+        {crumbs && crumbs.length > 0 && (
+          <nav className="sv-crumbs" aria-label="Breadcrumb">
+            {crumbs.map((c, i) => (
+              <span key={i} style={{ display: "contents" }}>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {c.href ? <SmartLink href={c.href}>{c.label}</SmartLink> : <span aria-current="page">{c.label}</span>}
+              </span>
+            ))}
+          </nav>
+        )}
         <div className="sv-hero__txt">
-          {crumbs && crumbs.length > 0 && (
-            <nav className="sv-crumbs" aria-label="Breadcrumb">
-              {crumbs.map((c, i) => (
-                <span key={i} style={{ display: "contents" }}>
-                  {i > 0 && <span aria-hidden="true">/</span>}
-                  {c.href ? <SmartLink href={c.href}>{c.label}</SmartLink> : <span aria-current="page">{c.label}</span>}
-                </span>
-              ))}
-            </nav>
-          )}
           {eyebrow && <span className="sv-eyebrow sv-eyebrow--on-band sv-eyebrow--rule">{eyebrow}</span>}
           <h1>
             {title}

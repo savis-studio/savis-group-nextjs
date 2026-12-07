@@ -6,6 +6,7 @@ import { DeferredGlobe, DeferredNetwork } from "@/components/home/Deferred";
 import { ListCard } from "@/components/insights/InsightCards";
 import { MEDIA_EMAIL } from "@/components/insights/MediaEnquiries";
 import { ArticleBody } from "@/components/page/ArticleBody";
+import asocio from "@/data/mockup/asocio-body.json";
 import { ArticleRichText } from "@/components/page/ArticleRichText";
 import { PageShell } from "@/components/page/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -52,6 +53,9 @@ function HeroArt({ item }: { item: ArticleDetail }) {
   return <div className="sv-arthero" aria-hidden="true"><Thumb spec={{ ...newsThumb(item), left: undefined }} big /></div>;
 }
 
+/** Press releases that the mockup lays out by hand (figures, tables), kept as the page markup. */
+const RICH: Record<string, string> = { [asocio.id]: asocio.html };
+
 export default async function ArticlePage({ params }: Props) {
   const n = await getArticle((await params).id);
   if (!n) notFound();
@@ -77,7 +81,7 @@ export default async function ArticlePage({ params }: Props) {
       lead={n.sum}
       backdrop={<DeferredNetwork />}
       aside={<HeroArt item={n} />}
-      trail={[{ label: "Insights", href: "/insights" }, ...(group ? [{ label: group.label, href: `/insights#${group.id}` }] : [])]}
+      trail={[{ label: "Insights", href: "/insights" }, ...(n.type === "case-study" ? [{ label: "Case studies", href: "/customers" }] : group ? [{ label: group.label, href: `/insights#${group.id}` }] : [])]}
       cta={false}
     >
       <JsonLd data={articleLd({ title: n.title, description: n.sum, path, published: n.iso, modified: n.modified, type: n.type, image: n.cover?.full, keywords: n.tags })} />
@@ -90,7 +94,9 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       )}
       <Section>
-        {n.body ? (
+        {RICH[n.id] ? (
+          <div className="sv-rich" dangerouslySetInnerHTML={{ __html: RICH[n.id] }} />
+        ) : n.body ? (
           <ArticleRichText data={n.body} />
         ) : n.html ? (
           <ArticleBody html={n.html} />

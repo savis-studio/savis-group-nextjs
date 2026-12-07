@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { TreeDiagram } from "@/components/ui/HeroDiagrams";
+import { TRUST_HERO } from "@/data/trust-hero";
 import { PageShell } from "@/components/page/PageShell";
-import { InfoCard, JumpBar } from "@/components/solutions/Blocks";
+import { JumpBar } from "@/components/solutions/Blocks";
 import { CertViewer } from "@/components/trust/CertViewer";
 import { PageFilm } from "@/components/solutions/PageFilm";
-import { Button, Card, DataTable, KeyValueList, Section, SectionHead } from "@/components/ui";
+import { Button, DataTable, KeyValueList, Section, SectionHead } from "@/components/ui";
+import { BannerCard } from "@/components/ui/Thumb";
+import { hashSeed, pickCardArt, type CardArt } from "@/lib/thumbs";
 import { OPEN_STANDARDS, SECURITY_PRACTICES, TRUST_CERTS, TRUST_FEATURED } from "@/data/company-pages-2";
 import company from "@/data/mockup/company.json";
 import { MEMBER_LOGO, MEMBER_URL } from "@/data/partner-logos";
@@ -20,11 +22,20 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
 });
 
+const certCards = (() => {
+  const out: Array<{ k: CardArt; status: string; t: string; d: string }> = [];
+  TRUST_CERTS.forEach(([tag, t, d], i) => {
+    const [, ...rest] = tag.split(" · ");
+    out.push({ k: pickCardArt(t, d, i, out[i - 1]?.k), status: rest.join(" · "), t, d });
+  });
+  return out;
+})();
+
 export default function TrustCenterPage() {
   return (
     <PageShell
       path={PATH}
-      aside={<TreeDiagram />}
+      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TRUST_HERO }} />}
       eyebrow="Trust Center"
       title="Security, compliance and certifications."
       label="Trust Center"
@@ -58,8 +69,14 @@ export default function TrustCenterPage() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}><Button href="/products/remote-signing">TrustCA Remote Signing</Button><Button href={DOCS} variant="ghost">Request the certificate and audit summary →</Button></div>
         </div>
         </div>
-        <div className="sv-grid" style={{ marginTop: "var(--space-30)" }}>
-          {TRUST_CERTS.map(([tag, t, d]) => <Card key={t} title={t}>{tag}. {d}</Card>)}
+        <div className="sv-cols4" style={{ marginTop: "var(--space-30)" }}>
+          {certCards.map(({ k, status, t, d }, i) => (
+            <BannerCard key={t} ban={{ ...k, seed: hashSeed(t + i) % 97 }} className={t === "FIDO2 Certified Server" ? "clamp" : undefined}>
+              <span className="sv-chip" style={{ alignSelf: "flex-start" }}>{status}</span>
+              <h3 style={{ fontSize: 20 }}>{t}</h3>
+              <p>{d}</p>
+            </BannerCard>
+          ))}
         </div>
       </Section>
 
@@ -97,15 +114,15 @@ export default function TrustCenterPage() {
       </Section>
 
       <Section tone="surface" id="practices">
-        <SectionHead eyebrow="Security practices" title="Built in, not bolted on" />
-        <div className="sv-grid">
-          <InfoCard label="How we operate" items={SECURITY_PRACTICES} />
-          <div className="sv-card sv-info">
-            <span className="sv-eyebrow">Report a vulnerability</span>
-            <h3 style={{ margin: 0 }}>Responsible disclosure</h3>
-            <p style={{ margin: 0 }}>
-              Found a security issue in a SAVIS product or service? Contact our team at{" "}
-              <a href="mailto:info@savis-group.com?subject=Security%20report">info@savis-group.com</a> with the subject line “Security report”.
+        <div className="arch-2">
+          <div>
+            <SectionHead eyebrow="Security practices" title="Built in, not bolted on" />
+            <ul className="sv-ticks">{SECURITY_PRACTICES.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+          <div>
+            <SectionHead eyebrow="Report a vulnerability" title="Responsible disclosure" />
+            <p style={{ margin: 0, fontSize: 16, color: "var(--muted)" }}>
+              Found a security issue in a SAVIS product or service? Contact our team at info@savis-group.com with the subject line “Security report”.
             </p>
           </div>
         </div>
