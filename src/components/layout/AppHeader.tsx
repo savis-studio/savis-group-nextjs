@@ -17,7 +17,9 @@ import {
 import type { FeatureCard, Link, MenuId } from "./nav-data";
 
 /** One of the newest articles shown in the Insights menu: its photo, or its illustration. */
-export interface MenuStory { id: string; title: string; cat: string; date: string; photo?: string; cls: string; art: string }
+export interface MenuStory { id: string; href: string; title: string; cat: string; date: string; photo?: string; cls: string; art: string }
+/** The two newest items of each Insights category, and of News and Press Releases together under `latest`. */
+export type MenuLatest = Record<string, MenuStory[]>;
 
 const Chev = () => <svg className="sv-mx__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>;
 const Plus = () => <span aria-hidden="true">+</span>;
@@ -56,20 +58,18 @@ function Cards({ cards, art, onNavigate }: { cards: FeatureCard[]; art: Record<s
   );
 }
 
-function LinkList({ links, onNavigate }: { links: Link[]; onNavigate: () => void }) {
-  return (
-    <ul className="sv-mx__links">
-      {links.map((l) => <li key={l.label}><SmartLink href={l.href} onClick={onNavigate}>{l.label}<Chev /></SmartLink></li>)}
-    </ul>
-  );
-}
-
 /** Utility bar, sticky header, five mega-menus (desktop) and a full-screen drawer (up to 1080px). */
-export function AppHeader({ pillars, sectors, cardArt, latest, serviceGroups, resources, reportLinks }: { pillars: SolutionPillar[]; sectors: Sector[]; cardArt: Record<string, string>; latest: MenuStory[]; serviceGroups: ServiceGroup[]; resources: ResourceSet[]; reportLinks: Record<string, string> }) {
+export function AppHeader({ pillars, sectors, cardArt, latest, serviceGroups, resources, reportLinks }: { pillars: SolutionPillar[]; sectors: Sector[]; cardArt: Record<string, string>; latest: MenuLatest; serviceGroups: ServiceGroup[]; resources: ResourceSet[]; reportLinks: Record<string, string> }) {
   const [open, setOpen] = useState<MenuId | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [searching, setSearching] = useState(false);
   const [film, setFilm] = useState<FilmId | null>(null);
+  // Insights menu: the category pointed at, whose newest items replace the overall latest ones.
+  const [cat, setCat] = useState<string | null>(null);
+  const catTimer = useRef<number | undefined>(undefined);
+  const pick = (id: string | null) => { window.clearTimeout(catTimer.current); catTimer.current = window.setTimeout(() => setCat(id), 100); };
+  useEffect(() => { if (open !== "insights") { window.clearTimeout(catTimer.current); setCat(null); } }, [open]);
+  useEffect(() => () => window.clearTimeout(catTimer.current), []);
   const [mac, setMac] = useState(false);
   useEffect(() => { setMac(/mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent)); }, []);
   const [scrolled, setScrolled] = useState(false);
@@ -193,23 +193,37 @@ export function AppHeader({ pillars, sectors, cardArt, latest, serviceGroups, re
               {open === "insights" && (
                 <div className="sv-mx__split sv-mx__split--insights">
                   <div>
-                    <span className="sv-mx__k">Latest</span>
-                    <div className="sv-mx__news">
-                      {latest.map((n) => (
-                        <SmartLink key={n.id} href={`/insights/${n.id}`} className="sv-mx__item" onClick={close}>
-                          <span className={`sv-mx__nthumb uc-th uc-th-${n.cls}${n.photo ? " uc-th-photo" : ""}`} aria-hidden="true">
-                            {n.photo ? <img src={n.photo} alt="" loading="lazy" /> : <span dangerouslySetInnerHTML={{ __html: n.art }} />}
-                            <em className="uc-steps">{n.cat}</em>
-                          </span>
-                          <span className="sv-mx__ntext"><span className="sv-mx__meta"><em>{n.cat}</em> · <time>{n.date}</time></span><b>{n.title}</b></span>
-                        </SmartLink>
-                      ))}
-                    </div>
-                    <SmartLink href={insightsMenu.all.href} className="sv-mx__more" onClick={close}>{insightsMenu.all.label}</SmartLink>
+                    {(() => {
+                      const link = insightsMenu.links.find((l) => l.id === cat);
+                      const items = latest[link ? link.id : "latest"] ?? [];
+                      return (
+                        <>
+                          <span className="sv-mx__k">{link ? link.label : "Latest"}</span>
+                          <div className="sv-mx__news">
+                            {items.map((n) => (
+                              <SmartLink key={n.href} href={n.href} className="sv-mx__item" onClick={close}>
+                                <span className={`sv-mx__nthumb uc-th uc-th-${n.cls}${n.photo ? " uc-th-photo" : ""}`} aria-hidden="true">
+                                  {n.photo ? <img src={n.photo} alt="" loading="lazy" /> : <span dangerouslySetInnerHTML={{ __html: n.art }} />}
+                                  <em className="uc-steps">{n.cat}</em>
+                                </span>
+                                <span className="sv-mx__ntext"><span className="sv-mx__meta"><em>{n.cat}</em>{n.date && <> · <time>{n.date}</time></>}</span><b>{n.title}</b></span>
+                              </SmartLink>
+                            ))}
+                          </div>
+                          <SmartLink href={link ? link.href : insightsMenu.all.href} className="sv-mx__more" onClick={close}>{link ? `All ${link.label.toLowerCase()} →` : insightsMenu.all.label}</SmartLink>
+                        </>
+                      );
+                    })()}
                   </div>
                   <div className="sv-mx__side">
                     <span className="sv-mx__k">Insights</span>
-                    <LinkList links={insightsMenu.links} onNavigate={close} />
+                    <ul className="sv-mx__links">
+                      {insightsMenu.links.map((l) => (
+                        <li key={l.id} onMouseEnter={() => pick(l.id)} onFocus={() => pick(l.id)}>
+                          <SmartLink href={l.href} data-active={cat === l.id ? "" : undefined} onClick={close}>{l.label}<Chev /></SmartLink>
+                        </li>
+                      ))}
+                    </ul>
                     <SmartLink href={insightsMenu.overview.href} className="sv-mx__more" onClick={close}>{insightsMenu.overview.label}</SmartLink>
                   </div>
                 </div>
