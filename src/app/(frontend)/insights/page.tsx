@@ -65,7 +65,14 @@ export default async function InsightsPage() {
     .filter((g) => g.articles.length > 0);
   const tabs = groups.map((g) => g.group);
   const byId = new Map(groups.map((g) => [g.group.id, g]));
-  const rows = OVERVIEW.flatMap((id) => byId.get(id) ?? []);
+  // As in the mockup, the News and Regulation rows also take the newest bulletins, which have their own tab as well.
+  const regulatory = (n: ArticleDetail) => newsFacets(n).topic === "Regulation & Policy";
+  const bulletinItems = byId.get("bulletins")?.articles ?? [];
+  const rows = OVERVIEW.flatMap((id) => byId.get(id) ?? []).map((row) => {
+    if (row.group.id !== "news" && row.group.id !== "regulation") return row;
+    const extra = bulletinItems.filter((n) => regulatory(n) === (row.group.id === "regulation"));
+    return { ...row, articles: [...row.articles, ...extra].sort(newestFirst) };
+  });
   const bulletins = byId.get("bulletins");
   const expert = EXPERT_SERIES.flatMap(([slug, sector]) => {
     const item = all.find((n) => n.id === slug);
