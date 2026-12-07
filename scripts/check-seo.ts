@@ -140,3 +140,11 @@ eq("every group sits under the right pillar", getGroups().filter((g) => GROUP_PI
 eq("group count matches the map", Object.keys(GROUP_PILLAR).length, getGroups().length);
 eq("#grp- hash goes to the group page", hashToPath("#grp-biometrics"), "/solutions/identity/biometrics");
 eq("group path", groupPath("quantum-safe"), "/solutions/cyber/quantum-safe");
+// the date of an article that records only a label
+import { dateFromLabel } from "../src/lib/published-date";
+eq("a label with a day", dateFromLabel("6 November 2026"), "2026-11-06T00:00:00.000Z");
+eq("a label with a month", dateFromLabel("November 2026"), "2026-11-01T00:00:00.000Z");
+eq("a short month", dateFromLabel("Mar 2026"), "2026-03-01T00:00:00.000Z");
+eq("a year", dateFromLabel("2026"), "2026-01-01T00:00:00.000Z");
+eq("a day that does not exist", dateFromLabel("31 February 2026"), null);
+eq("a label that is no date", [dateFromLabel("Q3 launch"), dateFromLabel(""), dateFromLabel(undefined), dateFromLabel("[Date]")], [null, null, null, null]);
