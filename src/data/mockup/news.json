@@ -1,5 +1,120 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-06",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "6 December 2026",
+  "iso": "2026-12-06",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 6 Dec 2026: UK DVS data code, Tesco face search, ICO rebukes Helios",
+  "sum": "UK code lets certified verifiers query public records, Tesco takes Auror face search to 3,000 shops, ICO reprimands the Home Office over Helios.",
+  "tags": [
+   "UK digital verification services",
+   "Data (Use and Access) Act",
+   "retrospective facial recognition",
+   "ICO reprimand",
+   "border watchlist",
+   "ASSA ABLOY Gunnebo"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update (4 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/key-question-remains-as-uk-code-for-dvs-data-sharing-takes-effect"
+   },
+   {
+    "name": "Biometric Update (1 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/tesco-expands-auror-crime-intelligence-platform-to-3000-shops-across-uk"
+   },
+   {
+    "name": "Biometric Update (30 Nov 2026)",
+    "url": "https://www.biometricupdate.com/202611/ico-reprimands-uk-home-office-over-border-watchlist-errors"
+   },
+   {
+    "name": "ID Tech Wire (4 Dec 2026)",
+    "url": "https://idtechwire.com/assa-abloy-completes-acquisition-of-gunnebo-entrance-control/"
+   }
+  ],
+  "body": [
+   "<p>A quiet weekend in Europe leaves this radar focused on the UK, where the rules for digital verification services moved from draft to force and two biometric stories show both the reach and the risks of face matching at scale.</p>",
+   "<p>The headline item is the UK code of practice that lets certified digital verification services (DVS) obtain answers from records held by public authorities. Issued by DCMS and its Office for Digital Identities and Attributes under the Data (Use and Access) Act 2025, the code passed Parliament without debate and is now in force. It leaves one gap open: it does not say how the validity of shared data or credentials will be proven.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>UK DVS data-sharing code in force (4 Dec).</b> Sets out when authorities share a full credential and when only one attribute, with data minimization such as yes/no age answers; Section 45 of the Act governs DVS data requests; sharing should be cost-neutral, but each authority sets its own fees. <a href=\"https://www.biometricupdate.com/202612/key-question-remains-as-uk-code-for-dvs-data-sharing-takes-effect\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>Tesco takes Auror face search to 3,000 UK shops (1 Dec).</b> Staff upload in-store and bodycam footage and a central hub runs retrospective facial recognition to link incidents; a 40-store trial from January identified 293 repeat offenders across 200 stores, with the top 10% linked to 68% of losses. <a href=\"https://www.biometricupdate.com/202612/tesco-expands-auror-crime-intelligence-platform-to-3000-shops-across-uk\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>ICO reprimands the Home Office over Helios (30 Nov).</b> The Border Force watchlist tool, built with BAE Systems, had no effective way to report and quickly fix inaccurate personal data from 2 October 2024 to 25 October 2025, breaching Article 5(1)(d) UK GDPR and section 38(1) DPA 2018. <a href=\"https://www.biometricupdate.com/202611/ico-reprimands-uk-home-office-over-border-watchlist-errors\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li><li><b>ASSA ABLOY completes Gunnebo Entrance Control deal (1 Dec).</b> The speed-gate and transit-gate maker (2025 sales about €151 million, ~670 staff, based in Maresfield, UK) joins the Pedestrian segment of Entrance Systems. <a href=\"https://idtechwire.com/assa-abloy-completes-acquisition-of-gunnebo-entrance-control/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>The UK is building a regulated market where private verifiers can check attributes against government records, much as EUDI Wallet relying parties will in the EU. Proof that shared data is authentic, through signed credentials and audit trails, is the piece still missing. Meanwhile, the Helios case shows that face matching and watchlists need correction workflows as much as accuracy. Relevant SAVIS capabilities: <a href=\"#p-id-verification\">ID Verification</a>, <a href=\"#p-face-biometrics\">Face Biometrics</a> and <a href=\"#p-ai-camera\">AI Camera</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/key-question-remains-as-uk-code-for-dvs-data-sharing-takes-effect\" target=\"_blank\" rel=\"noopener\">Biometric Update (4 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/tesco-expands-auror-crime-intelligence-platform-to-3000-shops-across-uk\" target=\"_blank\" rel=\"noopener\">Biometric Update (1 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202611/ico-reprimands-uk-home-office-over-border-watchlist-errors\" target=\"_blank\" rel=\"noopener\">Biometric Update (30 Nov 2026)</a>; <a href=\"https://idtechwire.com/assa-abloy-completes-acquisition-of-gunnebo-entrance-control/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "somalia-oshen-labs-ndts-digital-academic-credentials",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "data",
+  "title": "Somalia: Oshen Labs pitches NDTS for verifiable digital academic credentials",
+  "sum": "Startup Oshen Labs offers NDTS, a QR-verifiable digital certificate platform for Somali universities, and has contacted the national ID agency NIRA.",
+  "tags": [
+   "Somalia digital credentials",
+   "verifiable credentials",
+   "academic certificate verification",
+   "NIRA Somalia",
+   "Oshen Labs NDTS"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update (4 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/oshen-labs-targets-somalias-academic-credential-verification-gap"
+   }
+  ],
+  "body": [
+   "<p>Somali startup Oshen Labs is offering universities its National Digital Trust System (NDTS), a platform for issuing digital academic credentials that graduates can share and that receiving institutions can check by QR code or through a verification portal. Each credential carries a unique identifier and cryptographic proof, and a check confirms its authenticity, the issuing institution and its status.</p>",
+   "<p>Co-founder and managing director Hassan Mohamed says the company has been in contact with Somalia's National Identification and Registration Authority (NIRA) but has not yet held formal talks with the government, and is approaching universities directly. He suggests that linking NDTS to the national ID would let universities confirm a student's identity before issuing a credential.</p>",
+   "<p>Somalia's national digital ID, launched in 2023 with World Bank funding, is reported to have about two million enrolments, and the government plans to roll out Halmeel, a unified digital government platform built around the ID, in 2027.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>NDTS: digital academic credentials with unique IDs and cryptographic proof, verified via QR code or portal.</li><li>Oshen Labs has contacted NIRA; no formal government agreement yet.</li><li>Somalia's national digital ID (2023, World Bank-backed): about 2 million enrolled.</li><li>Halmeel unified digital government platform planned for 2027.</li><li>Target markets: East Africa and the Horn of Africa.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Forged or unrecognized certificates make cross-border study and hiring hard for graduates from fragile states. Verifiable credentials anchored to a national ID are a practical first use case for digital trust beyond the ID itself. Relevant SAVIS capabilities: <a href=\"#p-decentralized-identity\">Decentralized Identity</a>, <a href=\"#p-ecertify\">eCertify</a> and <a href=\"#p-savis-idms\">SAVIS IDMS</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/oshen-labs-targets-somalias-academic-credential-verification-gap\" target=\"_blank\" rel=\"noopener\">Biometric Update (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "png-dict-itu-child-online-protection-workshop",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "gov",
+  "title": "Papua New Guinea: DICT and ITU workshop flags gap in child online protection law",
+  "sum": "PNG's DICT and the ITU held a child online protection workshop; officials said no dedicated law exists and pointed to the Cybersecurity and VC Bills.",
+  "tags": [
+   "Papua New Guinea",
+   "child online protection",
+   "DICT",
+   "ITU",
+   "Verifiable Credential Bill",
+   "Cybercrime Code Act"
+  ],
+  "sources": [
+   {
+    "name": "PNG DICT (3 Dec 2026)",
+    "url": "https://www.ict.gov.pg/dict-and-partners-discuss-stronger-protection-for-children-online/"
+   }
+  ],
+  "body": [
+   "<p>Papua New Guinea's Department of Information and Communications Technology (DICT), through its National Cybersecurity Coordination Center, held a one-day Child Online Protection workshop with the International Telecommunication Union (ITU) at the DICT office in Port Moresby.</p>",
+   "<p>Officials told participants that PNG has no specific law on child online protection. The Department of Justice and Attorney General is reviewing amendments to the Cybercrime Code Act and the Censorship Act, and DICT Deputy Secretary Flierl Shongol pointed to the Cybersecurity Bill, the Verifiable Credential Bill and the Data Protection Policy as initiatives that could support protection measures.</p>",
+   "<p>NICTA, the Office of Censorship, the National Office for Child and Family Services and the Cyber Safety and Social Media Management Desk also took part. Findings will feed future policy and legislative discussions; no timetable or specific measures were announced.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Organizers: DICT (NCCC) with the ITU, Port Moresby.</li><li>No dedicated child online protection law in PNG today.</li><li>DJAG reviewing Cybercrime Code Act and Censorship Act amendments.</li><li>Cybersecurity Bill, Verifiable Credential Bill and Data Protection Policy cited as building blocks.</li><li>Next step: a whole-of-government approach; no timeline given.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>By citing its planned Verifiable Credential Bill in an online safety discussion, PNG gives an early signal that identity and attribute checks may become part of child protection online. Relevant SAVIS capabilities: <a href=\"#p-national-eid-trust\">National eID Trust</a>, <a href=\"#p-id-verification\">ID Verification</a> and <a href=\"#p-cyber-security\">Cyber Security</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.ict.gov.pg/dict-and-partners-discuss-stronger-protection-for-children-online/\" target=\"_blank\" rel=\"noopener\">PNG DICT (3 Dec 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-05",
   "cat": "Industry news",
   "type": "news",
