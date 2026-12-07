@@ -36,7 +36,7 @@ export default async function CustomersPage() {
       cta={false}
     >
       <InsightsTabs groups={tabs} current="cases" base="/insights" />
-      <CaseListing articles={articles} jump={{ label: "Trusted by", href: "clients" }} />
+      <CaseListing banded articles={articles} jump={{ label: "Trusted by", href: "clients" }} />
       <Section tone="surface" id="clients">
         <SectionHead eyebrow="Trusted by" title="Government, banks and enterprises" />
         {getClientGroups().map(([group, names]) => (
