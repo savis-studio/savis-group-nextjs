@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { SmartLink } from "@/components/ui/SmartLink";
-import { Thumb } from "@/components/ui/Thumb";
 import { InsightsTabs } from "@/components/insights/InsightsTabs";
 import { PageShell } from "@/components/page/PageShell";
-import { InsightListing } from "@/components/insights/InsightListing";
+import { CaseListing } from "@/components/insights/CaseListing";
 import { NextSteps } from "@/components/solutions/Blocks";
 import { Section, SectionHead } from "@/components/ui";
-import { getCaseCategories, getCases, getClientGroups } from "@/lib/content";
-import { CmsCaseCard } from "@/components/insights/InsightCards";
-import { INSIGHT_GROUPS, cmsCases } from "@/lib/insight-groups";
+import { getCases, getClientGroups } from "@/lib/content";
+import { INSIGHT_GROUPS } from "@/lib/insight-groups";
 import { getArticles } from "@/lib/insights";
 import { buildMetadata } from "@/lib/seo";
 import { HeroMosaic } from "@/components/ui/HeroMosaic";
@@ -26,9 +23,6 @@ export default async function CustomersPage() {
   const articles = await getArticles();
   const tabs = INSIGHT_GROUPS.filter((g) => articles.some(g.pick));
   const cases = getCases();
-  const cats = getCaseCategories() as Array<{ id: string; name: string; lead?: string }>;
-  const fromCms = cmsCases(articles);
-  const catName = new Map(cats.map((c) => [c.id, c.name]));
   return (
     <PageShell
       path={PATH}
@@ -42,32 +36,7 @@ export default async function CustomersPage() {
       cta={false}
     >
       <InsightsTabs groups={tabs} current="cases" base="/insights" />
-      <InsightListing banded
-          items={[...fromCms.map((n) => ({
-            id: `cms-${n.id}`,
-            category: "Case study",
-            text: [n.title, n.sum, n.date, ...n.tags].filter(Boolean).join(" "),
-            node: <CmsCaseCard item={n} />,
-          })), ...cases.map((x) => {
-            const c = x as { id: string; client: string; title: string; summary: string; results?: string[]; cat: string; year?: number | string };
-            const client = `${c.client}${c.year ? ` · ${c.year}` : ""}`;
-            return {
-              id: c.id,
-              category: catName.get(c.cat),
-              text: [c.client, c.title, c.summary, catName.get(c.cat), ...(c.results ?? [])].filter(Boolean).join(" "),
-              node: (
-                <SmartLink href={`/customers/${c.id}`} className="sv-hfc">
-                  <Thumb spec={caseThumb(x as never)} />
-                  <span className="sv-hfc__b"><em>{client}</em><b>{c.title}</b><span>{c.results?.[0] ?? c.summary}</span></span>
-                </SmartLink>
-              ),
-            };
-          })]}
-          categories={[...(fromCms.length ? ["Case study"] : []), ...cats.filter((c) => cases.some((x) => x.cat === c.id)).map((c) => c.name)]}
-          searchLabel="Search case studies"
-          emptyLabel="No case studies match your search. Try another keyword or category."
-          jump={{ label: "Trusted by", href: "clients" }}
-        />
+      <CaseListing articles={articles} jump={{ label: "Trusted by", href: "clients" }} />
       <Section tone="surface" id="clients">
         <SectionHead eyebrow="Trusted by" title="Government, banks and enterprises" />
         {getClientGroups().map(([group, names]) => (

@@ -90,7 +90,7 @@ export const insightsMenu = {
     { label: "News", href: "#insights-news" },
     { label: "Press Releases", href: "#insights-press" },
     { label: "Regulation & Policy", href: "#insights-regulation" },
-    { label: "Case Study", href: "#customers-stories" },
+    { label: "Case Study", href: "#insights-cases" },
     { label: "Blog", href: "#resources-blog" },
     { label: "Tech bulletins", href: "#tech-bulletins" },
   ] as Link[],
