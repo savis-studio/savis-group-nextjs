@@ -5,9 +5,12 @@ import { revalidateSite } from "./revalidate";
 
 export const Industries: CollectionConfig = {
   slug: "industries",
-  admin: { useAsTitle: "name" },
+  admin: {
+    useAsTitle: "name",
+    description: "Industry names in the menus. Changes here only affect the header and footer menus. The pages themselves (/industries/...) are not read from here, so a new entry links to a missing page and a changed name or slug does not change the page. Only an administrator can add entries.",
+  },
   defaultSort: "createdAt",
-  access: { read: publicRead, create: isStaff, update: isStaff, delete: isAdmin },
+  access: { read: publicRead, create: isAdmin, update: isStaff, delete: isAdmin },
   versions: { maxPerDoc: 25 },
   hooks: { afterChange: [revalidateSite, auditChange], afterDelete: [auditDelete] },
   fields: [
