@@ -1,5 +1,192 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-07",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "7 December 2026",
+  "iso": "2026-12-07",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 7 Dec 2026: digital euro adopts VoP, KEB Hana CoP fine, PLD deadline",
+  "sum": "Digital euro will reuse EPC QR and Verification of Payee standards, the UK PSR fines KEB Hana over Confirmation of Payee, and the PLD deadline arrives.",
+  "tags": [
+   "digital euro",
+   "Verification of Payee",
+   "Confirmation of Payee",
+   "Product Liability Directive",
+   "CLOUD Act",
+   "sovereign cloud"
+  ],
+  "sources": [
+   {
+    "name": "ECB (3 Dec 2026)",
+    "url": "https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews261203.en.html"
+   },
+   {
+    "name": "FF News (3 Dec 2026)",
+    "url": "https://ffnews.com/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures-2441713c"
+   },
+   {
+    "name": "Fieldfisher (snapshot 26 Nov 2026)",
+    "url": "https://www.fieldfisher.com/en-pt/locations/portugal/insights/the-new-product-liability-directive-portugal-and-key-eu-markets-prepare-for-9-december-2026"
+   },
+   {
+    "name": "Biometric Update (1 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus"
+   }
+  ],
+  "body": [
+   "<p>This radar collects payment-security and regulatory items from the past week that bear on identity and trust providers in Europe. The ECB is reusing existing European payment standards for the digital euro, the UK payments regulator has fined a bank for missing its Confirmation of Payee deadline, and the new EU product liability regime, which counts software and AI as products, reaches its transposition deadline.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Digital euro to reuse EPC QR and Verification of Payee standards (3 Dec).</b> The ECB and the European Payments Council signed an MoU so the digital euro reuses EPC standards for QR-code payments in shops, online and on mobile, and for Verification of Payee; the ECB is also assessing SEPA Request to Pay. These add to the CPACE, nexo and Berlin Group standards chosen earlier in 2026. <a href=\"https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews261203.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a></li><li><b>UK PSR fines KEB Hana over late Confirmation of Payee (3 Dec).</b> The London branch was fined £193,700 after a 30% settlement discount (£276,700 before discount) for implementing CoP on 10 July 2025 instead of by 31 October 2024; 5,567 payments worth about £161.9 million went through without CoP checks. Breaches of Specific Direction 17 and General Direction 1. <a href=\"https://ffnews.com/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures-2441713c\" target=\"_blank\" rel=\"noopener\">FF News</a></li><li><b>Product Liability Directive transposition deadline, 9 Dec.</b> Directive (EU) 2024/2853 applies to products placed on the market after 8 December 2026 and expressly treats software, including AI systems and cloud or SaaS supply, as a product. Germany and Italy have transposed; France and Spain had not as of 26 November. <a href=\"https://www.fieldfisher.com/en-pt/locations/portugal/insights/the-new-product-liability-directive-portugal-and-key-eu-markets-prepare-for-9-december-2026\" target=\"_blank\" rel=\"noopener\">Fieldfisher</a></li><li><b>US pushes back on cloud sovereignty rules (1 Dec).</b> A 23 November cable from Secretary of State Rubio tells US diplomats to counter rules restricting CLOUD Act reach, naming France's SecNumCloud and the EU's proposed Cloud and AI Development Act. Context for identity infrastructure: the Dutch DigiD hosting contract with Solvinity runs to August 2028, and Swiss plans to use AWS for parts of the e-ID trust infrastructure were reportedly blocked. <a href=\"https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus\" target=\"_blank\" rel=\"noopener\">Biometric Update</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Payee verification is becoming a baseline for every European payment rail, from SEPA transfers to the digital euro, and UK enforcement shows the cost of being late. With software now within strict product liability and governments weighing where trust infrastructure is hosted, providers of identity, signing and payment security need documented security controls and sovereign deployment options. Related SAVIS capabilities: <a href=\"#p-fraud-prevention\">Fraud Prevention</a>, <a href=\"#p-open-banking-suite\">Open Banking Suite</a> and <a href=\"#p-eidas-readiness\">eIDAS Readiness</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews261203.en.html\" target=\"_blank\" rel=\"noopener\">ECB (3 Dec 2026)</a>; <a href=\"https://ffnews.com/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures-2441713c\" target=\"_blank\" rel=\"noopener\">FF News (3 Dec 2026)</a>; <a href=\"https://www.fieldfisher.com/en-pt/locations/portugal/insights/the-new-product-liability-directive-portugal-and-key-eu-markets-prepare-for-9-december-2026\" target=\"_blank\" rel=\"noopener\">Fieldfisher (snapshot 26 Nov 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/us-defense-of-cloud-act-puts-digital-id-procurement-in-focus\" target=\"_blank\" rel=\"noopener\">Biometric Update (1 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "australia-woolworths-group-cyber-incident-14-million-records",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "6 December 2026",
+  "iso": "2026-12-06",
+  "scene": "cyber",
+  "title": "Australia: Woolworths cyber incident hits database of about 14 million customer records",
+  "sum": "Woolworths Group says attackers accessed a database of about 14 million Australian customer records, exposing names, contacts, birth dates and Rewards numbers.",
+  "tags": [
+   "Australia",
+   "Woolworths",
+   "data breach",
+   "Everyday Rewards",
+   "OAIC",
+   "phishing"
+  ],
+  "sources": [
+   {
+    "name": "Woolworths Group (4 Dec 2026, updated 6 Dec 2026)",
+    "url": "https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+   }
+  ],
+  "body": [
+   "<p>Woolworths Group has disclosed unauthorized external access to a customer database that holds approximately 14 million Australian member and customer records. The retailer first notified customers on 4 December and published an update on 6 December; it says the number of people actually affected is still being assessed.</p>",
+   "<p>The exposed data includes first and last names, email addresses, phone numbers, postal addresses, dates of birth and Everyday Rewards card numbers. Woolworths says credit card and banking details, passwords, transaction histories, passports and driver's licenses were not exposed, and that New Zealand and business customers are not affected. The company has notified the Australian Cyber Security Center and the Office of the Australian Information Commissioner and is working with government agencies and external cyber experts.</p>",
+   "<p>The affected database has been contained and taken offline. Access to the Everyday Rewards app and website is temporarily restricted with no restoration date given, Bank for Christmas members cannot spend Rewards dollars for now, and digital gift cards cannot be viewed in the app. Shopping in store and on woolworths.com.au continues. The company warns customers to expect phishing emails, SMS and calls impersonating Woolworths or Everyday Rewards.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Scope: database of about 14 million Australian member and customer records; number affected still under assessment.</li><li>Exposed: names, emails, phone numbers, addresses, dates of birth, Everyday Rewards card numbers.</li><li>Not exposed (per Woolworths): card and bank details, passwords, transaction history, passports, driver's licenses.</li><li>Notified: ACSC and OAIC. NZ and business customers not affected.</li><li>Everyday Rewards app and website access restricted; database offline until investigations conclude.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>A dataset that combines names, contact details and dates of birth is well suited to impersonation scams and weakens any identity check that still relies on knowledge-based questions such as date of birth. Australian retailers and banks face pressure to move to stronger verification, monitor for misuse and harden customer data stores ahead of the Christmas shopping peak. Related SAVIS capabilities: <a href=\"#p-fraud-prevention\">Fraud Prevention</a>, <a href=\"#p-id-verification\">ID Verification</a> and <a href=\"#p-savis-soc\">SAVIS SOC</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html\" target=\"_blank\" rel=\"noopener\">Woolworths Group, cyber incident notice (4 Dec 2026, updated 6 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "greece-gsis-cyberattack-taxisnet-passwords-2fa",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "6 December 2026",
+  "iso": "2026-12-06",
+  "scene": "cyber",
+  "title": "Greece: cyberattack on GSIS government systems ongoing; 2FA to expand across apps",
+  "sum": "Greece confirmed a cyberattack on GSIS systems on 4 Dec; officials urge TAXISnet password changes and will extend one-time-code 2FA to more government apps.",
+  "tags": [
+   "Greece",
+   "GSIS",
+   "TAXISnet",
+   "cyberattack",
+   "two-factor authentication",
+   "digital government"
+  ],
+  "sources": [
+   {
+    "name": "ProtoThema (6 Dec 2026)",
+    "url": "https://en.protothema.gr/2026/12/06/cyberattack-on-greek-government-systems-ongoing-as-official-urges-users-to-change-taxisnet-passwords/"
+   },
+   {
+    "name": "TechQuire (6 Dec 2026)",
+    "url": "https://tech-quire.com/articles/greece-taxisnet-cyberattack-gsis-credentials/"
+   }
+  ],
+  "body": [
+   "<p>Greece's Ministry of Digital Governance confirmed on Friday 4 December a cyberattack on systems of the General Secretariat for Information Systems (GSIS). The National Cybersecurity Authority and the National Intelligence Service (EYP) are investigating. On 6 December, GSIS Secretary-General Dimosthenis Anagnostopoulos told ERTNews that the attack was still ongoing and that teams had worked through the night to keep services running and protect citizens' data.</p>",
+   "<p>Anagnostopoulos urged citizens to change their passwords, particularly for the TAXISnet tax portal, and to keep devices updated. He said two-factor authentication, using a one-time code sent to a mobile phone or digital wallet, will be added to more government applications in the coming days, building on earlier work at the tax authority AADE. Asked about reports of a North Korea link, he said there was no information establishing who the attackers are. Proto Thema reported on 5 December, citing unnamed sources, that intruders obtained usernames and passwords for tax accounts; the number of accounts is not known.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>4 Dec: Ministry of Digital Governance confirms attack on GSIS systems; National Cybersecurity Authority and EYP investigating.</li><li>6 Dec: attack described as ongoing; citizens told to change TAXISnet passwords.</li><li>2FA via one-time code to phone or digital wallet to extend to more government apps in the coming days.</li><li>No attribution; officials say there is no evidence identifying the attackers.</li><li>The myAADE portal was offline for nearly three hours on 5 Dec, later attributed to an upgrade.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Password-only logins to national tax and e-government portals remain a single point of failure. Greece's response, moving more services to one-time codes and wallet-based confirmation, shows how incidents accelerate the shift to phishing-resistant authentication tied to national eID. Related SAVIS capabilities: <a href=\"#p-passwordless\">Passwordless</a>, <a href=\"#p-national-eid-trust\">National eID Trust</a> and <a href=\"#p-savis-soc\">SAVIS SOC</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://en.protothema.gr/2026/12/06/cyberattack-on-greek-government-systems-ongoing-as-official-urges-users-to-change-taxisnet-passwords/\" target=\"_blank\" rel=\"noopener\">ProtoThema (6 Dec 2026)</a>; <a href=\"https://tech-quire.com/articles/greece-taxisnet-cyberattack-gsis-credentials/\" target=\"_blank\" rel=\"noopener\">TechQuire (6 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "drc-onip-national-identification-launch-kinshasa-december-2026",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital government",
+  "region": "International",
+  "date": "4 December 2026",
+  "iso": "2026-12-04",
+  "scene": "gov",
+  "title": "DR Congo: ONIP confirms national identification starts in December 2026, Kinshasa first",
+  "sum": "DR Congo's ONIP will start national identification in Kinshasa in December 2026 with Ghana's Margins ID Group as technical partner under a June 2026 PPP.",
+  "tags": [
+   "DR Congo",
+   "ONIP",
+   "national ID card",
+   "Margins ID Group",
+   "foundational ID",
+   "Kinshasa"
+  ],
+  "sources": [
+   {
+    "name": "Actualite.cd (4 Dec 2026)",
+    "url": "https://actualite.cd/2026/12/04/onip-le-lancement-des-operations-didentification-nationale-confirme-pour-decembre-2026"
+   }
+  ],
+  "body": [
+   "<p>The Democratic Republic of Congo's national population identification office, ONIP, has confirmed that national identification operations will begin in December 2026. Kinshasa will be the first province, with other provinces following gradually on a schedule ONIP will announce province by province.</p>",
+   "<p>ONIP's technical partner is Ghana's Margins ID Group, the company behind the Ghana Card, which is also working on The Gambia's GAM ID. The public-private partnership contract was signed on 1 June 2026, and a financing agreement for the central site was concluded with the Ministry of Finance on 21 October 2026. The electoral commission CENI has handed ONIP its 2022 voter list, and joint Kinshasa–Accra missions have worked on the design of the new national ID card. ONIP is led by director general Marcellin Basengezi Mukolo and reports to Interior Minister Jacquemain Shabani.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Start: December 2026, Kinshasa first, then other provinces in phases.</li><li>Technical partner: Margins ID Group (Ghana), PPP signed 1 June 2026.</li><li>Central-site financing agreement with the Ministry of Finance: 21 October 2026 (value not disclosed).</li><li>Data input: CENI's 2022 voter register transferred to ONIP.</li><li>Legal basis: 2023 Digital Code and March 2022 decrees on the population file and national ID card.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>This is the operational start of DR Congo's foundational ID program. The rollout order, deduplication against the voter register and the card design will shape later services such as SIM registration, banking KYC and the RDC Pass digital ID. Related SAVIS capabilities: <a href=\"#p-savis-idms\">SAVIS IDMS</a>, <a href=\"#p-savis-abis\">SAVIS ABIS</a> and <a href=\"#p-enrollment-suite\">Enrollment Suite</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://actualite.cd/2026/12/04/onip-le-lancement-des-operations-didentification-nationale-confirme-pour-decembre-2026\" target=\"_blank\" rel=\"noopener\">Actualite.cd (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "kenya-high-court-dtb-pin-reset-fraud-ruling",
+  "cat": "Regulation",
+  "type": "news",
+  "topic": "Regulation & policy",
+  "region": "International",
+  "date": "3 December 2026",
+  "iso": "2026-12-03",
+  "scene": "bank",
+  "title": "Kenya: High Court orders DTB refund after fraudulent PIN reset, citing duty to verify",
+  "sum": "Kenya's High Court dismissed Diamond Trust Bank's appeal, ordering a KSh703,760 refund: banks must show they verified a request before resetting credentials.",
+  "tags": [
+   "Kenya",
+   "Diamond Trust Bank",
+   "account takeover",
+   "PIN reset fraud",
+   "identity verification",
+   "banking liability"
+  ],
+  "sources": [
+   {
+    "name": "Techpoint Africa (3 Dec 2026)",
+    "url": "https://techpoint.africa/news/dtb-pin-fraud-ruling/"
+   }
+  ],
+  "body": [
+   "<p>Kenya's High Court in Nairobi has dismissed an appeal by Diamond Trust Bank (DTB) and ordered it to repay a customer KSh703,760 plus interest and costs. Justice Peter Mulwa delivered the ruling on 25 November; Techpoint Africa reported it on 3 December.</p>",
+   "<p>In March 2023 customer Fredrick Cheruiyot Sang was robbed of his phones, bank cards and national ID. Someone then reset his DTB banking PIN using a scanned amendment form, and eight transfers left his account on 13 March 2023. DTB argued that its terms treat a correct password as proof of identity. The court rejected this because the complaint was that the PIN had been reset without the customer's authority, holding that the bank \"had to demonstrate that it verified the request before changing the credential.\"</p>",
+   "<p>The ruling follows a July judgment in which the High Court upheld an award against Family Bank, and a pending fraud suit against Safaricom and M-PESA. The report notes that the decision does not entitle every fraud victim to a refund.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Court: High Court, Nairobi; Justice Peter Mulwa; ruling 25 November 2026.</li><li>Award: KSh703,760 plus interest and costs against DTB.</li><li>Fraud route: PIN reset with a scanned amendment form after phones, cards and ID were stolen.</li><li>Principle: a stolen phone or a correct PIN does not by itself make the customer liable; the bank must show it verified the credential change.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Credential resets and SIM or device changes are a common route to account takeover in mobile-first markets. Kenyan courts are placing the burden on banks to prove strong identity checks at those moments, which favors biometric re-verification and device binding over paper forms. Related SAVIS capabilities: <a href=\"#p-trustonboard\">TrustOnboard</a>, <a href=\"#p-liveness-deepfake\">Liveness &amp; Deepfake Detection</a> and <a href=\"#p-device-intelligence\">Device Intelligence</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://techpoint.africa/news/dtb-pin-fraud-ruling/\" target=\"_blank\" rel=\"noopener\">Techpoint Africa (3 Dec 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-06",
   "cat": "Industry news",
   "type": "news",
