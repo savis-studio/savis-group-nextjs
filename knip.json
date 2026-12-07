@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/*.{ts,tsx,mts,mjs}",
+    "src/seed/index.ts",
+    "src/payload.config.ts",
+    "src/mcp.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.{ts,tsx,mts,mjs}"],
+  "ignore": ["src/styles/generated/**", "src/payload-types.ts", "src/migrations/**"],
+  "ignoreDependencies": ["server-only", "@payloadcms/ui", "tailwindcss", "zod"]
+}
