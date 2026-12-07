@@ -21,19 +21,19 @@ import "@/styles/reports.css";
 import "@/styles/company.css";
 import "@/styles/hubs.css";
 import "./globals.css";
-import { newsThumb, thumbArt, vxArt } from "@/lib/thumbs";
+import { caseThumb, newsThumb, thumbArt, vxArt } from "@/lib/thumbs";
 import { companyMenu, servicesMenu } from "@/components/layout/nav-data";
-import { AppHeader, type MenuStory } from "@/components/layout/AppHeader";
+import { AppHeader, type MenuLatest, type MenuStory } from "@/components/layout/AppHeader";
 import type { ServiceGroup } from "@/components/layout/ServicesMenu";
 import type { Sector, SolutionPillar } from "@/components/layout/SolutionsMenu";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { VxActivate } from "@/components/ui/VxActivate";
 import { PROFESSIONAL_SERVICES, SUPPORT_SERVICES, serviceOfferings } from "@/data/company-pages";
 import { DEVELOPER_APIS } from "@/data/developers";
-import { INDUSTRY_GROUPS, groupsOfPillar, pillarById } from "@/lib/content";
+import { INDUSTRY_GROUPS, getCases, groupsOfPillar, pillarById } from "@/lib/content";
 import { getCatalog, type Catalog } from "@/lib/cms";
-import { INSIGHT_GROUPS, newestFirst } from "@/lib/insight-groups";
-import { getArticles } from "@/lib/insights";
+import { INSIGHT_GROUPS, cmsCases, newestFirst } from "@/lib/insight-groups";
+import { getArticles, type ArticleDetail } from "@/lib/insights";
 import { getReports, reportPath } from "@/lib/reports";
 import { resourceSets } from "@/lib/resources";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TAGLINE } from "@/lib/site";
@@ -89,17 +89,39 @@ const serviceGroups: ServiceGroup[] = servicesMenu.groups.map((g) => ({
   lines: (serviceLines[g.id] ?? []).map((l) => ({ name: l.name, icon: l.icon, href: `${g.id === "developers" ? "/services/developers" : "/services"}#${l.id}` })),
 }));
 
-/** The two newest news items, for the Insights menu. */
-async function latestNews(): Promise<MenuStory[]> {
-  const news = INSIGHT_GROUPS.find((g) => g.id === "news")!;
-  return (await getArticles()).filter(news.pick).sort(newestFirst).slice(0, 2).map((n) => {
+/** The two newest items of an Insights category, for the menu. */
+function stories(items: ArticleDetail[]): MenuStory[] {
+  return items.slice(0, 2).map((n) => {
     const spec = newsThumb(n);
-    return { id: n.id, title: n.title, cat: n.cat, date: n.date, photo: n.cover?.src, cls: spec.cls, art: n.cover ? "" : thumbArt(spec) };
+    return { id: n.id, href: `/insights/${n.id}`, title: n.title, cat: n.cat, date: n.date, photo: n.cover?.src, cls: spec.cls, art: n.cover ? "" : thumbArt(spec) };
   });
 }
 
+/** What the Insights menu lists first (News and Press Releases together) and under each category when it is pointed at. */
+function latestInsights(all: ArticleDetail[]): MenuLatest {
+  const group = (id: string) => all.filter(INSIGHT_GROUPS.find((g) => g.id === id)!.pick).sort(newestFirst);
+  // Case studies written in the CMS come first, then the bundled ones.
+  const cases: MenuStory[] = [
+    ...stories(cmsCases(all)),
+    ...getCases().map((c) => {
+      const spec = caseThumb(c);
+      return { id: c.id, href: `/customers/${c.id}`, title: c.title, cat: c.client, date: c.country ?? "", cls: spec.cls, art: thumbArt(spec) };
+    }),
+  ].slice(0, 2);
+  return {
+    latest: stories([...group("news"), ...group("press")].sort(newestFirst)),
+    news: stories(group("news")),
+    press: stories(group("press")),
+    regulation: stories(group("regulation")),
+    cases,
+    blog: stories(group("insights")),
+    bulletins: stories(group("bulletins")),
+  };
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [catalog, latest, articles, reports] = await Promise.all([getCatalog(), latestNews(), getArticles(), getReports()]);
+  const [catalog, articles, reports] = await Promise.all([getCatalog(), getArticles(), getReports()]);
+  const latest = latestInsights(articles);
   return (
     <html lang="en" className={`${sora.variable} ${inter.variable}`}>
       <body style={{ margin: 0, background: "var(--bg)", color: "var(--text)", font: "400 16px/1.6 var(--font-body)" }}>
