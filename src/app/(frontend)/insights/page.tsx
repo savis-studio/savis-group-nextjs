@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DeferredNetwork } from "@/components/home/Deferred";
 import { NewsTile } from "@/components/home/NewsTile";
-import { BulletinRow, CaseStory, ExpertCard, LatestCard, ListCard } from "@/components/insights/InsightCards";
+import { BulletinRow, CaseStory, CmsCaseStory, ExpertCard, LatestCard, ListCard } from "@/components/insights/InsightCards";
 import { InsightListing, type ListingItem } from "@/components/insights/InsightListing";
 import { InsightsTabs } from "@/components/insights/InsightsTabs";
 import { InsightsViews, JumpPills } from "@/components/insights/InsightsViews";
@@ -13,7 +13,7 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { getCaseCategories, getCases } from "@/lib/content";
 import { NEWS_REGIONS, NEWS_TOPICS, newsFacets } from "@/lib/insight-facets";
-import { EXPERT_SERIES, INSIGHT_GROUPS, newestFirst, type InsightGroup } from "@/lib/insight-groups";
+import { EXPERT_SERIES, INSIGHT_GROUPS, cmsCases, newestFirst, type InsightGroup } from "@/lib/insight-groups";
 import { getArticles, type ArticleDetail } from "@/lib/insights";
 import { listArt } from "@/lib/list-art";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
@@ -80,6 +80,7 @@ export default async function InsightsPage() {
   });
   const latest = byId.get("news")?.articles[0] ?? rows[0]?.articles[0];
   const cases = getCases();
+  const fromCms = cmsCases(all);
   const featured = cases.find((c) => c.featured) ?? cases[0];
   const categoryOf = new Map(getCaseCategories().map((c) => [c.id, c.name]));
 
@@ -139,7 +140,8 @@ export default async function InsightsPage() {
       <Section id="in-cases" tone={tone()} className="sv-ovr">
         <SectionHead eyebrow="Case Study" title="Trust, deployed in production">{more("/customers", "All case studies")}</SectionHead>
         <div className="sv-ovr__grid sv-ovr__grid--six">
-          {cases.slice(0, 8).map((c) => <CaseStory key={c.id} item={c} category={categoryOf.get(c.cat) ?? ""} />)}
+          {fromCms.slice(0, 4).map((n) => <CmsCaseStory key={n.id} item={n} />)}
+          {cases.slice(0, 8 - Math.min(4, fromCms.length)).map((c) => <CaseStory key={c.id} item={c} category={categoryOf.get(c.cat) ?? ""} />)}
         </div>
       </Section>
       {bulletins && (

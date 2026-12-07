@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: Props) {
       lead={n.sum}
       backdrop={<DeferredNetwork />}
       aside={<HeroArt item={n} />}
-      trail={[{ label: "Insights", href: "/insights" }, ...(group ? [{ label: group.label, href: `/insights#${group.id}` }] : [])]}
+      trail={[{ label: "Insights", href: "/insights" }, ...(n.type === "case-study" ? [{ label: "Case studies", href: "/customers" }] : group ? [{ label: group.label, href: `/insights#${group.id}` }] : [])]}
       cta={false}
     >
       <JsonLd data={articleLd({ title: n.title, description: n.sum, path, published: n.iso, modified: n.modified, type: n.type, image: n.cover?.full, keywords: n.tags })} />

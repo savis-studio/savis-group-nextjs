@@ -74,6 +74,28 @@ export function CaseStory({ item, category }: { item: CaseStudy; category: strin
   );
 }
 
+/** Card of a case study written in the CMS, in the style of the case library's cards. */
+export function CmsCaseCard({ item }: { item: ArticleDetail }) {
+  return (
+    <SmartLink href={`/insights/${item.id}`} className="sv-hfc">
+      <Art item={item} />
+      <span className="sv-hfc__b"><em>Case study · {item.date}</em><b>{item.title}</b><span>{item.sum}</span></span>
+    </SmartLink>
+  );
+}
+
+/** Teaser of a CMS case study in the overview's style. */
+export function CmsCaseStory({ item }: { item: ArticleDetail }) {
+  return (
+    <SmartLink href={`/insights/${item.id}`} className="sv-story">
+      <Art item={item} />
+      <span className="sv-story__meta">Case study</span>
+      <h3>{item.title}</h3>
+      <span className="sv-story__sub">{item.date}</span>
+    </SmartLink>
+  );
+}
+
 /** Large picture card in a hero: the latest article, and on the overview a featured case study under it. */
 export function LatestCard({ href, caption, title, item, caseItem }: { href: string; caption: string; title: string; item?: ArticleDetail; caseItem?: CaseStudy }) {
   return (
