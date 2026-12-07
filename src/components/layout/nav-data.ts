@@ -91,7 +91,7 @@ export const insightsMenu = {
     { id: "news", label: "News", href: "#insights-news" },
     { id: "press", label: "Press Releases", href: "#insights-press" },
     { id: "regulation", label: "Regulation & Policy", href: "#insights-regulation" },
-    { id: "cases", label: "Case Study", href: "#customers-stories" },
+    { id: "cases", label: "Case Study", href: "#insights-cases" },
     { id: "blog", label: "Blog", href: "#resources-blog" },
     { id: "bulletins", label: "Tech bulletins", href: "#tech-bulletins" },
   ] as Array<Link & { id: string }>,

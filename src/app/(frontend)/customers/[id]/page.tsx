@@ -58,7 +58,7 @@ export default async function CasePage({ params }: Props) {
       title={c.title}
       aside={<HeroCard spec={caseThumb(c as never)} />}
       lead={c.summary}
-      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/customers" }, ...(category ? [{ label: category, href: "/customers" }] : [])]}
+      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/insights#cases" }, ...(category ? [{ label: category, href: "/insights#cases" }] : [])]}
       actions={<Button href="/contact" onBand>Discuss a similar project</Button>}
       cta={false}
     >
@@ -123,7 +123,7 @@ export default async function CasePage({ params }: Props) {
       {related.length > 0 && (
         <Section>
           <SectionHead eyebrow="Related case studies" title={`More from ${category}`}>
-            <SmartLink href="/customers" className="sv-more">All case studies →</SmartLink>
+            <SmartLink href="/insights#cases" className="sv-more">All case studies →</SmartLink>
           </SectionHead>
           <div className="sv-cols3">
             {related.map((x) => <CaseCard key={x.id} item={x} category={category} />)}

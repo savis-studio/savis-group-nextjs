@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DeferredNetwork } from "@/components/home/Deferred";
 import { NewsTile } from "@/components/home/NewsTile";
+import { CaseListing } from "@/components/insights/CaseListing";
 import { BulletinRow, CaseStory, CmsCaseStory, ExpertCard, LatestCard, ListCard } from "@/components/insights/InsightCards";
 import { InsightListing, type ListingItem } from "@/components/insights/InsightListing";
 import { InsightsTabs } from "@/components/insights/InsightsTabs";
@@ -106,7 +107,7 @@ export default async function InsightsPage() {
       }
     >
       {byId.has("news") && <Button href="#news" onBand>Read the news</Button>}
-      <Button href="/customers" variant="ghost" onBand>Browse case studies</Button>
+      <Button href="#cases" variant="ghost" onBand>Browse case studies</Button>
     </Hero>
   );
 
@@ -138,7 +139,7 @@ export default async function InsightsPage() {
       <JumpPills items={pills} />
       {sections}
       <Section id="in-cases" tone={tone()} className="sv-ovr">
-        <SectionHead eyebrow="Case Study" title="Trust, deployed in production">{more("/customers", "All case studies")}</SectionHead>
+        <SectionHead eyebrow="Case Study" title="Trust, deployed in production">{more("#cases", "All case studies")}</SectionHead>
         <div className="sv-ovr__grid sv-ovr__grid--six">
           {fromCms.slice(0, 4).map((n) => <CmsCaseStory key={n.id} item={n} />)}
           {cases.slice(0, 8 - Math.min(4, fromCms.length)).map((c) => <CaseStory key={c.id} item={c} category={categoryOf.get(c.cat) ?? ""} />)}
@@ -199,10 +200,39 @@ export default async function InsightsPage() {
     };
   });
 
+  // The case study library is a tab like the others: stories from the CMS and the bundled ones in one listing.
+  const caseView = {
+    id: "cases",
+    hero: (
+      <Hero
+        key="cases"
+        backdrop={<DeferredNetwork />}
+        eyebrow="Insights"
+        title="Case Study"
+        lead="National PKI, bank CAs, open banking and digital government - real projects, real results."
+        crumbs={[{ label: "Home", href: "/" }, { label: "Insights", href: PATH }, { label: "Case Study" }]}
+        aside={featured ? <div className="sv-latest"><LatestCard href={`/customers/${featured.id}`} caption="Featured case study" title={featured.title} caseItem={featured} /></div> : undefined}
+      >
+        <Button href="/contact" onBand>Talk to an expert</Button>
+      </Hero>
+    ),
+    body: (
+      <>
+        <InsightsTabs groups={tabs} current="cases" />
+        <Section>
+          <h2 className="sr-only">All case studies</h2>
+          <p className="sv-view__intro">Customer stories: national trust infrastructure, bank CAs, remote signing, eKYC, open banking and digital government delivered by SAVIS.</p>
+          <CaseListing articles={all} />
+        </Section>
+        <NextSteps />
+      </>
+    ),
+  };
+
   return (
     <main className="sv-insights">
       <JsonLd data={breadcrumbLd([{ name: "Insights", path: PATH }])} />
-      <InsightsViews hero={hero} overview={overview} views={views} />
+      <InsightsViews hero={hero} overview={overview} views={[...views, caseView]} />
     </main>
   );
 }
