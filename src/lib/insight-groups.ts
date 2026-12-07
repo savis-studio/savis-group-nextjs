@@ -35,8 +35,8 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
   {
     id: "press", label: "Press Releases", title: "News from SAVIS Group", more: "All press releases",
     lead: "Announcements, awards, partnerships and events from SAVIS Group.",
-    intro: "Announcements, awards, partnerships, events and case studies from SAVIS Group.",
-    latest: "Latest press release", pick: (n) => (n.type === "press" || n.type === "case-study") && dated(n),
+    intro: "Announcements, awards, partnerships and events from SAVIS Group.",
+    latest: "Latest press release", pick: (n) => n.type === "press" && dated(n),
   },
   {
     id: "regulation", label: "Regulation & Policy", title: "Laws and standards to watch", more: "All regulation & policy",
