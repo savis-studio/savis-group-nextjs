@@ -5,6 +5,7 @@ import { isAdmin, isStaff, publishedOrStaff } from "../access";
 import { insightBlocks } from "../blocks/insights";
 import { INSIGHTS_TAG } from "../lib/cache-tags";
 import { INSIGHT_SECTIONS, topicsOf, validateTopic } from "../lib/insight-categories";
+import { dateFromLabel } from "../lib/published-date";
 import { validateSlug } from "../lib/slug";
 import { checkBodyForMcp, draftOnlyForMcp, keepHtmlBlocks } from "../mcp";
 import { auditChange, auditDelete } from "./audit";
@@ -34,6 +35,17 @@ const placeFirst: CollectionBeforeChangeHook = async ({ data, operation, req }) 
   return { ...data, order: (first.docs[0]?.order ?? 1) - 1 };
 };
 
+/**
+ * A published article always has a date, so it sorts properly in the admin list (an empty date sorts first). The Date
+ * label gives it when it names a day, a month or a year; otherwise it is the day of publication. Drafts are left alone.
+ */
+const fillPublishedAt: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
+  const status = data._status ?? originalDoc?._status;
+  const date = "publishedAt" in data ? data.publishedAt : originalDoc?.publishedAt;
+  if (status !== "published" || date) return data;
+  return { ...data, publishedAt: dateFromLabel(data.dateLabel ?? originalDoc?.dateLabel) ?? new Date().toISOString() };
+};
+
 /** A category without topics keeps no topic, so moving an article from News to Blog does not leave the old one behind. */
 const clearTopic: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
   const category = data.type ?? originalDoc?.type;
@@ -52,7 +64,7 @@ export const Insights: CollectionConfig = {
   versions: { drafts: { validate: true }, maxPerDoc: 25 },
   // What an internal link needs to know about the article it points at (not its whole body).
   defaultPopulate: { slug: true, title: true, _status: true },
-  hooks: { beforeOperation: [draftOnlyForMcp], beforeChange: [keepHtmlBlocks, checkBodyForMcp, clearTopic, placeFirst], afterChange: [afterChange, auditChange, notifyDraft], afterDelete: [afterDelete, auditDelete] },
+  hooks: { beforeOperation: [draftOnlyForMcp], beforeChange: [keepHtmlBlocks, checkBodyForMcp, clearTopic, fillPublishedAt, placeFirst], afterChange: [afterChange, auditChange, notifyDraft], afterDelete: [afterDelete, auditDelete] },
   fields: [
     { name: "title", type: "text", required: true },
     {
@@ -81,7 +93,7 @@ export const Insights: CollectionConfig = {
             description: "The label on the article's card. Its choices follow the Category.",
           },
         },
-        { name: "publishedAt", label: "Published", type: "date", admin: { date: { pickerAppearance: "dayOnly" } } },
+        { name: "publishedAt", label: "Published", type: "date", admin: { date: { pickerAppearance: "dayOnly" }, description: "Left empty on a published article, it is filled from the Date label, or with the day of publication." } },
         { name: "dateLabel", label: "Date label", type: "text", admin: { description: "Shown on cards when no exact date is known, e.g. “Mar 2026”." } },
       ],
     },

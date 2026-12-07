@@ -209,6 +209,8 @@ export interface Media {
   };
 }
 /**
+ * Solution pillars in the menus. Changes here only affect the header and footer menus. The pages themselves (/solutions/...) are not read from here, so a new entry links to a missing page and a changed name or slug does not change the page. Only an administrator can add entries.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pillars".
  */
@@ -241,6 +243,8 @@ export interface Pillar {
   createdAt: string;
 }
 /**
+ * Industry names in the menus. Changes here only affect the header and footer menus. The pages themselves (/industries/...) are not read from here, so a new entry links to a missing page and a changed name or slug does not change the page. Only an administrator can add entries.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "industries".
  */
@@ -593,6 +597,12 @@ export interface PayloadMcpApiKey {
      * Allow clients to update insights.
      */
     update?: boolean | null;
+  };
+  'payload-mcp-tool'?: {
+    /**
+     * Search the website's Media library (images and PDFs) by file name or alt text, newest first. Returns id, alt, file name, public url and size. Use the id for an article's cover or for an image or gallery photo in the body. Only images that are already in the library can be used.
+     */
+    findMedia?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1007,6 +1017,11 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         find?: T;
         create?: T;
         update?: T;
+      };
+  'payload-mcp-tool'?:
+    | T
+    | {
+        findMedia?: T;
       };
   updatedAt?: T;
   createdAt?: T;
