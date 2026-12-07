@@ -86,14 +86,15 @@ export const servicesMenu = {
 
 export const insightsMenu = {
   all: { label: "All insights →", href: "#insights" },
+  /** `id` keys the newest articles shown beside the list when it is pointed at (see the layout). */
   links: [
-    { label: "News", href: "#insights-news" },
-    { label: "Press Releases", href: "#insights-press" },
-    { label: "Regulation & Policy", href: "#insights-regulation" },
-    { label: "Case Study", href: "#customers-stories" },
-    { label: "Blog", href: "#resources-blog" },
-    { label: "Tech bulletins", href: "#tech-bulletins" },
-  ] as Link[],
+    { id: "news", label: "News", href: "#insights-news" },
+    { id: "press", label: "Press Releases", href: "#insights-press" },
+    { id: "regulation", label: "Regulation & Policy", href: "#insights-regulation" },
+    { id: "cases", label: "Case Study", href: "#customers-stories" },
+    { id: "blog", label: "Blog", href: "#resources-blog" },
+    { id: "bulletins", label: "Tech bulletins", href: "#tech-bulletins" },
+  ] as Array<Link & { id: string }>,
   overview: { label: "Insights overview →", href: "#insights" },
 };
 
