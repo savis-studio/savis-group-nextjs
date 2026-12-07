@@ -7,7 +7,8 @@ import { InsightListing } from "@/components/insights/InsightListing";
 import { NextSteps } from "@/components/solutions/Blocks";
 import { Section, SectionHead } from "@/components/ui";
 import { getCaseCategories, getCases, getClientGroups } from "@/lib/content";
-import { INSIGHT_GROUPS } from "@/lib/insight-groups";
+import { CmsCaseCard } from "@/components/insights/InsightCards";
+import { INSIGHT_GROUPS, cmsCases } from "@/lib/insight-groups";
 import { getArticles } from "@/lib/insights";
 import { buildMetadata } from "@/lib/seo";
 import { HeroMosaic } from "@/components/ui/HeroMosaic";
@@ -26,6 +27,7 @@ export default async function CustomersPage() {
   const tabs = INSIGHT_GROUPS.filter((g) => articles.some(g.pick));
   const cases = getCases();
   const cats = getCaseCategories() as Array<{ id: string; name: string; lead?: string }>;
+  const fromCms = cmsCases(articles);
   const catName = new Map(cats.map((c) => [c.id, c.name]));
   return (
     <PageShell
@@ -41,7 +43,12 @@ export default async function CustomersPage() {
     >
       <InsightsTabs groups={tabs} current="cases" base="/insights" />
       <InsightListing banded
-          items={cases.map((x) => {
+          items={[...fromCms.map((n) => ({
+            id: `cms-${n.id}`,
+            category: "Case study",
+            text: [n.title, n.sum, n.date, ...n.tags].filter(Boolean).join(" "),
+            node: <CmsCaseCard item={n} />,
+          })), ...cases.map((x) => {
             const c = x as { id: string; client: string; title: string; summary: string; results?: string[]; cat: string; year?: number | string };
             const client = `${c.client}${c.year ? ` · ${c.year}` : ""}`;
             return {
@@ -55,8 +62,8 @@ export default async function CustomersPage() {
                 </SmartLink>
               ),
             };
-          })}
-          categories={cats.filter((c) => cases.some((x) => x.cat === c.id)).map((c) => c.name)}
+          })]}
+          categories={[...(fromCms.length ? ["Case study"] : []), ...cats.filter((c) => cases.some((x) => x.cat === c.id)).map((c) => c.name)]}
           searchLabel="Search case studies"
           emptyLabel="No case studies match your search. Try another keyword or category."
           jump={{ label: "Trusted by", href: "clients" }}

@@ -7,6 +7,9 @@ const dated = (n: ArticleDetail) => !n.date.includes("[Date]");
 const time = (n: ArticleDetail) => Date.parse(n.iso ?? n.date) || 0;
 export const newestFirst = (a: ArticleDetail, b: ArticleDetail) => time(b) - time(a);
 
+/** Case studies written in the CMS (Category "Case Studies"); the bundled mockup stories come from the case library instead. */
+export const cmsCases = (all: ArticleDetail[]) => all.filter((n) => n.type === "case-study" && n.body !== null && dated(n)).sort(newestFirst);
+
 export interface InsightGroup {
   /** URL hash of the tab: /insights#<id>. */
   id: "news" | "press" | "regulation" | "insights" | "bulletins";
