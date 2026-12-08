@@ -7,7 +7,7 @@ import { CaseCard } from "@/components/home/CaseCard";
 import { PageShell } from "@/components/page/PageShell";
 import { BankIntegration } from "@/components/solutions/BankIntegration";
 import { JumpBar, UcMini } from "@/components/solutions/Blocks";
-import { Button, Card, ProductCard, Section, SectionHead } from "@/components/ui";
+import { Button, ProductCard, Section, SectionHead } from "@/components/ui";
 import { PillarCard } from "@/components/ui/PillarCard";
 import { filmOfProduct } from "@/lib/films-server";
 import { PILLAR_ICON } from "@/lib/thumbs";
@@ -83,15 +83,24 @@ export default async function IndustryPage({ params }: Props) {
       <JumpBar title={ind.name} links={links} actions={<Button href="/contact">Request a demo</Button>} />
 
       {focus.length > 1 && (
-        <Section id="key-solutions">
-          <SectionHead eyebrow="In focus" title={`Key solutions for ${short}`} />
-          <div className="sv-cols3">
-            {focus.map((f) => <Card key={f.title} thumb={<Thumb spec={productThumb(f.p)} />} title={f.title} href={f.href} cta={f.cta}>{f.desc}</Card>)}
+        <section id="key-solutions" className="sv-spot">
+          <div className="sv-wrap">
+            <SectionHead eyebrow="In focus" title={`Key solutions for ${short}`} />
+            <div className="sv-cols3">
+              {focus.map((f) => (
+                <SmartLink key={f.title} href={f.href} className="sv-spot__c">
+                  <span className="sv-spot__v"><Thumb spec={productThumb(f.p)} /></span>
+                  <b>{f.title}</b>
+                  <span>{f.desc}</span>
+                  <span className="sv-go">{f.cta} →</span>
+                </SmartLink>
+              ))}
+            </div>
           </div>
-        </Section>
+        </section>
       )}
 
-      <Section tone={focus.length > 1 ? "surface" : undefined} id="products">
+      <Section id="products">
         <SectionHead eyebrow="Recommended" title={`Products for ${short}`} size={30} />
         <div className="sv-grid5">
           {products.map((p) => <ProductTile key={p.slug} p={p} />)}
