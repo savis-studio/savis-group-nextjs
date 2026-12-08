@@ -17,7 +17,7 @@ import { Thumb } from "@/components/ui/Thumb";
 import { getOffices } from "@/lib/content";
 import { newsFacets } from "@/lib/insight-facets";
 import { INSIGHT_GROUPS, newestFirst } from "@/lib/insight-groups";
-import { bundledArticleIds, getArticle, getArticles, type ArticleDetail } from "@/lib/insights";
+import { bundledArticleIds, getArticle, getArticles, type ArticleDetail, type ArticleSummary } from "@/lib/insights";
 import { listArt } from "@/lib/list-art";
 import { articleLd, buildMetadata } from "@/lib/seo";
 import { newsThumb } from "@/lib/thumbs";
@@ -61,7 +61,12 @@ export default async function ArticlePage({ params }: Props) {
   if (!n) notFound();
   const path = `/insights/${n.id}`;
   const group = INSIGHT_GROUPS.find((g) => g.pick(n));
-  const latest = (await getArticles()).filter((x) => x.id !== n.id).sort(newestFirst).slice(0, 3);
+  // "Keep reading": articles of the same kind and with shared tags first, newest first among equals.
+  const tags = new Set(n.tags);
+  const near = (x: ArticleSummary) => (x.type === n.type ? 2 : 0) + Math.min(2, x.tags.filter((t) => tags.has(t)).length);
+  const latest = (await getArticles()).filter((x) => x.id !== n.id).sort((a, b) => near(b) - near(a) || newestFirst(a, b)).slice(0, 3);
+  // The tab the article is listed in, for the link back to the listing.
+  const back = n.type === "case-study" ? { href: "/insights#cases", label: "All case studies" } : group ? { href: `/insights#${group.id}`, label: group.more } : { href: "/insights", label: "All news" };
   // As in the mockup, these pictures follow the words alone, so no category is passed.
   const art = listArt(latest.map((x) => ({ category: "", title: x.title, text: `${x.title} ${x.sum}`, photo: Boolean(x.cover) })));
   const sources = [...new Map(n.sources.map((s) => [s.url, s])).values()];
@@ -114,7 +119,7 @@ export default async function ArticlePage({ params }: Props) {
       {latest.length > 0 && (
         <Section tone="surface" className="sv-keep">
           <SectionHead eyebrow="More news" title="Keep reading">
-            <SmartLink className="sv-more" href="/insights">All news →</SmartLink>
+            <SmartLink className="sv-more" href={back.href}>{back.label} →</SmartLink>
           </SectionHead>
           <div className="sv-lgrid">
             {latest.map((x, i) => <div key={x.id}><ListCard item={x} category={x.cat} art={art[i]} sources={false} /></div>)}

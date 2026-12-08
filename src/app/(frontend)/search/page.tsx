@@ -12,10 +12,15 @@ export const metadata: Metadata = buildMetadata({
   noindex: true,
 });
 
+const LIMIT = 60;
+
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const raw = (await searchParams).q;
   const q = (Array.isArray(raw) ? raw[0] : raw)?.slice(0, 120).trim() ?? "";
-  const results = q ? search(await getSearchIndex(), q, 60) : [];
+  // One more than is shown, to tell an exact count from a capped one.
+  const found = q ? search(await getSearchIndex(), q, LIMIT + 1) : [];
+  const results = found.slice(0, LIMIT);
+  const capped = found.length > LIMIT;
   return (
     <PageShell path="/search" title="Search" cta={false} lead="Solutions, products, use cases, customer stories and articles.">
       <Section>
@@ -25,7 +30,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <Button type="submit">Search</Button>
           </form>
           {q && results.length === 0 && <p>No results for “{q}”. Try fewer words, or <a href="/contact">ask an expert</a>.</p>}
-          {q && results.length > 0 && <p aria-live="polite">{results.length} result{results.length === 1 ? "" : "s"} for “{q}”</p>}
+          {q && results.length > 0 && <p aria-live="polite">{capped ? `Top ${LIMIT} results` : `${results.length} result${results.length === 1 ? "" : "s"}`} for “{q}”</p>}
           {groupResults(results).map(([kind, items]) => (
             <section key={kind} aria-label={kind}>
               <h2 style={{ font: "600 12.5px var(--font-body)", letterSpacing: ".12em", textTransform: "uppercase", color: "var(--brand)", margin: 0 }}>{kind}</h2>
