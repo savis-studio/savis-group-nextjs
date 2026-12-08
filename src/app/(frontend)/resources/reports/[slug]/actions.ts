@@ -9,6 +9,7 @@ import { clientIp, rateLimiter } from "@/lib/rate-limit";
 import { reportPath } from "@/lib/reports";
 import { consentSentence, readRequest, type RequestField, type RequestValues } from "@/lib/request-options";
 import { SALES_EMAIL, absoluteUrl } from "@/lib/site";
+import { turnstilePassed } from "@/lib/turnstile";
 
 export interface RequestState {
   status: "idle" | "ok" | "error";
@@ -30,6 +31,7 @@ export async function requestDocument(_prev: RequestState, form: FormData): Prom
   const h = await headers();
   const ip = clientIp(h);
   if (limited(ip)) return { status: "error", values, message: "Too many requests from your network. Please try again in a few minutes." };
+  if (!(await turnstilePassed(form, "report-request", ip))) return { status: "error", values, message: "Please complete the security check and send again." };
 
   const failed: RequestState = { status: "error", values, message: `We could not send your request. Please email ${SALES_EMAIL} instead.` };
   try {

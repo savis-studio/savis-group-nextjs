@@ -11,6 +11,7 @@ import { getReport, reportPath } from "@/lib/reports";
 import { blogPosts } from "@/lib/resources";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
 import { newsThumb } from "@/lib/thumbs";
+import { turnstileSiteKey } from "@/lib/turnstile";
 import { RequestForm } from "./RequestForm";
 
 // Reports are published in the CMS, so no address is known while building: each page is rendered when first asked for.
@@ -117,7 +118,7 @@ export default async function ReportPage({ params }: Props) {
             )}
           </div>
         </div>
-        <div className="sv-rp__request" id="request"><div className="sv-wrap"><RequestForm slug={r.slug} kind={r.kind} /></div></div>
+        <div className="sv-rp__request" id="request"><div className="sv-wrap"><RequestForm slug={r.slug} kind={r.kind} turnstileSiteKey={turnstileSiteKey()} /></div></div>
       </div>
 
       {posts.length > 0 && (

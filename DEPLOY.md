@@ -24,6 +24,7 @@ Mẫu ở `.env.example`. Không commit file này.
 | `TUNNEL_TOKEN` | Từ Cloudflare Zero Trust → Tunnels. |
 | `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_ID` | Tùy chọn. Có cả hai thì tin nhắn từ form liên hệ được gửi thêm sang form HubSpot (xem cột `hubspot` trong Leads → Inquiries: sent hoặc failed). Bỏ trống thì chỉ lưu trong Payload. |
 | `HUBSPOT_RESOURCE_FORM_ID` | Tùy chọn, cần cùng `HUBSPOT_PORTAL_ID`. Form HubSpot nhận yêu cầu xin report/whitepaper (xem mục "Report và whitepaper"). Bỏ trống thì yêu cầu chỉ lưu trong Payload (Leads → Document requests). |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Tùy chọn. Có cả hai thì form liên hệ và form xin report hiện Cloudflare Turnstile, server từ chối lần gửi không qua kiểm tra (xem mục "Chống spam form"). Thiếu một trong hai thì form chạy như cũ. Secret key là bí mật. |
 | `CLOUDFLARED_TAG` | Phiên bản `cloudflared` cố định, lấy ở trang releases của cloudflared. |
 | `SAVIS_IMAGE_TAG` | Do `deploy.sh` ghi. Không sửa tay. |
 
@@ -208,6 +209,29 @@ Bật:
 3. Chép `docker-compose.yml` mới lên VPS nếu chưa có, rồi `docker compose up -d app`.
 
 Tắt: xoá dòng đó và chạy lại `docker compose up -d app`, hoặc tắt workflow trong Teams.
+
+## Chống spam form
+
+Form liên hệ (`/contact`) và form xin report (`/resources/reports/<slug>`) gửi bằng POST tới chính trang đó (server action). App đã có honeypot và giới hạn 5 lần / 10 phút cho mỗi IP (IPv6 tính theo dải /64), nhưng giới hạn này nằm trong bộ nhớ, mất khi khởi động lại. Hai lớp chặn thật nằm ở Cloudflare:
+
+**1. Rate limit trên Cloudflare** (Security → WAF → Rate limiting rules → Create rule):
+
+- Biểu thức (Edit expression):
+  `(http.request.method eq "POST" and (http.request.uri.path eq "/contact" or starts_with(http.request.uri.path, "/resources/reports/")))`
+- Đếm theo IP. Gói Free: 3 request / 10 giây, chặn (Block) 10 giây. Gói Pro trở lên: 5 request / 1 phút, chặn 10 phút.
+- Chỉ POST bị đếm, xem trang bình thường không ảnh hưởng.
+
+**2. Cloudflare Turnstile** (tùy chọn, bật bằng biến môi trường):
+
+1. Cloudflare dashboard → **Turnstile** → **Add widget**. Tên: `SAVIS forms`. Hostname: `savis-group.com` (thêm hostname staging nếu muốn thử ở đó). Widget mode: **Managed**. Không bật pre-clearance.
+2. Chép **Site key** và **Secret key**. Trên VPS, thêm vào `~/savis/.env`:
+   `TURNSTILE_SITE_KEY=<site key>` và `TURNSTILE_SECRET_KEY=<secret key>`. Secret key là bí mật, không gửi qua chat, không commit.
+3. Chép `docker-compose.yml` mới lên `~/savis` nếu chưa có, rồi `docker compose up -d app`.
+4. Kiểm tra: mở `/contact`, ô Turnstile hiện trên nút gửi; gửi thử một tin (ghi rõ là test trong nội dung) và xem nó vào Leads → Inquiries. Làm tương tự với một trang report.
+
+Tắt: xoá hai dòng đó (hoặc chỉ một) và chạy lại `docker compose up -d app`; form trở lại như trước. Ở máy dev, để thử có thể dùng cặp khoá thử của Cloudflare (luôn qua): site key `1x00000000000000000000AA`, secret key `1x0000000000000000000000000000000AA`.
+
+Lần gửi bị Turnstile từ chối không được lưu và không sang HubSpot; người dùng thấy "Please complete the security check and send again." và nội dung đã nhập vẫn giữ nguyên.
 
 ## Việc thường xuyên
 

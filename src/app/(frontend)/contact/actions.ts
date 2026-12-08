@@ -8,6 +8,7 @@ import { INQUIRY_SERVICES, INQUIRY_TIMELINES, INQUIRY_TOPICS } from "@/lib/conta
 import { hubspotEnabled, sendToHubSpot, type HubSpotLead } from "@/lib/hubspot";
 import { clientIp, rateLimiter } from "@/lib/rate-limit";
 import { absoluteUrl } from "@/lib/site";
+import { turnstilePassed } from "@/lib/turnstile";
 
 export interface ContactState {
   status: "idle" | "ok" | "error";
@@ -65,6 +66,7 @@ export async function submitInquiry(_prev: ContactState, form: FormData): Promis
   const h = await headers();
   const ip = clientIp(h);
   if (limited(ip)) return { status: "error", values, message: "Too many messages from your network. Please try again in a few minutes." };
+  if (!(await turnstilePassed(form, "contact", ip))) return { status: "error", values, message: "Please complete the security check and send again." };
 
   try {
     const payload = await getPayload({ config });

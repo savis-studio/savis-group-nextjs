@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { Turnstile } from "@/components/forms/Turnstile";
 import { Alert, Button, TextField } from "@/components/ui";
 import { INQUIRY_SERVICES, INQUIRY_TIMELINES, INQUIRY_TOPICS } from "@/lib/contact-options";
 import { submitInquiry, type ContactState } from "./actions";
@@ -47,7 +48,8 @@ function Chips({ legend, name, items, type, defaultValue, error }: {
   );
 }
 
-export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
+/** `turnstileSiteKey` is set only when Turnstile is on (see src/lib/turnstile.ts). */
+export function ContactForm({ defaultTopic, turnstileSiteKey }: { defaultTopic?: string; turnstileSiteKey?: string }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(submitInquiry, { status: "idle" });
   const e = state.errors ?? {};
   // After an error the form shows what the visitor sent, so nothing typed is lost.
@@ -108,6 +110,7 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
       <TextField name="phone" type="tel" label="Phone" maxLength={40} autoComplete="tel" defaultValue={v?.phone} />
       <TextField key={`pillar-${v?.pillar}`} as="select" name="pillar" label="Interested in" options={opts(INTERESTS)} defaultValue={v?.pillar && INTERESTS.includes(v.pillar) ? v.pillar : INTERESTS[0]} />
       <TextField as="textarea" name="message" label="How can we help?" id="contact-message" rows={5} maxLength={4000} required error={e.message} defaultValue={v?.message} />
+      {turnstileSiteKey && <Turnstile siteKey={turnstileSiteKey} action="contact" resetKey={state} />}
       <div><Button type="submit" disabled={pending}>{pending ? "Sending…" : "Send message"}</Button></div>
       <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>
         By sending this form you agree that SAVIS Group processes your details to answer your request, as described in our <a href="/privacy">Privacy Policy</a>.

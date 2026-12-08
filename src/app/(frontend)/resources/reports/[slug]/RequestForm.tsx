@@ -1,12 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
+import { Turnstile } from "@/components/forms/Turnstile";
 import { Alert, TextField } from "@/components/ui";
 import { OPT_IN_SENTENCE, REQUEST_COUNTRIES, consentSentence } from "@/lib/request-options";
 import { requestDocument, type RequestState } from "./actions";
 
 /** Asks for a report or whitepaper. A SAVIS specialist sends it; nothing is downloaded from the website. */
-export function RequestForm({ slug, kind }: { slug: string; kind: string }) {
+/** `turnstileSiteKey` is set only when Turnstile is on (see src/lib/turnstile.ts). */
+export function RequestForm({ slug, kind, turnstileSiteKey }: { slug: string; kind: string; turnstileSiteKey?: string }) {
   const [state, action, pending] = useActionState<RequestState, FormData>(requestDocument, { status: "idle" });
   const e = state.errors ?? {};
   const v = state.values;
@@ -49,6 +51,7 @@ export function RequestForm({ slug, kind }: { slug: string; kind: string }) {
         <input type="checkbox" name="marketingOptIn" value="yes" defaultChecked={v?.marketingOptIn} />
         <span>{OPT_IN_SENTENCE}</span>
       </label>
+      {turnstileSiteKey && <Turnstile siteKey={turnstileSiteKey} action="report-request" resetKey={state} />}
       <button type="submit" disabled={pending}>{pending ? "Sending…" : `Request the ${noun}`}</button>
     </form>
   );
