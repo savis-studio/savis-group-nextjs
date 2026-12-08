@@ -1,18 +1,21 @@
 import type { CollectionConfig } from "payload";
 import { isAdmin, isStaff, nobody } from "../access";
+import { auditChange, auditDelete } from "./audit";
 import { INQUIRY_SERVICES, INQUIRY_TOPICS } from "../lib/contact-options";
 
 export { INQUIRY_SERVICES, INQUIRY_TOPICS };
 
 /**
  * Messages sent through the public contact form. Created only by the site's server action (which runs with
- * system access); the REST API cannot create them. Staff read them, admins delete them.
+ * system access); the REST API cannot create them. Staff read them, admins delete them. Staff changes and deletes are
+ * audited; the form's own writes (the new message, the HubSpot flag) skip the audit with `context.skipAudit`.
  */
 export const Inquiries: CollectionConfig = {
   slug: "inquiries",
   admin: { useAsTitle: "email", group: "Leads", defaultColumns: ["createdAt", "name", "organization", "topic", "status"] },
   defaultSort: "-createdAt",
   access: { read: isStaff, create: nobody, update: isStaff, delete: isAdmin },
+  hooks: { afterChange: [auditChange], afterDelete: [auditDelete] },
   fields: [
     { name: "name", type: "text", required: true, maxLength: 120 },
     { name: "email", type: "email", required: true, index: true },
