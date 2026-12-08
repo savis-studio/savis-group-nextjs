@@ -9,7 +9,11 @@ import "@/styles/investors.css";
 
 const PATH = "/investors";
 /** The mockup's markup links to its own hashes (#esg); on the site they are pages. */
-const withPaths = (html: string) => html.replace(/href="(#[^"]*)"/g, (_m, h: string) => `href="${hashToPath(h)}"`);
+const withPaths = (html: string) =>
+  html
+    .replace(/href="(#[^"]*)"/g, (_m, h: string) => `href="${hashToPath(h)}"`)
+    // The markup also names About sections without the ab- prefix the About page uses for its ids.
+    .replace(/href="\/about#(story|strategy)"/g, (_m, id: string) => `href="/about#ab-${id}"`);
 
 const IR = `mailto:${INVESTOR_EMAIL}?subject=Investor%20materials`;
 
