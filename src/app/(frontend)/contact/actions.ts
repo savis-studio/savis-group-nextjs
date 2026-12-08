@@ -93,6 +93,8 @@ export async function submitInquiry(_prev: ContactState, form: FormData): Promis
     const saved = await payload.create({
       collection: "inquiries",
       data: { ...lead, topic: topic as (typeof INQUIRY_TOPICS)[number] },
+      // The form's own write is not a staff action; the inquiry itself is the record.
+      context: { skipAudit: true },
     });
     // Copy to HubSpot after the visitor already has their answer. The saved inquiry is the record; a failure here is logged and flagged.
     if (hubspotEnabled()) {
@@ -105,7 +107,7 @@ export async function submitInquiry(_prev: ContactState, form: FormData): Promis
           hubspot = "failed";
           console.error("contact form: HubSpot rejected the lead", err instanceof Error ? err.message : err);
         }
-        await payload.update({ collection: "inquiries", id: saved.id, data: { hubspot }, overrideAccess: true }).catch(() => undefined);
+        await payload.update({ collection: "inquiries", id: saved.id, data: { hubspot }, overrideAccess: true, context: { skipAudit: true } }).catch(() => undefined);
       });
     }
     return { status: "ok" };

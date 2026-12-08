@@ -2,8 +2,11 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "paylo
 
 type Doc = Record<string, unknown> & { id: string | number };
 
-const labelOf = (doc: Doc): string =>
-  String(doc.name ?? doc.email ?? doc.filename ?? doc.title ?? doc.id).slice(0, 200);
+/** Leads hold a visitor's personal data. The audit log cannot be deleted, so it names them by id only. */
+const PERSONAL = new Set(["inquiries", "document-requests"]);
+
+const labelOf = (doc: Doc, collection: string): string =>
+  PERSONAL.has(collection) ? `#${doc.id}` : String(doc.name ?? doc.email ?? doc.filename ?? doc.title ?? doc.id).slice(0, 200);
 
 /** Email of the signed-in person (an MCP request carries the account its key acts as). */
 const actorOf = (user: unknown): string => (user as { email?: string | null } | null)?.email ?? "system";
@@ -17,7 +20,7 @@ export const auditChange: CollectionAfterChangeHook = async ({ doc, operation, r
       action: operation === "create" ? "create" : "update",
       collection: collection.slug,
       docId: String(doc.id),
-      label: labelOf(doc as Doc),
+      label: labelOf(doc as Doc, collection.slug),
       actor: actorOf(req.user),
     },
     context: { skipAudit: true },
@@ -35,7 +38,7 @@ export const auditDelete: CollectionAfterDeleteHook = async ({ doc, req, collect
       action: "delete",
       collection: collection.slug,
       docId: String(doc.id),
-      label: labelOf(doc as Doc),
+      label: labelOf(doc as Doc, collection.slug),
       actor: actorOf(req.user),
     },
     context: { skipAudit: true },

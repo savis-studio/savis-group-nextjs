@@ -50,6 +50,8 @@ export async function requestDocument(_prev: RequestState, form: FormData): Prom
         consentText: `${consentSentence(report.kind)} Privacy Policy.`,
         sourcePath: reportPath(report.slug),
       },
+      // The form's own write is not a staff action; the request itself is the record.
+      context: { skipAudit: true },
     });
     // Copy to HubSpot after the visitor already has their answer. The saved request is the record; a failure here is logged and flagged.
     if (resourceFormEnabled()) {
@@ -62,7 +64,7 @@ export async function requestDocument(_prev: RequestState, form: FormData): Prom
           hubspot = "failed";
           console.error("document request: HubSpot rejected the lead", err instanceof Error ? err.message : err);
         }
-        await payload.update({ collection: "document-requests", id: saved.id, data: { hubspot }, overrideAccess: true }).catch(() => undefined);
+        await payload.update({ collection: "document-requests", id: saved.id, data: { hubspot }, overrideAccess: true, context: { skipAudit: true } }).catch(() => undefined);
       });
     }
     return { status: "ok" };
