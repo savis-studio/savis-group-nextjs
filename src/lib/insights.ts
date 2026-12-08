@@ -7,6 +7,7 @@ import { INSIGHTS_TAG } from "./cache-tags";
 import { fallBackOrThrow, isBuilding } from "./cms-fallback";
 import { categoryLabel, fileArticle } from "./insight-categories";
 import { articleHtml, getNews as bundledNews, getNewsDetail as bundledDetail, type Cover, type NewsItem } from "./content";
+import { dayLabel } from "./published-date";
 
 /** What lists, menus, cards, the search index, RSS and the sitemap need: everything but the body. */
 export interface ArticleSummary extends NewsItem {
@@ -25,12 +26,6 @@ export interface ArticleDetail extends ArticleSummary {
   html: string;
 }
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const dateLabel = (iso: string) => {
-  const d = new Date(iso);
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-};
-
 /** The cover relation, once populated. */
 function toCover(value: unknown): Cover | undefined {
   const m = value as { url?: string | null; alt?: string | null; width?: number | null; height?: number | null; sizes?: { card?: { url?: string | null } } } | null | undefined;
@@ -46,13 +41,15 @@ const SUMMARY_SELECT = {
 } as const;
 
 function toSummary(d: SummaryFields): ArticleSummary {
+  // The stored timestamp's UTC day (the picker and the fill hook store 12:00 UTC); the label is made from the same day.
+  const iso = d.publishedAt ? d.publishedAt.slice(0, 10) : undefined;
   return {
     id: d.slug,
     // A card shows the topic, or the category when it has none.
     cat: d.cat || categoryLabel(d.type),
     type: d.type,
-    date: d.dateLabel || (d.publishedAt ? dateLabel(d.publishedAt) : ""),
-    iso: d.publishedAt ? d.publishedAt.slice(0, 10) : undefined,
+    date: d.dateLabel || (iso ? dayLabel(iso) : ""),
+    iso,
     modified: d.updatedAt ? d.updatedAt.slice(0, 10) : undefined,
     scene: d.scene,
     cover: toCover(d.cover),

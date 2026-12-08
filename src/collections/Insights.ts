@@ -5,7 +5,7 @@ import { isAdmin, isStaff, publishedOrStaff } from "../access";
 import { insightBlocks } from "../blocks/insights";
 import { INSIGHTS_TAG } from "../lib/cache-tags";
 import { INSIGHT_SECTIONS, topicsOf, validateTopic } from "../lib/insight-categories";
-import { dateFromLabel } from "../lib/published-date";
+import { dateFromLabel, vietnamToday } from "../lib/published-date";
 import { validateSlug } from "../lib/slug";
 import { checkBodyForMcp, draftOnlyForMcp, keepHtmlBlocks } from "../mcp";
 import { auditChange, auditDelete } from "./audit";
@@ -37,13 +37,14 @@ const placeFirst: CollectionBeforeChangeHook = async ({ data, operation, req }) 
 
 /**
  * A published article always has a date, so it sorts properly in the admin list (an empty date sorts first). The Date
- * label gives it when it names a day, a month or a year; otherwise it is the day of publication. Drafts are left alone.
+ * label gives it when it names a day, a month or a year; otherwise it is the day of publication in Vietnam, stored at
+ * 12:00 UTC like the date picker. Drafts are left alone.
  */
 const fillPublishedAt: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
   const status = data._status ?? originalDoc?._status;
   const date = "publishedAt" in data ? data.publishedAt : originalDoc?.publishedAt;
   if (status !== "published" || date) return data;
-  return { ...data, publishedAt: dateFromLabel(data.dateLabel ?? originalDoc?.dateLabel) ?? new Date().toISOString() };
+  return { ...data, publishedAt: dateFromLabel(data.dateLabel ?? originalDoc?.dateLabel) ?? vietnamToday() };
 };
 
 /** A category without topics keeps no topic, so moving an article from News to Blog does not leave the old one behind. */
