@@ -3,10 +3,14 @@ import DATA from "@/data/mockup/investors-sections.json";
 import { PageShell } from "@/components/page/PageShell";
 import { Button } from "@/components/ui";
 import { INVESTOR_EMAIL } from "@/data/company-pages-2";
+import { hashToPath } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 import "@/styles/investors.css";
 
 const PATH = "/investors";
+/** The mockup's markup links to its own hashes (#esg); on the site they are pages. */
+const withPaths = (html: string) => html.replace(/href="(#[^"]*)"/g, (_m, h: string) => `href="${hashToPath(h)}"`);
+
 const IR = `mailto:${INVESTOR_EMAIL}?subject=Investor%20materials`;
 
 export const metadata: Metadata = buildMetadata({
@@ -29,12 +33,12 @@ export default function InvestorsPage() {
       actions={
         <>
           <Button href={IR} onBand>Contact Investor Relations</Button>
-          <Button href="/about#strategy" variant="ghost" onBand>Strategy 2026–2030</Button>
+          <Button href="/about#ab-strategy" variant="ghost" onBand>Strategy 2026–2030</Button>
         </>
       }
       cta={false}
     >
-      <div dangerouslySetInnerHTML={{ __html: DATA.sections.join("\n") }} />
+      <div dangerouslySetInnerHTML={{ __html: withPaths(DATA.sections.join("\n")) }} />
     </PageShell>
   );
 }
