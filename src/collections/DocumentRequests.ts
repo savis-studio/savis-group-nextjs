@@ -1,10 +1,12 @@
 import type { CollectionConfig } from "payload";
 import { isAdmin, isStaff, nobody } from "../access";
+import { auditChange, auditDelete } from "./audit";
 
 /**
  * Visitors asking for a report or whitepaper. Created only by the site's server action (which runs with system access);
  * the REST API cannot create them. A SAVIS specialist sends the document and marks the request as sent. Staff read
- * them, admins delete them.
+ * them, admins delete them. Staff changes and deletes are audited; the form's own writes (the new request, the HubSpot
+ * flag) skip the audit with `context.skipAudit`.
  */
 export const DocumentRequests: CollectionConfig = {
   slug: "document-requests",
@@ -12,6 +14,7 @@ export const DocumentRequests: CollectionConfig = {
   admin: { useAsTitle: "email", group: "Leads", defaultColumns: ["createdAt", "email", "company", "documentTitle", "status"] },
   defaultSort: "-createdAt",
   access: { read: isStaff, create: nobody, update: isStaff, delete: isAdmin },
+  hooks: { afterChange: [auditChange], afterDelete: [auditDelete] },
   fields: [
     // The title is kept as well, so a request still says what was asked for after a report is renamed or deleted.
     { name: "documentTitle", label: "Requested document", type: "text", required: true, maxLength: 300 },
