@@ -35,5 +35,5 @@ export function ArticleReveal({ children, html }: { children?: ReactNode; html?:
   );
 }
 
-/** Article from bundled HTML (used while the CMS is unreachable, e.g. during the Docker build). */
+/** Article from bundled HTML (used during the build, which has no database, and while the CMS holds no article). */
 export const ArticleBody = ({ html }: { html: string }) => <ArticleReveal html={html} />;

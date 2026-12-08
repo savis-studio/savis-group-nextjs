@@ -7,7 +7,7 @@ import { resourcesMenu, type Link, type ResourceKind } from "@/components/layout
 import { FILMS, type FilmId } from "@/data/films";
 import { getDetailSlugs, getPillars, getProduct, getProductDetail, getUseCases, pillarOfProduct, type Product, type UseCase } from "./content";
 import { newestFirst } from "./insight-groups";
-import type { ArticleDetail } from "./insights";
+import type { ArticleSummary } from "./insights";
 import { reportPath, type ReportSummary } from "./reports";
 import { newsThumb, PILLAR_ICON, productThumb, thumbArt, useCaseThumb } from "./thumbs";
 
@@ -60,13 +60,13 @@ const REPORT_MARKS: Record<string, string> = {
   cyber: mark('<circle cx="50" cy="50" r="8" fill="currentColor"/><ellipse cx="50" cy="50" rx="44" ry="17"/><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(120 50 50)"/>'),
 };
 
-export function postArt(n: ArticleDetail): ResourceArt {
+export function postArt(n: ArticleSummary): ResourceArt {
   if (n.cover) return { kind: "photo", src: n.cover.src };
   const spec = newsThumb(n);
   return { kind: "art", cls: spec.cls, svg: thumbArt(spec) };
 }
 
-export const blogPosts = (articles: ArticleDetail[]) => articles.filter((n) => n.type === "insight").sort(newestFirst);
+export const blogPosts = (articles: ArticleSummary[]) => articles.filter((n) => n.type === "insight").sort(newestFirst);
 
 const filmCard = (id: FilmId): ResourceCard => ({ tag: "Video", title: FILMS[id].title, text: FILMS[id].text, cta: "Watch the video →", film: id, art: { kind: "photo", src: FILMS[id].poster } });
 
@@ -99,7 +99,7 @@ function reportCards(reports: ReportSummary[]): ResourceCard[] {
 const brochureCard = (p: { id: string; name: string; pitch: string }): ResourceCard => ({ tag: "Brochure", title: p.name, text: p.pitch, cta: "Read the brochure →", href: `#pillar-${p.id}`, art: brochureArt(p) });
 
 /** The three cards shown beside the Resources menu: the featured set, then one set per category. */
-export function resourceSets(articles: ArticleDetail[], reports: ReportSummary[] = []): ResourceSet[] {
+export function resourceSets(articles: ArticleSummary[], reports: ReportSummary[] = []): ResourceSet[] {
   const { featured, categories, all } = resourcesMenu;
   const pillars = getPillars();
   const cards: Record<ResourceKind, ResourceCard[]> = {

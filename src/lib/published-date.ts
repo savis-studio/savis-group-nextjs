@@ -18,3 +18,22 @@ export function dateFromLabel(label: unknown): string | null {
   if ((hit = /^(\d{1,2}) ([a-z]+)\.? (\d{4})$/.exec(text)) && month(hit[2]) >= 0) return iso(+hit[3], month(hit[2]), +hit[1]);
   return null;
 }
+
+const LABEL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "8 December 2026" for "2026-12-08". Built from the same ISO day the cards, RSS and JSON-LD use, so they always agree. */
+export function dayLabel(isoDay: string): string {
+  const [y, m, d] = isoDay.slice(0, 10).split("-").map(Number);
+  return `${d} ${LABEL_MONTHS[m - 1]} ${y}`;
+}
+
+/** Vietnam has one offset all year (UTC+7, no daylight saving). */
+const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+/**
+ * Today's date in Vietnam, stored at 12:00 UTC as the admin date picker does. The site reads the UTC day, so an article
+ * published at 06:30 in Hanoi on 8 December shows 8 December (the plain timestamp would be 7 December, 23:30 UTC).
+ */
+export function vietnamToday(now: Date = new Date()): string {
+  return `${new Date(now.getTime() + VIETNAM_OFFSET_MS).toISOString().slice(0, 10)}T12:00:00.000Z`;
+}

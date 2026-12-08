@@ -58,6 +58,13 @@ services:
       # The same folder as static files: Next serves /film/<slug>.mp4 from public/film, and Cloudflare then answers range requests
       # (seeking) correctly. The route handler is not reached for these paths; it serves the films in local development.
       - ./films:/app/public/film:ro
+    # /healthz reads the database: 200 when it can, 503 otherwise. deploy.sh waits for "healthy".
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 6s
+      retries: 3
+      start_period: 30s
     mem_limit: 768m
     logging: *logging
 
