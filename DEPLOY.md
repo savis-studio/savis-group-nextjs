@@ -58,7 +58,7 @@ Audit trong CI chỉ thấy nội dung đóng gói sẵn trong mã: không kiể
 - **Nhập bài** chỉ tạo bài trong `src/data/mockup/news.json` mà CMS chưa có; bài đã sửa hoặc xoá trong admin được bỏ qua. `--import-articles` vẫn được chấp nhận (trước đây phải bật bằng cờ này).
 - **`healthy`** nghĩa là `/healthz` trả 200: app đọc được database. Trang này trả 503 khi database lỗi, không có chi tiết, không được cache. Kiểm tra tay: `docker compose exec app node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>console.log(r.status))"`.
 - **Làm nóng:** image được build không có database, nên mỗi trang dựng sẵn mang dữ liệu đóng gói cho tới lần làm mới đầu tiên. `deploy.sh` gọi hai lần `/`, `/insights`, `/search-index`, `/sitemap.xml`, `/sitemap`, `/resources`, `/customers`, `/insights/rss.xml` (menu đi kèm mọi trang), rồi gọi một lần mỗi bài trong `sitemap.xml`. Lỗi ở bước này chỉ cảnh báo.
-- **Database lỗi khi website đang chạy:** trang không còn đổi sang dữ liệu đóng gói. Website tiếp tục phục vụ bản tốt gần nhất trong cache; trang chưa từng được dựng (hoặc `/search?q=`) trả 500 cho tới khi database trở lại. `docker compose ps` hiện app `unhealthy`.
+- **Database lỗi khi website đang chạy:** bài viết và report không còn đổi sang dữ liệu đóng gói. Website tiếp tục phục vụ bản tốt gần nhất trong cache; trang chưa từng được dựng (hoặc `/search?q=`) trả 500 trong vài giây (tối đa khoảng 3 giây, sau đó gần như ngay lập tức) cho tới khi database trở lại. Riêng menu Solutions/Industries ở header và footer dùng danh mục đóng gói, không lưu vào cache dữ liệu, nên menu từ CMS quay lại ở lần đọc thành công kế tiếp. `docker compose ps` hiện app `unhealthy`.
 
 ### Khi khẩn cấp
 

@@ -26,8 +26,9 @@ Next.js 16 + Payload 3 (Postgres on the VPS, SQLite locally), TypeScript 6. Depl
 - **Mockup parity work:** compare against the *rendered* mockup, not its data files. The mockup rewrites text,
   card art and the article list at render time.
 - Bundled content (`src/lib/content.ts`, `src/data/`) is used during `next build` (no database), when the CMS is empty and
-  in local dev. In a production server a database read error is thrown (`src/lib/cms-fallback.ts`), so Next keeps serving
-  the last good cached page and never caches the fallback. `/healthz` checks the database.
+  in local dev. In a production server a database read error for articles and reports is thrown (`src/lib/cms-fallback.ts`),
+  so Next keeps serving the last good cached page and never caches the fallback. The header/footer catalog (`getCatalog`)
+  still falls back to the bundled catalog, uncached. Reads fail fast behind a circuit breaker; `/healthz` checks the database.
 - The user writes in Vietnamese. Code, comments and commit messages are in English.
 
 ## Layout
