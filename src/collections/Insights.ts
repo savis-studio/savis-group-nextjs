@@ -1,4 +1,4 @@
-import { BlocksFeature, LinkFeature, UploadFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
+import { BlocksFeature, HeadingFeature, LinkFeature, UploadFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
 import { revalidatePath, revalidateTag } from "next/cache";
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionBeforeChangeHook, CollectionConfig } from "payload";
 import { isAdmin, isStaff, publishedOrStaff } from "../access";
@@ -115,7 +115,9 @@ export const Insights: CollectionConfig = {
       // Only what the article page can show: no relationship nodes, images from Media, internal links to articles.
       editor: lexicalEditor({
         features: ({ defaultFeatures }) => [
-          ...defaultFeatures.filter((f) => !["relationship", "upload", "link"].includes(f.key)),
+          ...defaultFeatures.filter((f) => !["relationship", "upload", "link", "heading"].includes(f.key)),
+          // The page title is the only h1, so the editor offers h2 to h4.
+          HeadingFeature({ enabledHeadingSizes: ["h2", "h3", "h4"] }),
           UploadFeature({ enabledCollections: ["media"] }),
           LinkFeature({ enabledCollections: ["insights"] }),
           BlocksFeature({ blocks: insightBlocks }),

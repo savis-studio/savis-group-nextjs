@@ -19,7 +19,8 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
   // Article headings use the design's heading style.
   heading: ({ node, nodesToJSX }) => {
-    const Tag = node.tag as "h2" | "h3" | "h4";
+    // The page title is the only h1: an h1 typed or pasted into the body (older articles have them) is shown as h2.
+    const Tag = (node.tag === "h1" ? "h2" : node.tag) as "h2" | "h3" | "h4";
     return <Tag className={Tag === "h2" ? "af-h" : undefined}>{nodesToJSX({ nodes: node.children })}</Tag>;
   },
   // Custom links: site hashes and the whitepaper library map to real paths. Internal links point at another article.
