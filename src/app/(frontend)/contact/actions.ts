@@ -14,6 +14,21 @@ export interface ContactState {
   message?: string;
   /** Field-level errors keyed by field name. */
   errors?: Partial<Record<"name" | "email" | "topic" | "message", string>>;
+  /** What the visitor sent, so that the form keeps it after an error. */
+  values?: ContactValues;
+}
+
+export interface ContactValues {
+  name: string;
+  organization: string;
+  email: string;
+  country: string;
+  phone: string;
+  topic: string;
+  pillar: string;
+  services: string[];
+  timeline: string;
+  message: string;
 }
 
 const limited = rateLimiter();
@@ -25,21 +40,31 @@ export async function submitInquiry(_prev: ContactState, form: FormData): Promis
   // Honeypot: real visitors never fill this hidden field. Pretend success so bots learn nothing.
   if (text(form, "website", 200)) return { status: "ok" };
 
-  const name = text(form, "name", 120);
-  const email = text(form, "email", 200).toLowerCase();
-  const topic = text(form, "topic", 60);
-  const message = text(form, "message", 4000);
+  const values: ContactValues = {
+    name: text(form, "name", 120),
+    organization: text(form, "organization", 160),
+    email: text(form, "email", 200).toLowerCase(),
+    country: text(form, "country", 80),
+    phone: text(form, "phone", 40),
+    topic: text(form, "topic", 60),
+    pillar: text(form, "pillar", 120),
+    services: form.getAll("services").map(String).filter((x) => (INQUIRY_SERVICES as readonly string[]).includes(x)),
+    // HubSpot rejects a whole submission over one unknown option, so only listed values go through.
+    timeline: INQUIRY_TIMELINES.find((x) => x === text(form, "timeline", 60)) ?? "",
+    message: text(form, "message", 4000),
+  };
+  const { name, email, topic, message } = values;
 
   const errors: NonNullable<ContactState["errors"]> = {};
   if (!name) errors.name = "Enter your name.";
   if (!EMAIL.test(email)) errors.email = "Enter a valid work email.";
   if (!(INQUIRY_TOPICS as readonly string[]).includes(topic)) errors.topic = "Choose what you need.";
   if (message.length < 10) errors.message = "Tell us a little more (at least 10 characters).";
-  if (Object.keys(errors).length) return { status: "error", errors };
+  if (Object.keys(errors).length) return { status: "error", errors, values };
 
   const h = await headers();
   const ip = clientIp(h);
-  if (limited(ip)) return { status: "error", message: "Too many messages from your network. Please try again in a few minutes." };
+  if (limited(ip)) return { status: "error", values, message: "Too many messages from your network. Please try again in a few minutes." };
 
   try {
     const payload = await getPayload({ config });
@@ -48,13 +73,12 @@ export async function submitInquiry(_prev: ContactState, form: FormData): Promis
       email,
       topic,
       message,
-      organization: text(form, "organization", 160),
-      country: text(form, "country", 80),
-      phone: text(form, "phone", 40),
-      pillar: text(form, "pillar", 120),
-      services: form.getAll("services").map(String).filter((x) => (INQUIRY_SERVICES as readonly string[]).includes(x)).join(", "),
-      // HubSpot rejects a whole submission over one unknown option, so only listed values go through.
-      timeline: INQUIRY_TIMELINES.find((x) => x === text(form, "timeline", 60)) ?? "",
+      organization: values.organization,
+      country: values.country,
+      phone: values.phone,
+      pillar: values.pillar,
+      services: values.services.join(", "),
+      timeline: values.timeline,
       sourcePath: text(form, "sourcePath", 200),
     };
     const saved = await payload.create({
@@ -78,6 +102,6 @@ export async function submitInquiry(_prev: ContactState, form: FormData): Promis
     return { status: "ok" };
   } catch (err) {
     console.error("contact form: could not save inquiry", err);
-    return { status: "error", message: "We could not send your message. Please email sales@savis-group.com instead." };
+    return { status: "error", values, message: "We could not send your message. Please email sales@savis-group.com instead." };
   }
 }
