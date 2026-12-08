@@ -47,6 +47,7 @@ RUN mkdir -p /app/media && chown node:node /app/media
 RUN mkdir -p /app/films && chown node:node /app/films
 USER node
 EXPOSE 3000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1),()=>process.exit(1))"
+# /healthz answers 200 only when the app can read the database (the compose files repeat this check).
+HEALTHCHECK --interval=10s --timeout=6s --start-period=30s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
 CMD ["node", "server.js"]
