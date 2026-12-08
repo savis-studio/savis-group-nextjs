@@ -33,7 +33,7 @@ import { DEVELOPER_APIS } from "@/data/developers";
 import { INDUSTRY_GROUPS, getCases, groupsOfPillar, pillarById } from "@/lib/content";
 import { getCatalog, type Catalog } from "@/lib/cms";
 import { INSIGHT_GROUPS, cmsCases, newestFirst } from "@/lib/insight-groups";
-import { getArticles, type ArticleDetail } from "@/lib/insights";
+import { getArticles, type ArticleSummary } from "@/lib/insights";
 import { getReports, reportPath } from "@/lib/reports";
 import { resourceSets } from "@/lib/resources";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TAGLINE } from "@/lib/site";
@@ -91,7 +91,7 @@ const serviceGroups: ServiceGroup[] = servicesMenu.groups.map((g) => ({
 }));
 
 /** The two newest items of an Insights category, for the menu. */
-function stories(items: ArticleDetail[]): MenuStory[] {
+function stories(items: ArticleSummary[]): MenuStory[] {
   return items.slice(0, 2).map((n) => {
     const spec = newsThumb(n);
     return { id: n.id, href: `/insights/${n.id}`, title: n.title, cat: n.cat, date: n.date, photo: n.cover?.src, cls: spec.cls, art: n.cover ? "" : thumbArt(spec) };
@@ -99,7 +99,7 @@ function stories(items: ArticleDetail[]): MenuStory[] {
 }
 
 /** What the Insights menu lists first (the newest of all categories) and under each category when it is pointed at. */
-function latestInsights(all: ArticleDetail[]): MenuLatest {
+function latestInsights(all: ArticleSummary[]): MenuLatest {
   const group = (id: string) => all.filter(INSIGHT_GROUPS.find((g) => g.id === id)!.pick).sort(newestFirst);
   // Case studies written in the CMS come first, then the bundled ones.
   const cases: MenuStory[] = [

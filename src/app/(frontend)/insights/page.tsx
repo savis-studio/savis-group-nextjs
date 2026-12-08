@@ -15,7 +15,7 @@ import { Thumb } from "@/components/ui/Thumb";
 import { getCaseCategories, getCases } from "@/lib/content";
 import { NEWS_REGIONS, NEWS_TOPICS, newsFacets } from "@/lib/insight-facets";
 import { EXPERT_SERIES, INSIGHT_GROUPS, cmsCases, newestFirst, type InsightGroup } from "@/lib/insight-groups";
-import { getArticles, type ArticleDetail } from "@/lib/insights";
+import { getArticles, type ArticleSummary } from "@/lib/insights";
 import { listArt } from "@/lib/list-art";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
 
@@ -33,10 +33,10 @@ export const metadata: Metadata = { ...base, alternates: { ...base.alternates, t
 /** The order of the overview's rows. It differs from the tab bar: Blog comes before Regulation. */
 const OVERVIEW: Array<InsightGroup["id"]> = ["news", "press", "insights", "regulation"];
 
-const href = (n: ArticleDetail) => `/insights/${n.id}`;
+const href = (n: ArticleSummary) => `/insights/${n.id}`;
 
 /** A tab's articles. News and regulation are filed by topic and region, the rest by their category. */
-function listing(group: InsightGroup, articles: ArticleDetail[]) {
+function listing(group: InsightGroup, articles: ArticleSummary[]) {
   const rows = group.id === "bulletins";
   const byTopic = rows || group.id === "news" || group.id === "regulation";
   const filed = articles.map((n) => {
@@ -67,7 +67,7 @@ export default async function InsightsPage() {
   const tabs = groups.map((g) => g.group);
   const byId = new Map(groups.map((g) => [g.group.id, g]));
   // As in the mockup, the News and Regulation rows also take the newest bulletins, which have their own tab as well.
-  const regulatory = (n: ArticleDetail) => newsFacets(n).topic === "Regulation & Policy";
+  const regulatory = (n: ArticleSummary) => newsFacets(n).topic === "Regulation & Policy";
   const bulletinItems = byId.get("bulletins")?.articles ?? [];
   const rows = OVERVIEW.flatMap((id) => byId.get(id) ?? []).map((row) => {
     if (row.group.id !== "news" && row.group.id !== "regulation") return row;

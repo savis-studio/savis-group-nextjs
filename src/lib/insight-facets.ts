@@ -1,6 +1,6 @@
 import news from "@/data/mockup/news.json";
 import { NEWS_TOPICS as CATEGORY_TOPICS, NEWS_TOPIC_RULES } from "./insight-categories";
-import type { ArticleDetail } from "./insights";
+import type { ArticleSummary } from "./insights";
 
 /**
  * Topic and region of a news item, for the filters on the News and Regulation tabs. The CMS holds neither, so this
@@ -22,7 +22,7 @@ const recorded = new Map(
   (news as Array<{ id: string; topic?: string; region?: string }>).map((n) => [n.id, n]),
 );
 
-export function newsFacets(n: ArticleDetail): { topic: string; region: string } {
+export function newsFacets(n: ArticleSummary): { topic: string; region: string } {
   const known = recorded.get(n.id);
   const text = [n.title, n.sum, n.tags.join(" ")].join(" ");
   return {
