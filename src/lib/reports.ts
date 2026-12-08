@@ -7,7 +7,7 @@ import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import type { Report } from "@/payload-types";
 import { REPORTS_TAG } from "./cache-tags";
-import { fallBackOrThrow, isBuilding as building } from "./cms-fallback";
+import { fallBackOrThrow, isBuilding as building, withDatabase } from "./cms-fallback";
 import { REPORT_KINDS } from "./report-options";
 import { sanitizeHtml } from "./sanitize";
 
@@ -70,49 +70,51 @@ const published = { _status: { equals: "published" } } as const;
 
 /** Throws when the database is unreachable, so a failure is never cached. */
 const readList = unstable_cache(
-  async (): Promise<ReportSummary[]> => {
-    const payload = await getPayload({ config });
-    const res = await payload.find({
-      collection: "reports",
-      where: published,
-      sort: ["order", "title"],
-      depth: 0,
-      pagination: false,
-      select: { slug: true, title: true, subtitle: true, kind: true, topic: true, palette: true, series: true, featured: true, publishedAt: true, credit: true },
-    });
-    return res.docs.map((d) => summary(d as SummaryFields));
-  },
+  (): Promise<ReportSummary[]> =>
+    withDatabase(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({
+        collection: "reports",
+        where: published,
+        sort: ["order", "title"],
+        depth: 0,
+        pagination: false,
+        select: { slug: true, title: true, subtitle: true, kind: true, topic: true, palette: true, series: true, featured: true, publishedAt: true, credit: true },
+      });
+      return res.docs.map((d) => summary(d as SummaryFields));
+    }),
   ["report-list"],
   { tags: [REPORTS_TAG], revalidate: 60 },
 );
 
 const readOne = unstable_cache(
-  async (slug: string): Promise<ReportDetail | null> => {
-    const payload = await getPayload({ config });
-    const res = await payload.find({ collection: "reports", where: { and: [published, { slug: { equals: slug } }] }, limit: 1, depth: 1 });
-    const d = res.docs[0];
-    if (!d) return null;
-    return {
-      ...summary(d),
-      hook: d.hook ?? undefined,
-      lead: d.lead,
-      credit: d.credit ?? undefined,
-      stats: (d.stats ?? []).map(({ value, label }) => ({ value, label })),
-      why: (d.why ?? []).map((x) => x.text),
-      editions: (d.editions ?? []).map(({ audience, text }) => ({ audience, text })),
-      learn: (d.learn ?? []).map((x) => x.text),
-      previews: (d.previews ?? []).flatMap(toPreview),
-      products: d.products ?? [],
-      chapters: (d.chapters ?? []).map((c) => c.title),
-      questions: {
-        heading: d.questions?.heading ?? undefined,
-        intro: d.questions?.intro ?? undefined,
-        items: (d.questions?.items ?? []).map(({ title, text }) => ({ title, text })),
-      },
-      path: { title: d.path?.title ?? undefined, text: d.path?.text ?? undefined },
-      board: (d.board ?? []).map((x) => x.text),
-    };
-  },
+  (slug: string): Promise<ReportDetail | null> =>
+    withDatabase(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({ collection: "reports", where: { and: [published, { slug: { equals: slug } }] }, limit: 1, depth: 1 });
+      const d = res.docs[0];
+      if (!d) return null;
+      return {
+        ...summary(d),
+        hook: d.hook ?? undefined,
+        lead: d.lead,
+        credit: d.credit ?? undefined,
+        stats: (d.stats ?? []).map(({ value, label }) => ({ value, label })),
+        why: (d.why ?? []).map((x) => x.text),
+        editions: (d.editions ?? []).map(({ audience, text }) => ({ audience, text })),
+        learn: (d.learn ?? []).map((x) => x.text),
+        previews: (d.previews ?? []).flatMap(toPreview),
+        products: d.products ?? [],
+        chapters: (d.chapters ?? []).map((c) => c.title),
+        questions: {
+          heading: d.questions?.heading ?? undefined,
+          intro: d.questions?.intro ?? undefined,
+          items: (d.questions?.items ?? []).map(({ title, text }) => ({ title, text })),
+        },
+        path: { title: d.path?.title ?? undefined, text: d.path?.text ?? undefined },
+        board: (d.board ?? []).map((x) => x.text),
+      };
+    }),
   ["report"],
   { tags: [REPORTS_TAG], revalidate: 60 },
 );

@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { withDatabase } from "@/lib/cms-fallback";
 
 // Never prerendered or cached: each request asks the database.
 export const dynamic = "force-dynamic";
@@ -16,7 +17,8 @@ export async function GET() {
   try {
     const payload = await getPayload({ config });
     await Promise.race([
-      payload.count({ collection: "pillars" }),
+      // Behind the same breaker as the page readers, so a probe every 10 s cannot pile up connection attempts.
+      withDatabase(() => payload.count({ collection: "pillars" })),
       new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("database timeout")), TIMEOUT_MS); }),
     ]);
     return Response.json({ ok: true }, { headers: HEADERS });

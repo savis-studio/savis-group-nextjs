@@ -4,7 +4,7 @@ import { getPayload } from "payload";
 import { industries as fallbackIndustries, pillars as fallbackPillars } from "@/components/layout/catalog";
 import type { CatalogPillar } from "@/components/layout/catalog";
 import { CATALOG_TAG } from "./cache-tags";
-import { fallBackOrThrow, isBuilding } from "./cms-fallback";
+import { fallBackOrThrow, isBuilding, withDatabase } from "./cms-fallback";
 
 export interface Catalog {
   pillars: CatalogPillar[];
@@ -13,25 +13,26 @@ export interface Catalog {
 
 /** Reads the CMS. Throws when the database is unreachable, so a failure is never cached. */
 const readCatalog = unstable_cache(
-  async (): Promise<Catalog | null> => {
-    const payload = await getPayload({ config });
-    const [p, i] = await Promise.all([
-      payload.find({ collection: "pillars", limit: 50, sort: "n", depth: 0 }),
-      payload.find({ collection: "industries", limit: 100, sort: "createdAt", depth: 0 }),
-    ]);
-    if (p.docs.length === 0) return null;
-    return {
-      pillars: p.docs.map((d) => ({
-        id: d.slug,
-        n: d.n,
-        name: d.name,
-        short: d.short,
-        pitch: d.pitch ?? "",
-        groups: (d.groups ?? []).map((g) => ({ name: g.name, items: (g.items ?? []).map((it) => it.name) })),
-      })),
-      industries: i.docs.length > 0 ? i.docs.map((d) => ({ id: d.slug, name: d.name })) : fallbackIndustries,
-    };
-  },
+  (): Promise<Catalog | null> =>
+    withDatabase(async () => {
+      const payload = await getPayload({ config });
+      const [p, i] = await Promise.all([
+        payload.find({ collection: "pillars", limit: 50, sort: "n", depth: 0 }),
+        payload.find({ collection: "industries", limit: 100, sort: "createdAt", depth: 0 }),
+      ]);
+      if (p.docs.length === 0) return null;
+      return {
+        pillars: p.docs.map((d) => ({
+          id: d.slug,
+          n: d.n,
+          name: d.name,
+          short: d.short,
+          pitch: d.pitch ?? "",
+          groups: (d.groups ?? []).map((g) => ({ name: g.name, items: (g.items ?? []).map((it) => it.name) })),
+        })),
+        industries: i.docs.length > 0 ? i.docs.map((d) => ({ id: d.slug, name: d.name })) : fallbackIndustries,
+      };
+    }),
   ["catalog"],
   { tags: [CATALOG_TAG], revalidate: 60 },
 );

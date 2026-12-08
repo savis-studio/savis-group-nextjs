@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import type { Insight } from "@/payload-types";
 import { INSIGHTS_TAG } from "./cache-tags";
-import { fallBackOrThrow, isBuilding } from "./cms-fallback";
+import { fallBackOrThrow, isBuilding, withDatabase } from "./cms-fallback";
 import { categoryLabel, fileArticle } from "./insight-categories";
 import { articleHtml, getNews as bundledNews, getNewsDetail as bundledDetail, type Cover, type NewsItem } from "./content";
 import { dayLabel } from "./published-date";
@@ -69,40 +69,42 @@ const published = { _status: { equals: "published" } } as const;
  * unreachable, so a failure is never cached.
  */
 const readList = unstable_cache(
-  async (): Promise<ArticleSummary[] | null> => {
-    const payload = await getPayload({ config });
-    const res = await payload.find({
-      collection: "insights",
-      where: published,
-      limit: 0,
-      pagination: false,
-      sort: ["order", "-publishedAt"],
-      depth: 1, // the cover
-      select: SUMMARY_SELECT,
-    });
-    // Everything unpublished means an empty list, not a fall back to the bundled articles.
-    if (res.docs.length === 0 && (await payload.count({ collection: "insights" })).totalDocs === 0) return null;
-    return res.docs.map((d) => toSummary(d as SummaryFields));
-  },
+  (): Promise<ArticleSummary[] | null> =>
+    withDatabase(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({
+        collection: "insights",
+        where: published,
+        limit: 0,
+        pagination: false,
+        sort: ["order", "-publishedAt"],
+        depth: 1, // the cover
+        select: SUMMARY_SELECT,
+      });
+      // Everything unpublished means an empty list, not a fall back to the bundled articles.
+      if (res.docs.length === 0 && (await payload.count({ collection: "insights" })).totalDocs === 0) return null;
+      return res.docs.map((d) => toSummary(d as SummaryFields));
+    }),
   ["insights-list"],
   { tags: [INSIGHTS_TAG], revalidate: 60 },
 );
 
 /** One published article with its body, cached per slug. Null when there is none. Throws when the database is unreachable. */
 const readOne = unstable_cache(
-  async (slug: string): Promise<ArticleDetail | null> => {
-    const payload = await getPayload({ config });
-    const res = await payload.find({
-      collection: "insights",
-      where: { and: [published, { slug: { equals: slug } }] },
-      limit: 1,
-      pagination: false,
-      depth: 1, // the cover, images and internal links inside the body
-    });
-    const d = res.docs[0];
-    if (!d) return null;
-    return { ...toSummary(d), body: (d.body ?? null) as unknown as SerializedEditorState | null, html: "" };
-  },
+  (slug: string): Promise<ArticleDetail | null> =>
+    withDatabase(async () => {
+      const payload = await getPayload({ config });
+      const res = await payload.find({
+        collection: "insights",
+        where: { and: [published, { slug: { equals: slug } }] },
+        limit: 1,
+        pagination: false,
+        depth: 1, // the cover, images and internal links inside the body
+      });
+      const d = res.docs[0];
+      if (!d) return null;
+      return { ...toSummary(d), body: (d.body ?? null) as unknown as SerializedEditorState | null, html: "" };
+    }),
   ["insight"],
   { tags: [INSIGHTS_TAG], revalidate: 60 },
 );
