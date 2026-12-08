@@ -1,5 +1,124 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-08",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "8 December 2026",
+  "iso": "2026-12-08",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 8 Dec 2026: Swiss e-ID priority, Irish APP fraud review, Greek tax data leak",
+  "sum": "Switzerland puts e-ID trust infrastructure first for 2027, Ireland's central bank presses firms on APP fraud, and a Greek tax platform suffers ransomware.",
+  "tags": [
+   "EU Digital Identity Radar",
+   "Swiss e-ID",
+   "APP fraud Ireland",
+   "Greece ransomware",
+   "Digital Europe Program",
+   "post-quantum cryptography"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update (7 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/switzerland-makes-e-id-infrastructure-a-2027-priority"
+   },
+   {
+    "name": "Netzwoche (4 Dec 2026)",
+    "url": "https://www.netzwoche.ch/news/2026-12-04/bundesrat-legt-die-digitalen-fokusthemen-fuer-2027-fest"
+   },
+   {
+    "name": "Central Bank of Ireland (4 Dec 2026)",
+    "url": "https://www.centralbank.ie/news/article/press-release-firms-must-do-more-to-protect-customers-as-payment-fraud-continues-to-rise-4-december-2026"
+   },
+   {
+    "name": "To Vima (4 Dec 2026)",
+    "url": "https://tovima.com/society/greek-authorities-probe-new-cyberattack-on-state-systems-taxpayer-data-breach"
+   },
+   {
+    "name": "European Commission (4 Dec 2026)",
+    "url": "https://digital-strategy.ec.europa.eu/en/news/digital-europe-programme-amended-support-deployment-innovative-digital-capacities-across-eu"
+   }
+  ],
+  "body": [
+   "<p>Europe's identity and payments news in early December centered on security first. Switzerland's Federal Council named the e-ID trust infrastructure as one of four digital priorities for 2027, but will only start issuing e-IDs once the required security measures are ready. In Ireland, the Central Bank published a thematic review showing that authorized push payment (APP) fraud has become the largest share of payment fraud by value.</p>",
+   "<p>Greece faced a second incident beside the attack on its central government IT systems: a ransomware attack on my1521, a taxpayer service platform built for the tax authority AADE. In Brussels, the Commission amended the Digital Europe Program work program for a third time, adding age verification and further work on the EUDI Wallet ecosystem.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Switzerland · e-ID (4–7 Dec):</b> the Digital Switzerland 2027 focus topics are the e-ID, digital sovereignty, post-quantum cryptography and AI in education. The e-ID trust infrastructure is to be built in 2027; no issuance date has been set. ELCA Informatique supplies online identity verification for the program and a Face Deepfake Detector module for fedpol. <a href=\"https://www.biometricupdate.com/202612/switzerland-makes-e-id-infrastructure-a-2027-priority\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>; <a href=\"https://www.netzwoche.ch/news/2026-12-04/bundesrat-legt-die-digitalen-fokusthemen-fuer-2027-fest\" target=\"_blank\" rel=\"noopener\">Netzwoche</a></li><li><b>Ireland · APP fraud (4 Dec):</b> APP fraud reached 45% of total payment fraud by value (€74.8m) in 2025, up from 35% in 2024; more than 10% of the population reported being a fraud victim, against 3.9% in 2019. The Central Bank expects firms to investigate every case without waiting for a complaint and to compensate customers where their controls contributed to the loss. <a href=\"https://www.centralbank.ie/news/article/press-release-firms-must-do-more-to-protect-customers-as-payment-fraud-continues-to-rise-4-december-2026\" target=\"_blank\" rel=\"noopener\">Central Bank of Ireland</a></li><li><b>Greece · Tax data (4 Dec):</b> developer Choose says ransomware on my1521 exposed tax numbers and names of about 4,000 individuals and entities and details of about 600 employees; it refused a $1.2m ransom. A hacker claims data on over 600,000 taxpayers, which Choose disputes; AADE denies its own systems were breached. The asset-declaration platform Pothen Esches was taken offline for security work. <a href=\"https://tovima.com/society/greek-authorities-probe-new-cyberattack-on-state-systems-taxpayer-data-breach\" target=\"_blank\" rel=\"noopener\">To Vima</a></li><li><b>EU · Digital Europe Program (4 Dec):</b> Implementing Decision C(2026) 8665 amends the 2025–2027 work program with actions on cybersecurity, counter-drone capabilities and age verification, further development of the EUDI ecosystem and an open-source sovereign AI stack. No budget figures were given. <a href=\"https://digital-strategy.ec.europa.eu/en/news/digital-europe-programme-amended-support-deployment-innovative-digital-capacities-across-eu\" target=\"_blank\" rel=\"noopener\">European Commission</a></li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Switzerland is tying its e-ID launch to security readiness and a parallel move to quantum-safe cryptography, while Ireland's review shows regulators will not wait for the EU Payment Services Regulation to demand better fraud controls. Issuers and banks preparing for these expectations can look at <a href=\"#p-national-eid-trust\">National eID Trust Platform</a>, <a href=\"#p-pqc-suite\">PQC Suite</a> and <a href=\"#p-fraud-prevention\">Fraud Prevention</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/switzerland-makes-e-id-infrastructure-a-2027-priority\" target=\"_blank\" rel=\"noopener\">Biometric Update (7 Dec 2026)</a>; <a href=\"https://www.netzwoche.ch/news/2026-12-04/bundesrat-legt-die-digitalen-fokusthemen-fuer-2027-fest\" target=\"_blank\" rel=\"noopener\">Netzwoche (4 Dec 2026)</a>; <a href=\"https://www.centralbank.ie/news/article/press-release-firms-must-do-more-to-protect-customers-as-payment-fraud-continues-to-rise-4-december-2026\" target=\"_blank\" rel=\"noopener\">Central Bank of Ireland (4 Dec 2026)</a>; <a href=\"https://tovima.com/society/greek-authorities-probe-new-cyberattack-on-state-systems-taxpayer-data-breach\" target=\"_blank\" rel=\"noopener\">To Vima (4 Dec 2026)</a>; <a href=\"https://digital-strategy.ec.europa.eu/en/news/digital-europe-programme-amended-support-deployment-innovative-digital-capacities-across-eu\" target=\"_blank\" rel=\"noopener\">European Commission (4 Dec 2026)</a>.</p>"
+  ]
+ },
+ {
+  "id": "south-africa-smart-id-online-biometric-check-naturalised-permanent-residents",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "7 December 2026",
+  "iso": "2026-12-07",
+  "scene": "gov",
+  "title": "South Africa adds online selfie biometric check for Smart ID applicants who are not citizens by birth",
+  "sum": "Since 4 December, naturalized citizens and permanent residents must pass an online selfie and passport check before applying for a Smart ID card.",
+  "tags": [
+   "South Africa Smart ID",
+   "Home Affairs",
+   "biometric verification",
+   "selfie check",
+   "MyMzansi DPI",
+   "permanent residents"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update (7 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/south-africa-requires-online-biometric-checks-for-smart-id-applicants"
+   }
+  ],
+  "body": [
+   "<p>South Africa's Department of Home Affairs now requires naturalized citizens and permanent residents to pass an online biometric eligibility check before they apply for a first or replacement Smart ID card. The rule has applied since 4 December 2026 and covers applicants from both visa-exempt and visa-required countries.</p>",
+   "<p>Applicants register on a Home Affairs portal, enter their details, take a selfie on a smartphone and scan their passport. Home Affairs checks the submission against its records; once eligibility is confirmed, the applicant can apply at a participating bank branch or a Home Affairs office. Minister Leon Schreiber said these groups had waited for years for access to the Smart ID card, which Home Affairs began opening to them in 2025.</p>",
+   "<p>The change sits alongside a fast-growing service network. Home Affairs says 906 bank branches now take part in the bank partnership launched in March 2026 with four major banks, raising permanent Smart ID replacement points from 214 to 1,120, plus 217 mobile units.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Online check required from 4 December 2026 for naturalized citizens and permanent residents</li><li>Steps: portal registration, smartphone selfie, passport scan, record match</li><li>906 bank branches; 1,120 permanent replacement points (up 423%); 217 mobile units</li><li>Green ID books: production to stop by 31 March 2027, recognition to end by 31 March 2028</li><li>Part of the MyMzansi digital public infrastructure roadmap, which includes a national digital ID</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Moving a remote selfie-and-document check in front of in-person enrollment lets Home Affairs screen eligibility before an applicant reaches a branch, and shows how a national ID agency can combine remote identity proofing with a bank-based enrollment network. Related capabilities: <a href=\"#p-savis-idvs\">SAVIS IDVS</a>, <a href=\"#p-liveness-deepfake\">Liveness &amp; Deepfake Defense</a> and <a href=\"#p-enrollment-station\">Enrollment Station</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/south-africa-requires-online-biometric-checks-for-smart-id-applicants\" target=\"_blank\" rel=\"noopener\">Biometric Update (7 Dec 2026)</a>.</p>"
+  ]
+ },
+ {
+  "id": "ethiopia-fayda-all-30-banks-ekyc-sector-tokens",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "7 December 2026",
+  "iso": "2026-12-07",
+  "scene": "finance",
+  "title": "Ethiopia: all 30 banks now verify customers with Fayda digital ID, using sector tokens",
+  "sum": "Fayda passes 55.5 million registrations and 218 million authentications; banks can store a 36-digit sector token instead of the full Fayda number.",
+  "tags": [
+   "Ethiopia Fayda",
+   "eKYC",
+   "banking",
+   "tokenization",
+   "MOSIP",
+   "digital public infrastructure"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update (7 Dec 2026)",
+    "url": "https://www.biometricupdate.com/202612/ethiopias-banks-turn-to-fayda-digital-id-for-customer-verification"
+   }
+  ],
+  "body": [
+   "<p>All 30 of Ethiopia's banks are now integrated with Fayda, the national digital ID, for customer verification, according to Samina Seyfu of Faydaverse, speaking at a webinar co-hosted by the UN Economic Commission for Africa. Fayda has more than 55.5 million registrations, more than 218 million authentications, 115 integrated institutions and over 12,000 registration kits in the field.</p>",
+   "<p>Faydaverse is introducing sector-specific tokens: a bank can keep a 36-digit token generated for its sector instead of storing the customer's full Fayda number. In the eKYC flow, the customer presents a Fayda number and the bank authenticates by one-time password, fingerprint, face or time-based OTP, with both online and offline modes.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>30 of 30 banks integrated with Fayda</li><li>55.5m+ registrations, 218m+ authentications, 115 integrated institutions</li><li>36-digit sector tokens replace storage of full Fayda numbers</li><li>Authentication by OTP, fingerprint, face or TOTP, online and offline</li><li>An ITU-led task force on financing digital development reports to the UN CSTD in April 2027; second consultation on 21 January 2027</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Full bank coverage turns Fayda into the default eKYC rail in Ethiopia, and sector tokens limit how widely the national ID number is copied into private databases, a privacy-by-design pattern other foundational ID programs can reuse. Related capabilities: <a href=\"#p-mosip-integration\">MOSIP Integration</a>, <a href=\"#p-tokenization\">Tokenization</a> and <a href=\"#p-trustonboard\">TrustOnboard</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/ethiopias-banks-turn-to-fayda-digital-id-for-customer-verification\" target=\"_blank\" rel=\"noopener\">Biometric Update (7 Dec 2026)</a>.</p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-07",
   "cat": "Regulation",
   "type": "news",
