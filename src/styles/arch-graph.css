@@ -28,6 +28,8 @@
   .ag-f,.ag-m { animation: none; }
 }
 .ag,.ag-scroll { max-width: 100%; }
+.ag { display: flex; flex-direction: column; gap: 18px; margin: 0; }
+.ag figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); }
 @media print{
   .ag-scroll { box-shadow: none; }
   .ag-svg { min-width: 0px; }
