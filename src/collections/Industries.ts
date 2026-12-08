@@ -1,7 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { isAdmin, isStaff, publicRead } from "../access";
 import { auditChange, auditDelete } from "./audit";
-import { revalidateSite } from "./revalidate";
+import { revalidateSite, revalidateSiteAfterDelete } from "./revalidate";
 
 export const Industries: CollectionConfig = {
   slug: "industries",
@@ -12,7 +12,7 @@ export const Industries: CollectionConfig = {
   defaultSort: "createdAt",
   access: { read: publicRead, create: isAdmin, update: isStaff, delete: isAdmin },
   versions: { maxPerDoc: 25 },
-  hooks: { afterChange: [revalidateSite, auditChange], afterDelete: [auditDelete] },
+  hooks: { afterChange: [revalidateSite, auditChange], afterDelete: [revalidateSiteAfterDelete, auditDelete] },
   fields: [
     { name: "name", type: "text", required: true },
     { name: "slug", type: "text", required: true, unique: true, index: true },

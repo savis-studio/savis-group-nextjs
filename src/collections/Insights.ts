@@ -12,7 +12,7 @@ import { auditChange, auditDelete } from "./audit";
 import { fillSlug } from "./fill-slug";
 import { notifyDraft } from "./notify-draft";
 
-const purge = (slug?: string, context?: Record<string, unknown>) => {
+const purge = (slugs: Array<string | null | undefined>, context?: Record<string, unknown>) => {
   if (context?.disableRevalidate) return;
   try {
     revalidateTag(INSIGHTS_TAG, { expire: 0 });
@@ -20,13 +20,14 @@ const purge = (slug?: string, context?: Record<string, unknown>) => {
     revalidatePath("/");
     // The feed, the HTML site map and sitemap.xml list every article, so a new or edited one refreshes them too.
     for (const path of ["/insights/rss.xml", "/sitemap", "/sitemap.xml"]) revalidatePath(path);
-    if (slug) revalidatePath(`/insights/${slug}`);
+    // The old slug too when it changed, so the old address stops serving the article at once.
+    for (const slug of new Set(slugs)) if (slug) revalidatePath(`/insights/${slug}`);
   } catch {
     /* not inside a Next.js request (import script) */
   }
 };
-const afterChange: CollectionAfterChangeHook = ({ doc, context }) => { purge(doc.slug, context); return doc; };
-const afterDelete: CollectionAfterDeleteHook = ({ doc, context }) => { purge(doc?.slug, context); };
+const afterChange: CollectionAfterChangeHook = ({ doc, previousDoc, context }) => { purge([doc.slug, previousDoc?.slug], context); return doc; };
+const afterDelete: CollectionAfterDeleteHook = ({ doc, context }) => { purge([doc?.slug], context); };
 
 /** New articles go to the top of the list; the editor can still set an order by hand. */
 const placeFirst: CollectionBeforeChangeHook = async ({ data, operation, req }) => {
