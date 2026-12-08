@@ -1,5 +1,5 @@
 import "@/styles/services.css";
-import { FilmSection } from "@/components/home/FilmSection";
+import { FilmPoster } from "@/components/solutions/FilmPoster";
 import { Section, SectionHead } from "@/components/ui";
 import { pageFilm } from "@/lib/films-server";
 
@@ -14,7 +14,7 @@ export function PageFilm({ slug, title, text, label }: { slug: string; title: st
           <SectionHead eyebrow="Watch" title={title} />
           <p className="sv-watch__lead">{text}</p>
         </div>
-        <FilmSection src={film.src} poster={film.poster} caption={film.label} />
+        <FilmPoster src={film.src} poster={film.poster} caption={film.label} />
       </div>
     </Section>
   );

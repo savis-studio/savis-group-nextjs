@@ -1,9 +1,9 @@
+import { ProductTile } from "@/components/ui/ProductTile";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
 import { CaseCard } from "@/components/home/CaseCard";
 import { PageShell } from "@/components/page/PageShell";
-import { CaseLibrary } from "@/components/hubs/CaseLibrary";
 import { CaseArch } from "@/components/solutions/CaseArch";
 import { NextSteps } from "@/components/solutions/Blocks";
 import { Layers } from "@/components/solutions/Layers";
@@ -24,17 +24,12 @@ import { logicalToArch } from "@/lib/uc-arch";
 import { watchFilms } from "@/lib/watch";
 
 export const dynamicParams = false;
-// A solution area (national, bankca, ...) is a page of its own next to the case studies.
-const categoryOf = (id: string) => getCaseCategories().find((c) => c.id === id && getCases().some((x) => x.cat === id));
-export const generateStaticParams = () => [...getCaseCategories().filter((c) => categoryOf(c.id)), ...getCases()].map((c) => ({ id: c.id }));
+export const generateStaticParams = () => getCases().map((c) => ({ id: c.id }));
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const id = (await params).id;
-  const area = categoryOf(id);
-  if (area) return buildMetadata({ title: `${area.name} case studies`, description: (area as { lead?: string }).lead ?? area.name, path: `/customers/${id}` });
-  const c = getCaseDetail(id);
+  const c = getCaseDetail((await params).id);
   if (!c) return {};
   return buildMetadata({ title: `${c.client}: ${c.title}`, description: c.summary, path: `/customers/${c.id}` });
 }
@@ -46,9 +41,7 @@ const Tick = () => (
 );
 
 export default async function CasePage({ params }: Props) {
-  const id = (await params).id;
-  if (categoryOf(id)) return <CaseLibrary catId={id} />;
-  const c = getCaseDetail(id);
+  const c = getCaseDetail((await params).id);
   if (!c) notFound();
   const cat = getCaseCategories().find((x) => x.id === c.cat);
   const category = cat?.name ?? "";
@@ -65,7 +58,7 @@ export default async function CasePage({ params }: Props) {
       title={c.title}
       aside={<HeroCard spec={caseThumb(c as never)} />}
       lead={c.summary}
-      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/customers" }, ...(category ? [{ label: category, href: `/customers/${c.cat}` }] : [])]}
+      trail={[{ label: "Insights", href: "/insights" }, { label: "Case studies", href: "/insights#cases" }, ...(category ? [{ label: category, href: "/insights#cases" }] : [])]}
       actions={<Button href="/contact" onBand>Discuss a similar project</Button>}
       cta={false}
     >
@@ -122,13 +115,7 @@ export default async function CasePage({ params }: Props) {
         <Section tone="surface" id="products">
           <SectionHead eyebrow="Products used" title="Built with SAVIS technology" />
           <div className="sv-grid">
-            {products.map((p) => {
-              const film = filmOfProduct(p.slug);
-              const thumb = film
-                ? <span className="sv-cthumb" style={{ backgroundImage: `url(${film.poster})` }} aria-hidden="true"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg></i></span>
-                : <Thumb spec={productThumb(p)} />;
-              return <ProductCard key={p.slug} thumb={thumb} name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`} />;
-            })}
+            {products.map((p) => <ProductTile key={p.slug} p={p} />)}
           </div>
         </Section>
       )}
@@ -136,7 +123,7 @@ export default async function CasePage({ params }: Props) {
       {related.length > 0 && (
         <Section>
           <SectionHead eyebrow="Related case studies" title={`More from ${category}`}>
-            <SmartLink href="/customers" className="sv-more">All case studies →</SmartLink>
+            <SmartLink href="/insights#cases" className="sv-more">All case studies →</SmartLink>
           </SectionHead>
           <div className="sv-cols3">
             {related.map((x) => <CaseCard key={x.id} item={x} category={category} />)}

@@ -1,0 +1,45 @@
+/* Generated from the mockup: styles of the product detail extras. */
+.iv-side { width: min(100%, 460px); margin-left: auto; border-radius: 24px; overflow: hidden; background: radial-gradient(120% 95% at 75% 15%, rgb(74, 222, 155), rgb(10, 86, 64)); aspect-ratio: 16 / 11; position: relative; box-shadow: rgba(4, 12, 40, 0.35) 0px 30px 60px; }
+.iv-side .vx, .iv-side svg { width: 100%; height: 100%; display: block; }
+.iv-side em { position: absolute; left: 16px; bottom: 14px; font: 600 11px/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: rgb(255, 255, 255); background: rgba(5, 15, 50, 0.45); border: 1px solid rgba(255, 255, 255, 0.3); padding: 7px 11px; border-radius: 999px; font-style: normal; }
+.iv-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; margin-bottom: 36px; }
+.iv-kpi div { border-top: 2px solid var(--brand); padding-top: 14px; }
+.iv-kpi b { display: block; font: 700 clamp(36px,4vw,48px)/1.05 var(--display); color: var(--ink); }
+.iv-kpi span { color: var(--muted); font-size: 16px; }
+.iv-adv { display: grid; grid-template-columns: minmax(0px, 1.1fr) minmax(0px, 1fr); gap: 28px; align-items: start; }
+.iv-g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+@media (max-width: 860px) { .iv-adv { grid-template-columns: 1fr; } }
+.iv-firm { border-radius: 24px; padding: 32px; background: var(--band); color: var(--on-band); display: flex; flex-direction: column; gap: 14px; }
+.iv-firm h3 { color: rgb(255, 255, 255); font-size: 28px; }
+.iv-firm p { margin: 0px; color: var(--on-band-muted); }
+.iv-firm .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.iv-firm .chips span { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); color: rgb(255, 255, 255); }
+.iv-firm a.ext { color: rgb(196, 243, 255); font-weight: 600; margin-top: auto; }
+.iv-dir { list-style: none; margin: 0px; padding: 0px; display: grid; gap: 12px; counter-reset: d 0; }
+.iv-dir li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--raised); counter-increment: d 1; }
+.iv-dir li::before { content: counter(d, decimal-leading-zero); grid-row: span 2; font: 700 16px var(--display); color: var(--brand); }
+.iv-dir b { color: var(--ink); }
+.iv-dir span { color: var(--muted); font-size: 16px; }
+.iv-legal { font-size: 14px; color: var(--muted); margin-top: 28px; max-width: 900px; }
+.sp-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.iv-adv { border-radius: 24px; overflow: hidden; background: rgb(255, 255, 255); border: 1px solid rgb(227, 232, 242); box-shadow: rgba(12, 40, 110, 0.08) 0px 18px 44px; display: grid !important; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.15fr) !important; gap: 0px !important; align-items: stretch !important; }
+.iv-adv > .iv-firm { display: flex; flex-direction: column; justify-content: center; border-radius: 0px !important; margin: 0px !important; height: auto !important; padding: clamp(28px, 3.2vw, 48px) !important; }
+.iv-adv > .grid { flex-direction: column; display: flex !important; gap: 0px !important; margin: 0px !important; }
+.iv-adv > .grid > .sv-card { flex: 1 1 0%; grid-template-columns: 132px minmax(0px, 1fr); grid-template-rows: auto auto 1fr; column-gap: 22px; align-items: start; background: rgb(255, 255, 255); display: grid !important; padding: 22px 26px 22px 22px !important; border-width: 0px 0px 1px !important; border-style: none none solid !important; border-color: currentcolor currentcolor rgb(230, 234, 242) !important; border-image: none !important; border-radius: 0px !important; box-shadow: none !important; transform: none !important; }
+.iv-adv > .grid > .sv-card:last-child { border-bottom: 0px !important; }
+.iv-adv > .grid > .sv-card .vxc-ban { grid-area: 1 / 1 / span 3; min-height: 104px; max-height: none; position: relative; margin: 0px !important; width: 132px !important; height: 100% !important; border-radius: 14px !important; }
+.iv-adv > .grid > .sv-card .vxc-ban .vx { position: absolute; inset: 0px; }
+.iv-adv > .grid > .sv-card .vxc-tag { display: none; }
+.iv-adv > .grid > .sv-card > h3 { grid-column: 2; margin: 2px 0px 6px !important; font-size: 18px !important; }
+.iv-adv > .grid > .sv-card > p { grid-column: 2; margin: 0px; font-size: 14px; line-height: 1.55; }
+.iv-adv > .grid > .sv-card > a { grid-column: 2; margin-top: 8px; align-self: start; }
+.iv-adv > .iv-firm .ext { margin-top: 20px !important; align-self: flex-start; }
+.iv-adv > .iv-firm .chips { margin-top: 4px; }
+@media (max-width: 900px) { .iv-adv { grid-template-columns: 1fr !important; } }
+@media (max-width: 560px) { .iv-adv > .grid > .sv-card { grid-template-columns: 84px minmax(0px, 1fr); column-gap: 14px; padding: 18px !important; } }
+@media (max-width: 560px) { .iv-adv > .grid > .sv-card .vxc-ban { min-height: 84px; width: 84px !important; height: 84px !important; } }
+.iv-band { background: linear-gradient(135deg, #0A3BB0 0%, #0D4FE0 60%, #1257EA 100%); color: #fff; padding-block: 88px; }
+.iv-band .sv-sec-head h2 { color: #fff; }
+.iv-band .sv-eyebrow { color: #C4F3FF; }
+.iv-band p { color: #E8EFFF; }
+.iv-band .sv-btn--ghost { border: 1px solid rgba(255, 255, 255, 0.75); background: transparent; color: #fff; }

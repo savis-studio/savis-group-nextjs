@@ -43,7 +43,7 @@
 .uc-th-big{aspect-ratio:16/8}
 .vxc-ban{position:relative;display:block;aspect-ratio:16/8.5;max-height:230px;width:auto;overflow:hidden;border-radius:14px 14px 0 0;margin:calc(-1*var(--vxc-pt,24px)) calc(-1*var(--vxc-pr,24px)) 18px calc(-1*var(--vxc-pl,24px))}
 .vxc-ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.18));pointer-events:none}
-.vxc-ban .vxc-tag{position:absolute;left:12px;bottom:10px;z-index:2;font:600 11px/1 var(--body,inherit);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(5,15,50,.45);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.vxc-ban .vxc-tag{position:absolute;left:12px;bottom:10px;z-index:2;font:600 12px/1 var(--font-body,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(5,15,50,.45);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;backdrop-filter:blur(4px)}
 .vxc{overflow:hidden}
 .vxc:hover .vxc-ban .vx svg{transform:scale(1.04)}.vxc-ban .vx svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .vxc.clamp p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

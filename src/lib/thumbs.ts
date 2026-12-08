@@ -95,3 +95,54 @@ export function industryThumb(name: string, index: number): { icon: string; tag:
 
 /** Illustration for each solution pillar. */
 export const PILLAR_ICON: Record<string, string> = { identity: "face", cyber: "shield", gov: "gov", finance: "root", ai: "chip" };
+
+/** Art, colour and tag the mockup gives a card that has no picture (`pick` and `vxCards`), chosen from its heading and then its text. */
+const CARD_ART: Array<[RegExp, string, string, string]> = [
+  [/quantum|\bpqc\b|post-quantum|crypto.?agil/i, "chip", "magenta", "Quantum-safe"],
+  [/\bai\b|artificial intelligence|machine learning|\bnlp\b|vision|inference|semiconductor|deepfake/i, "ai", "violet", "AI"],
+  [/\biot\b|edge|sensor|gateway box|receiver/i, "iot", "emerald", "IoT"],
+  [/wallet/i, "wallet", "cyan", "Digital wallet"],
+  [/sign|seal|contract|qtsa|timestamp|paperless/i, "sign", "blue", "Signing"],
+  [/\bpki\b|root ca|certificate authorit|\bca\b|hsm|key manag/i, "root", "indigo", "PKI"],
+  [/regulat|\blaw\b|decree|circular|policy|directive|bill\b|compliance|audit|readiness|certif|\biso\b|webtrust|integrity|ethic|anti-corruption/i, "law", "amber", "Compliance"],
+  [/identity|\beid\b|vneid|\bkyc\b|onboard|biometric|face|liveness|passkey|fido|authenticat|login/i, "face", "blue", "Identity"],
+  [/payment|bank|fapi|\bcard\b|open finance|open banking|fintech|3-d secure|transaction|insur/i, "card", "teal", "Finance"],
+  [/government|ministr|commune|province|city|public service|citizen|one-stop|e-gov/i, "gov", "indigo", "Government"],
+  [/attack|fraud|cyber|\bsoc\b|zero trust|threat|breach|security|protect/i, "shield", "cyan", "Security"],
+  [/transport|mobility|automotive|vehicle|logistic|transit|car\b/i, "bus", "emerald", "Mobility"],
+  [/award|event|press|partnership|anniversar|turns \d|announce|launch/i, "mega", "coral", "News"],
+  [/learn|grow|training|career path|mentor|develop/i, "growth", "emerald", "Growth"],
+  [/recognition|award|honour|prize/i, "award", "amber", "Recognition"],
+  [/well-being|wellbeing|health care|care day|benefit/i, "heart", "coral", "Well-being"],
+  [/people|team|culture|career|learn|benefit|grow|hiring|join|s-ers|well-being|wellbeing|family|together|recognition|award/i, "people", "coral", "People"],
+  [/health|hospital|patient|education|universit|school|student/i, "gov", "emerald", "Public services"],
+  [/data|archive|document|\bocr\b|analytic|media|broadcast|report/i, "news", "violet", "Data"],
+  [/europe|\beu\b|global|cross-border|international|country|asia|pacific|africa|americas|middle east/i, "border", "cyan", "Global"],
+  [/environment|planet|carbon|energy|utilit|sustainab|climate/i, "bulb", "emerald", "Sustainability"],
+];
+const CARD_ALT: Record<string, string[]> = { face: ["face", "id"], card: ["card", "api", "bank"], shield: ["shield", "key"], law: ["law", "law"], gov: ["gov", "gov"] };
+const CARD_PAL = ["blue", "teal", "violet", "coral", "indigo", "amber", "cyan", "emerald", "magenta"];
+export const hashSeed = (x: string) => { let h = 7; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+export interface CardArt { art: string; pal: string; tag: string }
+
+/** Cards of one row: the same colour never repeats on neighbours, as the mockup does. `index` is the card's place on the page. */
+export function pickCardArt(heading: string, text: string, index: number, prev?: CardArt): CardArt {
+  const seed = hashSeed(heading + index);
+  const hit = CARD_ART.find((r) => r[0].test(heading)) ?? CARD_ART.find((r) => r[0].test(text));
+  const alt = hit && CARD_ALT[hit[1]];
+  let k: CardArt = hit
+    ? { art: alt ? alt[seed % alt.length] : hit[1], pal: hit[2], tag: hit[3] }
+    : { art: ["bulb", "news", "border", "mega"][seed % 4], pal: CARD_PAL[seed % CARD_PAL.length], tag: "" };
+  if (prev && prev.pal === k.pal && prev.art === k.art) { const a = CARD_ALT[k.art] ?? [k.art]; k = { ...k, art: a[(seed + 1) % a.length] }; }
+  if (prev && prev.pal === k.pal) k = { ...k, pal: CARD_PAL[(CARD_PAL.indexOf(k.pal) + 1 + (seed % 3)) % CARD_PAL.length] };
+  return k;
+}
+
+/** The banner the mockup drew for the i-th card of a section of a product page (art, seed, colour, tag), harvested from its rendering. */
+import productCards from "@/data/mockup/product-cards.json";
+export interface CardBanner { art: string; seed: number; pal: string; tag: string }
+export function productCardBanner(slug: string, section: string, i: number, heading?: string): CardBanner | undefined {
+  const rows = (productCards as unknown as Record<string, Array<[string, string, string, number, string, string]>>)[slug]?.filter((r) => r[0] === section);
+  const r = heading ? rows?.find((x) => x[1] === heading) : rows?.[i];
+  return r && { art: r[2], seed: r[3], pal: r[4], tag: r[5] };
+}

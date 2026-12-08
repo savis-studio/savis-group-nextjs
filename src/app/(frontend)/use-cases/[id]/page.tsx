@@ -1,4 +1,5 @@
 import { UseCaseLibrary, pillarShort } from "@/components/hubs/UseCaseLibrary";
+import { ProductTile } from "@/components/ui/ProductTile";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
 import { UxDemo } from "@/components/solutions/UxDemo";
 import { ZoneGraph } from "@/components/solutions/ZoneGraph";
@@ -122,7 +123,7 @@ export default async function UseCasePage({ params }: Props) {
         <SectionHead eyebrow="Products" title="SAVIS products in this use case" />
         <div className="sv-grid">
           {products.map((p) => (
-            <ProductCard key={p.slug} thumb={<Thumb spec={productThumb(p)} />} name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`} />
+            <ProductTile key={p.slug} p={p} />
           ))}
         </div>
       </Section>

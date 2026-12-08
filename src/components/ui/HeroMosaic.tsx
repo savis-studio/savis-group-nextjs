@@ -2,12 +2,12 @@ import { Thumb } from "./Thumb";
 import type { ThumbSpec } from "@/lib/thumbs";
 
 /** Four illustrated cards beside a hero title, as in the mockup. Decorative: the page lists the same items below. */
-export function HeroMosaic({ items, bare }: { bare?: boolean; items: Array<{ key?: string; spec: ThumbSpec; title: string; note?: string }> }) {
+export function HeroMosaic({ items, bare, wide }: { bare?: boolean; wide?: boolean; items: Array<{ key?: string; spec: ThumbSpec; title: string; note?: string }> }) {
   return (
-    <div className="sv-mosaic" aria-hidden="true">
+    <div className={wide ? "sv-mosaic sv-mosaic--uc" : "sv-mosaic"} aria-hidden="true">
       {items.slice(0, 4).map((it) => (
         <div key={it.key ?? it.title} className="sv-mosaic__c">
-          <Thumb spec={bare ? { ...it.spec, left: undefined } : it.spec} />
+          <Thumb spec={bare && !wide ? { ...it.spec, left: undefined } : it.spec} />
           {!bare && <b>{it.title}</b>}
           {!bare && it.note && <span>{it.note}</span>}
         </div>

@@ -9,7 +9,7 @@ import { hashToPath } from "./routes";
 /** Typed access to the mockup data. Phase 1 reads JSON files; later this can move to the CMS without changing callers. */
 
 export interface Pillar { id: string; n: string; name: string; vi: string; slug: string; pitch: string; tags: string[] }
-export interface CaseStudy { id: string; cat: string; featured?: boolean; client: string; country: string; title: string; summary: string }
+export interface CaseStudy { id: string; cat: string; featured?: boolean; client: string; country: string; title: string; summary: string; year?: string | number | null }
 export interface CaseCategory { id: string; name: string }
 /** A cover photo from the CMS: `src` is the card-sized copy, `full` the original. */
 export interface Cover { src: string; full: string; alt: string; width?: number; height?: number }
@@ -29,7 +29,6 @@ export const getCases = (): CaseStudy[] => cases.items as CaseStudy[];
 export const getCase = (id: string) => getCases().find((c) => c.id === id);
 
 export const getNews = (): NewsItem[] => news as NewsItem[];
-export const getNewsItem = (id: string) => getNews().find((n) => n.id === id);
 
 export const getStandards = (): string[] => audience.standards;
 
@@ -167,11 +166,23 @@ export const getDetailSlugs = (): string[] => Object.keys(productDetails);
 export const getProductArch = (slug: string): Arch | undefined =>
   getProductDetail(slug)?.arch ?? ((company.pxa as unknown as Record<string, Arch>)[slug]);
 
-export const roleTags = (p: Pick<Product, "role" | "isNew">): string[] => [
-  "SAVIS",
-  ...(p.role === "SY" ? ["CORE TECHNOLOGY"] : p.role === "SP" ? ["PARTNER · VERIFY"] : []),
-  ...(p.isNew ? ["New"] : []),
-];
+/** Flags the mockup keeps on each product in its group lists (isnew, service, rnd, also, compliance, roadmap). */
+const PRODUCT_FLAGS: Record<string, Record<string, unknown>> = Object.fromEntries(
+  (groups as unknown as Array<{ items: unknown[] }>).flatMap((g) => g.items.flatMap((it) => (Array.isArray(it) && it[4] ? [[it[1] as string, it[4] as Record<string, unknown>]] : []))),
+);
+export const productFlags = (slug: string): Record<string, unknown> => PRODUCT_FLAGS[slug] ?? {};
+
+/** Role tags of a product card: SAVIS, CORE TECHNOLOGY or PARTNER TECHNOLOGY, then New, Service, R&D. */
+export const roleTags = (p: Pick<Product, "role" | "isNew"> & { slug?: string }): string[] => {
+  const f = p.slug ? productFlags(p.slug) : {};
+  return [
+    "SAVIS",
+    ...(p.role === "SY" ? ["CORE TECHNOLOGY"] : p.role === "SP" ? ["PARTNER TECHNOLOGY"] : []),
+    ...(p.isNew ? ["New"] : []),
+    ...(f.service ? ["Service"] : []),
+    ...(f.rnd ? ["R&D"] : []),
+  ];
+};
 
 export const getGroups = (): Group[] => groups as unknown as Group[];
 export const getGroup = (slug: string) => getGroups().find((g) => g.slug === slug);
@@ -238,14 +249,12 @@ export interface CaseDetail extends CaseStudy {
   year: number | null;
 }
 export const getCaseDetail = (id: string) => (cases.items as unknown as CaseDetail[]).find((c) => c.id === id);
-export const getCaseCategory = (id: string) => (cases.categories as Array<CaseCategory & { lead: string }>).find((c) => c.id === id);
 export const getClientGroups = () => cases.clientGroups as Array<[string, string[]]>;
 /** The use case a case study is shown with (journey and architecture), from the mockup's CASE_UC map. */
 export const getCaseUseCase = (id: string) => {
   const uc = (cases as unknown as { useCaseLinks?: Record<string, string> }).useCaseLinks?.[id];
   return uc ? getUseCase(uc) : undefined;
 };
-export const useCasesOfCase = (id: string) => getUseCases().filter((u) => u.cases.includes(id));
 
 export interface NewsDetail extends NewsItem { tags: string[]; sources: Array<{ name: string; url: string }>; body: string[] }
 export const getNewsDetail = (id: string): NewsDetail | undefined => {

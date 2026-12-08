@@ -139,3 +139,21 @@
 .sv-media h2{margin:8px 0 6px;font:700 clamp(24px,2vw,28px)/1.2 var(--font-display);color:var(--ink)}
 .sv-media p{margin:0;color:var(--muted)}
 .sv-media__actions{display:flex;flex-wrap:wrap;gap:12px}
+/* Case studies: the filter sits in its own white band under the tabs */
+.sv-listing__band{background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px}
+.sv-listing__band .sv-wrap{padding-block:10px}
+.sv-listing__band .sv-filter{margin:4px 0 8px}
+.sv-listing__body{padding-top:56px}
+.sv-listing__body .sv-listing__count{margin-bottom:1px}
+/* The closing "next step" band of the Insights family (sp-cta in the mockup) */
+.sv-insights .sv-nextsteps{padding-block:44px;background:linear-gradient(140deg,#0B2A75,#0D4FE0);color:#fff}
+.sv-insights .sv-nextsteps .sv-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px;align-items:center}
+.sv-insights .sv-nextsteps h2{margin:6px 0 8px;color:#fff}
+.sv-insights .sv-nextsteps p{margin:0;color:#DCE7FF}
+.sv-insights .sv-nextsteps .sv-eyebrow{color:#9FE8FF}
+.sv-insights .sv-nextsteps__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sv-insights .sv-nextsteps__grid a{display:flex;flex-direction:column;gap:3px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff}
+.sv-insights .sv-nextsteps__grid a:hover{background:rgba(255,255,255,.18)}
+.sv-insights .sv-nextsteps__grid b{font-size:16px;color:#fff}
+.sv-insights .sv-nextsteps__grid span{font-size:13px;color:#CFE0FF}
+@media (max-width:980px){.sv-insights .sv-nextsteps .sv-wrap{grid-template-columns:1fr}}

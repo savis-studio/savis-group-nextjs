@@ -1,3 +1,4 @@
+import { ProductTile } from "@/components/ui/ProductTile";
 import type { Metadata } from "next";
 import { WatchStrip } from "@/components/solutions/WatchStrip";
 import { industryProductKeys, watchFilms } from "@/lib/watch";
@@ -100,20 +101,9 @@ export default async function IndustryPage({ params }: Props) {
       )}
 
       <Section id="products">
-        <SectionHead eyebrow="Recommended" title={`Products for ${short}`} />
+        <SectionHead eyebrow="Recommended" title={`Products for ${short}`} size={30} />
         <div className="sv-grid5">
-          {products.map((p) => {
-            const film = filmOfProduct(p.slug);
-            return (
-              <ProductCard
-                key={p.slug}
-                thumb={film
-                  ? <span className="sv-prodposter" style={{ backgroundImage: `url(${film.poster})` }} aria-hidden="true"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg></i></span>
-                  : <Thumb spec={productThumb(p)} />}
-                name={p.name} description={p.desc} tags={roleTags(p)} href={`/products/${p.slug}`}
-              />
-            );
-          })}
+          {products.map((p) => <ProductTile key={p.slug} p={p} />)}
         </div>
       </Section>
 
@@ -122,7 +112,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {pillars.length > 0 && (
         <Section tone={ind.id === "bfsi" ? "surface" : undefined} id="pillars">
-          <SectionHead eyebrow="Pillars" title="Relevant solution pillars" />
+          <SectionHead eyebrow="Pillars" title="Relevant solution pillars" size={28} />
           <div className="sv-hfg sv-hfg--fit" style={{ "--n": Math.min(pillars.length, 3) } as React.CSSProperties}>
             {pillars.map((p) => <PillarCard key={p.id} art={<Thumb spec={{ cls: p.id, icon: PILLAR_ICON[p.id] ?? "shield", lbl: `~ind-${ind.id}-${p.id}` }} />} number={p.n} title={p.name} href={`/solutions/${p.id}`} />)}
           </div>
@@ -131,7 +121,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {ucs.length > 0 && (
         <Section tone="surface" id="use-cases">
-          <SectionHead eyebrow="Use cases" title="Typical use cases"><Button href="/use-cases" variant="ghost">All use cases →</Button></SectionHead>
+          <SectionHead eyebrow="Use cases" title="Typical use cases" size={28}><Button href="/use-cases" variant="ghost">All use cases →</Button></SectionHead>
           <div className="sv-hfg sv-hfg--fit" style={{ "--n": Math.min(ucs.length, 4) } as React.CSSProperties}>
             {ucs.map((u) => {
               const up = pillarById(u.pillar);
@@ -152,7 +142,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {cases.length > 0 && (
         <Section id="customers">
-          <SectionHead eyebrow="Case studies" title={`Proven in ${short.split(" &")[0]}`}><Button href="/customers" variant="ghost">All case studies →</Button></SectionHead>
+          <SectionHead eyebrow="Case studies" title={`Proven in ${short.split(" &")[0]}`} size={28}><Button href="/customers" variant="ghost">All case studies →</Button></SectionHead>
           <div className="sv-cols3">
             {cases.map((c) => <CaseCard key={c.id} item={c} category={categories.get(c.cat) ?? ""} />)}
           </div>
