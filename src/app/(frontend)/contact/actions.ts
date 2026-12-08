@@ -36,6 +36,13 @@ const limited = rateLimiter();
 
 const text = (f: FormData, k: string, max: number) => String(f.get(k) ?? "").trim().slice(0, max);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** A path on this site: a single leading slash ("//host" is another site), no scheme, backslash or query. */
+const SITE_PATH = /^\/(?!\/)[\w\-./]*$/;
+/** Where the form was sent from. Anything but a same-site path is dropped, so HubSpot never gets another site as the page. */
+const sourcePathOf = (f: FormData) => {
+  const p = text(f, "sourcePath", 200);
+  return SITE_PATH.test(p) ? p : "";
+};
 
 export async function submitInquiry(_prev: ContactState, form: FormData): Promise<ContactState> {
   // Honeypot: real visitors never fill this hidden field. Pretend success so bots learn nothing.
@@ -81,7 +88,7 @@ export async function submitInquiry(_prev: ContactState, form: FormData): Promis
       pillar: values.pillar,
       services: values.services.join(", "),
       timeline: values.timeline,
-      sourcePath: text(form, "sourcePath", 200),
+      sourcePath: sourcePathOf(form),
     };
     const saved = await payload.create({
       collection: "inquiries",
