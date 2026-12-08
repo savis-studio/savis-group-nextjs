@@ -21,7 +21,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = await getReport((await params).slug);
-  if (!r) return {};
+  if (!r) return { title: "Page not found" };
   return buildMetadata({ title: r.title, description: r.subtitle.length < 50 ? r.lead : r.subtitle, path: reportPath(r.slug) });
 }
 

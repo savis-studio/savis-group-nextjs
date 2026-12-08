@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   },
   turbopack: { root: path.resolve(__dirname) },
   poweredByHeader: false,
+  // Branded 404 for unmatched URLs (src/app/global-not-found.tsx): the app has two root layouts, so no root not-found.
+  experimental: { globalNotFound: true },
   // One URL per page: no trailing slash.
   trailingSlash: false,
   async redirects() {

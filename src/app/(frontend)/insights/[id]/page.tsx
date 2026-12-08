@@ -30,7 +30,8 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = await getArticle((await params).id);
-  if (!n) return {};
+  // The not-found page's title, also after hydration (an empty object would leave the site default there).
+  if (!n) return { title: "Page not found" };
   return buildMetadata({ title: n.title, description: n.sum, path: `/insights/${n.id}`, type: "article", published: n.iso, image: n.cover && { url: n.cover.full, alt: n.cover.alt } });
 }
 

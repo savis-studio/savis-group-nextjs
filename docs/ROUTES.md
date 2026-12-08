@@ -38,7 +38,7 @@ Source of truth for Phase 1–6. Data lives in `src/data/mockup/*.json`, extract
 | Mockup | Next.js route | Records |
 |---|---|---|
 | `#p-<slug>` | `/products/[slug]` | 114 (12 have rich `detail`) |
-| `#ds-<slug>` | `/products/[slug]/datasheet` | 12 |
+| `#ds-<slug>` | `/products/[slug]/datasheet` | 105 (products with a detail record) |
 | `#ind-<id>` | `/industries/[id]` | 13 |
 | `#uc-<id>` | `/use-cases/[id]` | 43 |
 | `#case-<id>` | `/customers/[id]` | 32 |
@@ -56,7 +56,7 @@ Old product aliases from `route()`:
 | `p-media-superapp` | `/products/cms-ai-hub` |
 | `p-digital-id-mobile` | `/products/national-eid-trust` |
 | `ds-smart-ekyc` | `/products/trustonboard/datasheet` |
-| `ds-digital-id-mobile` | `/products/national-eid-trust/datasheet` |
+| `ds-digital-id-mobile` | `/products/national-eid-trust` (it has no datasheet) |
 
 Hash URLs are never seen by the server, so no redirect is needed for them. The product renames are implemented in `src/data/redirects.ts`
 (Next answers `308`, a permanent redirect that search engines treat like a 301). Add a line there whenever a slug changes.

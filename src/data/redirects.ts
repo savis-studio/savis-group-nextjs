@@ -9,5 +9,6 @@ export const REDIRECTS: Array<{ from: string; to: string }> = [
   { from: "/products/media-superapp", to: "/products/cms-ai-hub" },
   { from: "/products/digital-id-mobile", to: "/products/national-eid-trust" },
   { from: "/products/smart-ekyc/datasheet", to: "/products/trustonboard/datasheet" },
-  { from: "/products/digital-id-mobile/datasheet", to: "/products/national-eid-trust/datasheet" },
+  // National eID Trust has no datasheet: the old datasheet goes to the product page.
+  { from: "/products/digital-id-mobile/datasheet", to: "/products/national-eid-trust" },
 ];
