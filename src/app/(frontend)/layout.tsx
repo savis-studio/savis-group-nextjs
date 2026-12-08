@@ -97,7 +97,7 @@ function stories(items: ArticleDetail[]): MenuStory[] {
   });
 }
 
-/** What the Insights menu lists first (News and Press Releases together) and under each category when it is pointed at. */
+/** What the Insights menu lists first (the newest of all categories) and under each category when it is pointed at. */
 function latestInsights(all: ArticleDetail[]): MenuLatest {
   const group = (id: string) => all.filter(INSIGHT_GROUPS.find((g) => g.id === id)!.pick).sort(newestFirst);
   // Case studies written in the CMS come first, then the bundled ones.
@@ -109,7 +109,8 @@ function latestInsights(all: ArticleDetail[]): MenuLatest {
     }),
   ].slice(0, 2);
   return {
-    latest: stories([...group("news"), ...group("press")].sort(newestFirst)),
+    // Opening the menu lists the newest articles of any category, case studies written in the CMS included.
+    latest: stories([...INSIGHT_GROUPS.flatMap((g) => all.filter(g.pick)), ...cmsCases(all)].sort(newestFirst)),
     news: stories(group("news")),
     press: stories(group("press")),
     regulation: stories(group("regulation")),
