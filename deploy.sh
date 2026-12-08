@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
-# Deploys one image tag on the VPS: back up, pull, migrate, (import articles), restart.
-# Usage:   ./deploy.sh <git-sha> [--import-articles]   (the 7-character tag GitHub Actions pushed to GHCR)
-#          UPDATE=press ./deploy.sh <git-sha> --import-articles   also overwrites those articles (see DEPLOY.md)
-# Rollback: ./deploy.sh "$(cat .deploy-previous)"   (code only; see DEPLOY.md if a migration must be undone)
+# Deploys one image tag on the VPS: back up, pull, migrate, import new articles, restart, warm up.
+# Usage:   ./deploy.sh <git-sha>                  (the 7-character tag GitHub Actions pushed to GHCR)
+#          ./deploy.sh <git-sha> --skip-import    does not import the bundled articles
+#          UPDATE=press ./deploy.sh <git-sha>     also overwrites those articles (see DEPLOY.md)
+# Rollback: ./deploy.sh "$(cat .deploy-previous)" --skip-import   (code only; see DEPLOY.md if a migration must be undone)
 set -euo pipefail
 cd "$(dirname "$0")"
 
-USAGE="usage: ./deploy.sh <git-sha> [--import-articles]"
+USAGE="usage: ./deploy.sh <git-sha> [--skip-import]"
 TAG="${1:?$USAGE}"
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "Invalid tag: $TAG" >&2; exit 1; }
-IMPORT=0
-if (( $# == 2 )) && [[ "$2" == "--import-articles" ]]; then
+# The article import only creates bundled articles that the CMS does not have yet, so it runs on every deploy.
+# --import-articles is still accepted (it was the opt-in before).
+IMPORT=1
+if (( $# == 2 )) && [[ "$2" == "--skip-import" ]]; then
+  IMPORT=0
+elif (( $# == 2 )) && [[ "$2" == "--import-articles" ]]; then
   IMPORT=1
 elif (( $# > 1 )); then
   echo "$USAGE" >&2
@@ -70,15 +75,51 @@ fi
 # 4. Start the new version.
 docker compose up -d app cloudflared
 if ! wait_healthy app 120; then
-  echo "The new version is not healthy. Roll back with: ./deploy.sh ${CURRENT:-<previous-tag>}" >&2
+  echo "The new version is not healthy (/healthz: can it read the database?). Roll back with: ./deploy.sh ${CURRENT:-<previous-tag>} --skip-import" >&2
   exit 1
 fi
 
-# 5. Record what runs now and what to roll back to.
+# 5. Warm up. The image was built without a database, so every prerendered page holds bundled data until its first
+# refresh. Request the pages most visitors and crawlers see (the menus come with any page) twice: the first request
+# starts the refresh, the second checks it. Then touch each article in sitemap.xml once. A failure here only warns.
+echo "Warming up..."
+if ! docker compose exec -T app node --input-type=module - <<'JS'
+const base = "http://127.0.0.1:3000";
+const key = ["/", "/insights", "/search-index", "/sitemap.xml", "/sitemap", "/resources", "/customers", "/insights/rss.xml"];
+const hit = async (p) => {
+  try {
+    const r = await fetch(base + p, { redirect: "manual", signal: AbortSignal.timeout(30000) });
+    await r.arrayBuffer();
+    return r.status;
+  } catch {
+    return 0;
+  }
+};
+for (const p of key) await hit(p);
+await new Promise((r) => setTimeout(r, 5000));
+const failed = [];
+for (const p of key) {
+  const status = await hit(p);
+  if (status === 0 || status >= 500) failed.push(`${p} (${status || "no answer"})`);
+}
+const xml = await fetch(base + "/sitemap.xml").then((r) => r.text()).catch(() => "");
+const articles = [...xml.matchAll(/<loc>[^<]*?(\/insights\/[^<]+)<\/loc>/g)].map((m) => m[1]);
+for (const p of articles) await hit(p);
+console.log(`Warmed ${key.length} pages twice and ${articles.length} articles once.`);
+if (failed.length) {
+  console.error(`Failed: ${failed.join(", ")}`);
+  process.exit(1);
+}
+JS
+then
+  echo "The warm-up reported errors. Check the site and: docker compose logs app --tail=100" >&2
+fi
+
+# 6. Record what runs now and what to roll back to.
 [[ -n "$CURRENT" && "$CURRENT" != "$TAG" ]] && echo "$CURRENT" > .deploy-previous
 echo "$TAG" > .deploy-current
 
-# 6. Housekeeping: keep the last 14 backups, drop dangling images.
+# 7. Housekeeping: keep the last 14 backups, drop dangling images.
 ls -1t backups/*.dump 2>/dev/null | tail -n +15 | xargs -r rm --
 docker image prune -f >/dev/null
 
