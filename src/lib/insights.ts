@@ -3,6 +3,7 @@ import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import { INSIGHTS_TAG } from "./cache-tags";
+import { fallBackOrThrow, isBuilding } from "./cms-fallback";
 import { categoryLabel, fileArticle } from "./insight-categories";
 import { articleHtml, getNews as bundledNews, getNewsDetail as bundledDetail, type Cover, type NewsItem } from "./content";
 
@@ -76,15 +77,16 @@ const bundled = (): ArticleDetail[] =>
 
 /**
  * All articles. While `next build` runs there is no database, so the bundled mockup data is used; the first refresh
- * after deploy brings in the CMS content. Falls back to the bundled data when the CMS is empty or unreachable.
+ * after deploy brings in the CMS content. Falls back to the bundled data when the CMS holds no article. When the
+ * database cannot be read, a production server throws so the last good page stays (see cms-fallback.ts).
  */
 export async function getArticles(): Promise<ArticleDetail[]> {
-  if (process.env.NEXT_PHASE === "phase-production-build") return bundled();
+  if (isBuilding()) return bundled();
   try {
     const all = await readAll();
     if (all) return all;
   } catch (err) {
-    console.warn("CMS unavailable, using bundled articles:", err instanceof Error ? err.message : err);
+    fallBackOrThrow(err, "bundled articles");
   }
   return bundled();
 }

@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import { industries as fallbackIndustries, pillars as fallbackPillars } from "@/components/layout/catalog";
 import type { CatalogPillar } from "@/components/layout/catalog";
 import { CATALOG_TAG } from "./cache-tags";
+import { fallBackOrThrow, isBuilding } from "./cms-fallback";
 
 export interface Catalog {
   pillars: CatalogPillar[];
@@ -35,15 +36,18 @@ const readCatalog = unstable_cache(
   { tags: [CATALOG_TAG], revalidate: 60 },
 );
 
-/** Pillars and industries for the header and footer. Falls back to the bundled catalogue when the CMS is empty or unreachable. */
+/**
+ * Pillars and industries for the header and footer. Falls back to the bundled catalogue when the CMS is empty. When the
+ * database cannot be read, a production server throws so the last good page stays (see cms-fallback.ts).
+ */
 export async function getCatalog(): Promise<Catalog> {
   // No database while `next build` prerenders pages (and in the Docker build): use the bundled catalogue.
-  if (process.env.NEXT_PHASE === "phase-production-build") return { pillars: fallbackPillars, industries: fallbackIndustries };
+  if (isBuilding()) return { pillars: fallbackPillars, industries: fallbackIndustries };
   try {
     const catalog = await readCatalog();
     if (catalog) return catalog;
   } catch (err) {
-    console.warn("CMS unavailable, using bundled catalog:", err instanceof Error ? err.message : err);
+    fallBackOrThrow(err, "bundled catalog");
   }
   return { pillars: fallbackPillars, industries: fallbackIndustries };
 }

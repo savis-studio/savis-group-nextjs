@@ -5,6 +5,7 @@ import useCases from "@/data/mockup/use-cases.json";
 import { getCases, getPillars } from "./content";
 import { getArticles } from "./insights";
 import { INSIGHTS_TAG, REPORTS_TAG } from "./cache-tags";
+import { isBuilding } from "./cms-fallback";
 import { getReports, reportPath } from "./reports";
 import { clip } from "./seo";
 import type { SearchEntry } from "./search";
@@ -40,7 +41,10 @@ const PAGES: Array<[title: string, path: string, summary: string, extra?: string
 
 const KIND: Record<string, string> = { insight: "Insight", news: "News", press: "Press", regulation: "Regulation", "case-study": "Case study", bulletin: "Bulletin" };
 
-/** Builds the whole index from bundled data and the CMS. Kept small: no article bodies. */
+/**
+ * Builds the whole index from bundled data and the CMS. Kept small: no article bodies. In production the CMS readers
+ * throw when the database cannot be read, so `unstable_cache` never keeps a fallback index.
+ */
 async function build(): Promise<SearchEntry[]> {
   const out: SearchEntry[] = PAGES.map(([t, u, s, x]) => ({ t, u, k: "Page", s, x }));
   for (const p of getPillars()) out.push({ t: p.name, u: `/solutions/${p.id}`, k: "Solution", s: clip(p.pitch, 140), x: [p.vi, ...p.tags].join(" ") });
@@ -58,5 +62,4 @@ async function build(): Promise<SearchEntry[]> {
 const cached = unstable_cache(build, ["search-index"], { tags: [INSIGHTS_TAG, REPORTS_TAG], revalidate: 3600 });
 
 /** The search index. While `next build` runs there is no database, so it is built uncached from the bundled data. */
-export const getSearchIndex = (): Promise<SearchEntry[]> =>
-  process.env.NEXT_PHASE === "phase-production-build" ? build() : cached();
+export const getSearchIndex = (): Promise<SearchEntry[]> => (isBuilding() ? build() : cached());

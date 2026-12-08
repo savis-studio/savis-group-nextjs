@@ -43,7 +43,8 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variabl
 
 // Public pages are prerendered and refreshed in the background every 60 s (ISR). While the Docker image is built the CMS is
 // not reachable, so getCatalog() returns the bundled catalogue then; the first refresh after deploy brings in the CMS data.
-// Catalogue edits in the admin purge this cache at once (see collections/revalidate.ts).
+// Catalogue edits in the admin purge this cache at once (see collections/revalidate.ts). If the database cannot be read at
+// run time the render throws, and Next keeps serving the last good page (see lib/cms-fallback.ts).
 export const revalidate = 60;
 
 export const metadata: Metadata = {

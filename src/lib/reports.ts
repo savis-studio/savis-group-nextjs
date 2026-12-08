@@ -7,6 +7,7 @@ import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import type { Report } from "@/payload-types";
 import { REPORTS_TAG } from "./cache-tags";
+import { fallBackOrThrow, isBuilding as building } from "./cms-fallback";
 import { REPORT_KINDS } from "./report-options";
 import { sanitizeHtml } from "./sanitize";
 
@@ -66,7 +67,6 @@ function toPreview(p: NonNullable<Report["previews"]>[number]): ReportDetail["pr
 }
 
 const published = { _status: { equals: "published" } } as const;
-const building = () => process.env.NEXT_PHASE === "phase-production-build";
 
 /** Throws when the database is unreachable, so a failure is never cached. */
 const readList = unstable_cache(
@@ -117,13 +117,16 @@ const readOne = unstable_cache(
   { tags: [REPORTS_TAG], revalidate: 60 },
 );
 
-/** Published reports in library order; empty while building or when the CMS cannot be read. */
+/**
+ * Published reports in library order; empty while building. When the CMS cannot be read, a production server throws so
+ * the last good page stays (see cms-fallback.ts); local development shows no reports.
+ */
 export async function getReports(): Promise<ReportSummary[]> {
   if (building()) return [];
   try {
     return await readList();
   } catch (err) {
-    console.warn("CMS unavailable, showing no reports:", err instanceof Error ? err.message : err);
+    fallBackOrThrow(err, "no reports");
     return [];
   }
 }
