@@ -31,13 +31,13 @@ export function RequestForm({ slug, kind }: { slug: string; kind: string }) {
         <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <div className="sv-rpform__two">
-        <TextField name="firstName" label="First name" required autoComplete="given-name" error={e.firstName} defaultValue={v?.firstName} />
-        <TextField name="lastName" label="Last name" required autoComplete="family-name" error={e.lastName} defaultValue={v?.lastName} />
+        <TextField name="firstName" label="First name" required maxLength={80} autoComplete="given-name" error={e.firstName} defaultValue={v?.firstName} />
+        <TextField name="lastName" label="Last name" required maxLength={80} autoComplete="family-name" error={e.lastName} defaultValue={v?.lastName} />
       </div>
-      <TextField name="email" type="email" label="Business email" required autoComplete="email" error={e.email} defaultValue={v?.email} />
-      <TextField name="company" label="Company" required autoComplete="organization" error={e.company} defaultValue={v?.company} />
-      <TextField name="jobTitle" label="Job title" autoComplete="organization-title" defaultValue={v?.jobTitle} />
-      <TextField name="phone" type="tel" label="Phone" autoComplete="tel" defaultValue={v?.phone} />
+      <TextField name="email" type="email" label="Business email" required maxLength={200} autoComplete="email" error={e.email} defaultValue={v?.email} />
+      <TextField name="company" label="Company" required maxLength={160} autoComplete="organization" error={e.company} defaultValue={v?.company} />
+      <TextField name="jobTitle" label="Job title" maxLength={120} autoComplete="organization-title" defaultValue={v?.jobTitle} />
+      <TextField name="phone" type="tel" label="Phone" maxLength={40} autoComplete="tel" defaultValue={v?.phone} />
       {/* The key makes the list show the visitor's choice again after an error. */}
       <TextField key={v?.country} as="select" name="country" label="Country" required autoComplete="country-name" error={e.country} defaultValue={v?.country} placeholder="Please select" options={REQUEST_COUNTRIES.map((c) => ({ value: c, label: c }))} />
       <label className="sv-rpform__ck">
