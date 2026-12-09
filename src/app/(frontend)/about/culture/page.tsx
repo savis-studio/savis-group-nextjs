@@ -31,7 +31,7 @@ export default function CulturePage() {
       actions={
         <>
           <Button href="/careers" onBand>Join the S-ers</Button>
-          <Button href="/about#story" variant="ghost" onBand>Our story</Button>
+          <Button href="/about#ab-story" variant="ghost" onBand>Our story</Button>
         </>
       }
       cta={false}

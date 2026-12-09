@@ -33,7 +33,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = (await params).id;
   const area = pillarOf(id);
-  if (area) return buildMetadata({ title: `${pillarShort(id)} use cases`, description: area.pitch, path: `/use-cases/${id}` });
+  if (area) return buildMetadata({ title: `${pillarShort(id)} use cases`, description: `${pillarShort(id)} use cases: ${area.pitch}`, path: `/use-cases/${id}` });
   const u = getUseCase(id);
   if (!u) return {};
   return buildMetadata({ title: u.name, description: u.tagline.length < 110 ? `${u.tagline} ${u.problem}` : u.tagline, path: `/use-cases/${u.id}` });
