@@ -9,7 +9,8 @@ const ALIASES: Record<string, string> = {
   "p-media-superapp": "p-cms-ai-hub",
   "p-digital-id-mobile": "p-national-eid-trust",
   "ds-smart-ekyc": "ds-trustonboard",
-  "ds-digital-id-mobile": "ds-national-eid-trust",
+  // National eID Trust has no datasheet, so the old datasheet hash opens the product.
+  "ds-digital-id-mobile": "p-national-eid-trust",
   "partner-portal": "partners",
   "customers-stories": "customers",
 };

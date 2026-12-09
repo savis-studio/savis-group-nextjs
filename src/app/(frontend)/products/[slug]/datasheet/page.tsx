@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProduct((await params).slug);
   const d = p && getProductDetail(p.slug);
   if (!p || !d) return {};
-  return buildMetadata({ title: `${p.name} datasheet`, description: d.sum, path: `/products/${p.slug}/datasheet` });
+  // Its own description: the product page already uses the summary on its own.
+  return buildMetadata({ title: `${p.name} datasheet`, description: `${p.name} datasheet: integration, deployment, standards and prerequisites. ${d.sum}`, path: `/products/${p.slug}/datasheet` });
 }
 
 export default async function DatasheetPage({ params }: Props) {

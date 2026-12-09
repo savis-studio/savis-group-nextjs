@@ -48,7 +48,7 @@ const cases: Array<[string, string]> = [
   ["#case-neac-national-pki", "/customers/neac-national-pki"], ["#uc-zero-trust", "/use-cases/zero-trust"], ["#ind-bfsi", "/industries/bfsi"],
   ["#news-asocio-smart-city-2026", "/insights/asocio-smart-city-2026"], ["#pillar-gov", "/solutions/gov"], ["#grp-zero-trust", "/solutions/cyber/zero-trust"],
   ["#pqc-lab", "/innovation/pqc-lab"], ["#culture", "/about/culture"], ["#partners", "/partners"], ["#partner-portal", "/partners"],
-  ["#p-smart-ekyc", "/products/trustonboard"], ["#ds-digital-id-mobile", "/products/national-eid-trust/datasheet"],
+  ["#p-smart-ekyc", "/products/trustonboard"], ["#ds-digital-id-mobile", "/products/national-eid-trust"],
   ["#services-advise", "/services#professional"], ["#developers", "/services/developers"], ["#resources-blog", "/insights#insights"], ["#resources", "/resources"], ["#resources-datasheets", "/resources/datasheets"], ["#resources-reports", "/resources/reports"], ["#resources-unknown", "/resources"], ["#tech-bulletins", "/insights#bulletins"], ["#services-pro", "/services#professional"], ["#report-nd-case-2026", "/insights"], ["#use-cases-matrix", "/use-cases#matrix"], ["/already/a/path", "/already/a/path"], ["mailto:a@b.c", "mailto:a@b.c"],
 ];
 for (const [h, p] of cases) eq(`route ${h}`, hashToPath(h), p);
@@ -148,3 +148,31 @@ eq("a short month", dateFromLabel("Mar 2026"), "2026-03-01T00:00:00.000Z");
 eq("a year", dateFromLabel("2026"), "2026-01-01T00:00:00.000Z");
 eq("a day that does not exist", dateFromLabel("31 February 2026"), null);
 eq("a label that is no date", [dateFromLabel("Q3 launch"), dateFromLabel(""), dateFromLabel(undefined), dateFromLabel("[Date]")], [null, null, null, null]);
+
+// Social card, breadcrumbs, organisation, sitemap and redirect targets.
+import { softwareLd } from "../src/lib/seo";
+import { readyRoutes } from "../src/lib/sitemap-routes";
+import { REDIRECTS } from "../src/data/redirects";
+import { LEGACY_REDIRECTS } from "../src/data/legacy-redirects";
+import { getDetailSlugs, getProducts } from "../src/lib/content";
+import { existsSync } from "node:fs";
+{
+  const plain = buildMetadata({ title: "a", description: "b", path: "/x" });
+  const ogImages = (m: typeof plain) => ((m.openGraph as any).images as any[]).map((i) => i.url);
+  const card = "https://savis-group.com/brand/og-default.png";
+  eq("default og:image on every page", [ogImages(plain), (plain.twitter as any).images], [[card], [card]]);
+  eq("default og:image file exists", existsSync(new URL("../public/brand/og-default.png", import.meta.url)), true);
+  eq("a page picture replaces the default", ogImages(buildMetadata({ title: "a", description: "b", path: "/x", image: { url: "/media/c.jpg", alt: "c" } })), ["https://savis-group.com/media/c.jpg"]);
+  eq("breadcrumb leaves out section crumbs", (breadcrumbLd([{ name: "Insights", path: "/insights" }, { name: "News", path: "/insights#news" }, { name: "A", path: "/insights/a" }]) as any).itemListElement.map((i: any) => `${i.position}:${i.name}`), ["1:Home", "2:Insights", "3:A"]);
+  const article = articleLd({ title: "t", description: "d", path: "/insights/a" }) as any;
+  eq("author and publisher are named", [article.author.name, article.publisher.name, (softwareLd({ name: "n", description: "d", path: "/products/n" }) as any).publisher.name], ["SAVIS Group", "SAVIS Group", "SAVIS Group"]);
+
+  const live = new Set(readyRoutes().map((r) => r.path));
+  const datasheets = getProducts().filter((p) => getDetailSlugs().includes(p.slug)).map((p) => `/products/${p.slug}/datasheet`);
+  eq("every datasheet is in the sitemap", [datasheets.length > 0, datasheets.filter((p) => !live.has(p))], [true, []]);
+  // Redirects to a fixed page must land on one that exists (rules with parameters: scripts/check-legacy.ts).
+  const fixed = [...REDIRECTS, ...LEGACY_REDIRECTS].filter((r) => !r.to.includes(":"));
+  eq("every redirect lands on a page", fixed.filter((r) => !live.has(r.to.split("#")[0])).map((r) => `${r.from} -> ${r.to}`), []);
+  eq("renamed product hashes land on a page", ["#ds-smart-ekyc", "#ds-digital-id-mobile", "#p-digital-id-mobile"].map(hashToPath).filter((p) => !live.has(p)), []);
+  eq("old group URLs go to the group page", LEGACY_REDIRECTS.find((r) => r.from === "/en/solutions/digital-identity-trust/biometrics")?.to, "/solutions/identity/biometrics");
+}

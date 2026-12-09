@@ -3,6 +3,8 @@ import { SALES_EMAIL, SITE_NAME, SITE_ORIGIN, SITE_TAGLINE, absoluteUrl } from "
 
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;
+/** Characters a page title may use before the " | SAVIS Group" suffix. */
+export const TITLE_ROOM = TITLE_MAX - ` | ${SITE_NAME}`.length;
 
 /** Shorten to a limit at a word boundary, with an ellipsis. */
 export function clip(text: string, max: number): string {
@@ -27,15 +29,20 @@ export interface PageMeta {
   noindex?: boolean;
 }
 
+/** Social card for every page without a picture of its own (1200 x 630, the site tagline on the brand gradient). */
+export const DEFAULT_OG_IMAGE = { url: "/brand/og-default.png", width: 1200, height: 630, alt: `${SITE_NAME} - ${SITE_TAGLINE}` };
+
 /**
  * Metadata for one page. The title is limited so that "title | SAVIS Group" fits 60 characters, the description 160.
- * Open Graph image: the segment's opengraph-image file is picked up by Next automatically.
+ * Open Graph image: the page's own picture, else the default card. It is always set here, because a page's
+ * `openGraph` replaces the layout's as a whole.
  */
 export function buildMetadata({ title, description, path, type = "website", published, noindex, image }: PageMeta): Metadata {
   const suffix = ` | ${SITE_NAME}`;
   const t = clip(title, TITLE_MAX - suffix.length);
   const d = clip(description, DESCRIPTION_MAX);
   const url = absoluteUrl(path);
+  const og = image ? { url: absoluteUrl(image.url), alt: image.alt } : { ...DEFAULT_OG_IMAGE, url: absoluteUrl(DEFAULT_OG_IMAGE.url) };
   return {
     title: t,
     description: d,
@@ -48,9 +55,9 @@ export function buildMetadata({ title, description, path, type = "website", publ
       description: d,
       locale: "en_US",
       ...(type === "article" && published ? { publishedTime: published } : {}),
-      ...(image ? { images: [{ url: absoluteUrl(image.url), alt: image.alt }] } : {}),
+      images: [og],
     },
-    twitter: { card: "summary_large_image", title: `${t}${suffix}`, description: d, ...(image ? { images: [absoluteUrl(image.url)] } : {}) },
+    twitter: { card: "summary_large_image", title: `${t}${suffix}`, description: d, images: [og.url] },
     ...(noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -58,6 +65,12 @@ export function buildMetadata({ title, description, path, type = "website", publ
 /* ---------- JSON-LD builders (schema.org) ---------- */
 
 type Json = Record<string, unknown>;
+
+/**
+ * The organisation as author or publisher, written out in full: the Organization node itself is only on the home page,
+ * and a bare `@id` reference is not resolved across pages.
+ */
+const orgRef = (): Json => ({ "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: SITE_NAME, url: SITE_ORIGIN, logo: absoluteUrl("/brand/savis-mark.png") });
 
 export const organizationLd = (): Json => ({
   "@context": "https://schema.org",
@@ -81,11 +94,15 @@ export const websiteLd = (): Json => ({
 
 export interface BreadcrumbItem { name: string; path: string }
 
-/** Items run from the first level below Home to the current page; Home is added here. */
+/**
+ * Items run from the first level below Home to the current page; Home is added here. A crumb that points at a section
+ * of another page (`/insights#news`) is left out: search engines drop the fragment, so it would repeat the crumb before
+ * it. The visible breadcrumb keeps it.
+ */
 export const breadcrumbLd = (items: BreadcrumbItem[]): Json => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: [{ name: "Home", path: "/" }, ...items].map((it, i) => ({
+  itemListElement: [{ name: "Home", path: "/" }, ...items.filter((it, i) => i === items.length - 1 || !it.path.includes("#"))].map((it, i) => ({
     "@type": "ListItem",
     position: i + 1,
     name: it.name,
@@ -115,8 +132,8 @@ export const articleLd = (a: {
   ...(a.image ? { image: [absoluteUrl(a.image)] } : {}),
   ...(a.keywords?.length ? { keywords: a.keywords.join(", ") } : {}),
   inLanguage: "en",
-  author: { "@id": `${SITE_ORIGIN}/#organization` },
-  publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+  author: orgRef(),
+  publisher: orgRef(),
 });
 
 export const softwareLd = (p: { name: string; description: string; path: string; category?: string }): Json => ({
@@ -126,5 +143,5 @@ export const softwareLd = (p: { name: string; description: string; path: string;
   description: clip(p.description, DESCRIPTION_MAX),
   url: absoluteUrl(p.path),
   applicationCategory: p.category ?? "SecurityApplication",
-  publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+  publisher: orgRef(),
 });

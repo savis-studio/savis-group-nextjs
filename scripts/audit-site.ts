@@ -1,6 +1,7 @@
 /**
  * Crawls a running build and audits every page in the sitemap: status, title/description length, canonical, h1,
- * Open Graph, JSON-LD validity, image alt text, duplicate ids, and every internal link (status + fragment target).
+ * Open Graph (image included), JSON-LD validity, image alt text, duplicate ids, and every internal link (status +
+ * fragment target). Then the 404 page for unknown URLs, a few old URLs that redirect, and the noindex header off production.
  *
  *   npx tsx scripts/audit-site.ts [baseUrl]      (default http://localhost:3150)
  *
@@ -64,6 +65,7 @@ await pool(pages, 8, async (path) => {
   if (!canonHref) add(path, "error", "missing canonical");
   else if (canonHref.replace(/\/$/, "") !== expected.replace(/\/$/, "")) add(path, "error", `canonical ${canonHref} ≠ ${expected}`);
   for (const p of ["og:title", "og:description", "og:url", "og:type"]) if (!meta("property", p)) add(path, "warn", `missing ${p}`);
+  if (!meta("property", "og:image") || !meta("name", "twitter:image")) add(path, "error", "missing og:image or twitter:image");
 
   const h1 = (body.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) add(path, "error", `${h1} <h1> elements`);
@@ -125,6 +127,28 @@ for (const t of targets) {
   if (r.status === 404 || r.status >= 500) add(where, "error", `broken link ${t} → ${r.status}`);
   else if (r.status >= 300) add(where, "warn", `redirected link ${t} → ${r.location}`);
   else if (frag && !pageIds.get(p)?.has(frag)) add(where, "warn", `missing anchor ${t}`);
+}
+
+// Unknown URLs: a 404 status with the site's own page (header and footer), never Next's bare one.
+for (const p of ["/no-such-page", "/About", "/products/no-such", "/products/no-such/datasheet", "/solutions/identity/no-such", "/insights/no-such"]) {
+  const r = await fetch(BASE + p, { redirect: "manual" });
+  const body = await r.text();
+  if (r.status !== 404) add(p, "error", `unknown URL answers ${r.status}, not 404`);
+  // On-demand routes (/insights/<id>) stream the page in the RSC payload, so look for the text, not the HTML tags.
+  else if (!body.includes("We can’t find that page") || !body.includes("sv-footer")) add(p, "error", "404 without the branded page");
+  else if (!/<title>Page not found \| SAVIS Group<\/title>/.test(body)) add(p, "warn", "404 page title");
+}
+// Old URLs must end on a page: follow each sample redirect to its final status.
+for (const p of ["/products/smart-ekyc/datasheet", "/products/digital-id-mobile/datasheet", "/en/solutions/digital-identity-trust/biometrics", "/en/about"]) {
+  const r = await fetch(BASE + p);
+  if (r.status !== 200 || !r.redirected) add(p, "error", `redirect ends at ${r.url.replace(BASE, "")} with ${r.status}`);
+}
+// Only the production host may be indexed; any other host (staging, localhost) must send noindex.
+{
+  const r = await fetch(BASE + "/", { redirect: "manual" });
+  const noindex = /noindex/.test(r.headers.get("x-robots-tag") ?? "");
+  const production = new URL(BASE).hostname === new URL(ORIGIN).hostname;
+  if (noindex === production) add("/", "error", production ? "production sends X-Robots-Tag noindex" : "non-production host without X-Robots-Tag noindex");
 }
 
 for (const [k, v] of titles) if (v.length > 1) add(v[0], "warn", `duplicate title "${k}" on ${v.length} pages`);

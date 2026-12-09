@@ -2,6 +2,7 @@ import { ProductTile } from "@/components/ui/ProductTile";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseCard } from "@/components/home/CaseCard";
+import { pillars as catalogPillars } from "@/components/layout/catalog";
 import { PageShell } from "@/components/page/PageShell";
 import { ArchGraph } from "@/components/datasheet/ArchGraph";
 import { InfoCard, JumpBar, LinkPills, Roadmap } from "@/components/solutions/Blocks";
@@ -15,7 +16,7 @@ import {
   casesOfProduct, getCaseCategories, getGroup, getGroupTemplate, getGroups, industriesOfProduct, pillarById, productsOfGroup,
   roleTags, useCasesOfProduct, type Arch,
 } from "@/lib/content";
-import { buildMetadata } from "@/lib/seo";
+import { TITLE_ROOM, buildMetadata } from "@/lib/seo";
 import { productThumb, useCaseThumb } from "@/lib/thumbs";
 
 export const dynamicParams = false;
@@ -35,7 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = await resolve(params);
   if (!r) return {};
   const t = getGroupTemplate(r.g.slug);
-  return buildMetadata({ title: `${r.g.name} | ${r.p.name}`, description: t?.intro ?? r.p.pitch, path: groupPath(r.g.slug) });
+  // One pipe only (the layout template adds "| SAVIS Group"). When the pillar would be cut, "<group> solutions" instead:
+  // the group name alone can be a product's title too (Open Banking Suite).
+  const pillar = catalogPillars.find((c) => c.id === r.p.id)?.short ?? r.p.name;
+  const title = [`${r.g.name} - ${pillar}`, `${r.g.name} solutions`].find((x) => x.length <= TITLE_ROOM) ?? r.g.name;
+  return buildMetadata({ title, description: t?.intro ?? r.p.pitch, path: groupPath(r.g.slug) });
 }
 
 const unique = <T extends { id: string }>(items: T[]) => [...new Map(items.map((x) => [x.id, x])).values()];
