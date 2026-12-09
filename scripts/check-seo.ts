@@ -109,7 +109,8 @@ eq("new draft is announced", draftEvent("create", "draft", undefined, false), "n
 eq("assistant draft over a published article", draftEvent("update", "draft", "published", true), "revision");
 eq("later saves of a draft are quiet", draftEvent("update", "draft", "draft", true), null);
 eq("a person editing a published article is quiet", draftEvent("update", "draft", "published", false), null);
-eq("publishing is quiet", [draftEvent("create", "published", undefined, true), draftEvent("update", "published", "draft", false)], [null, null]);
+eq("a person publishing is quiet", [draftEvent("create", "published", undefined, false), draftEvent("update", "published", "draft", false), draftEvent("update", "published", "published", false)], [null, null, null]);
+eq("an assistant going live is announced", [draftEvent("create", "published", undefined, true), draftEvent("update", "published", "draft", true), draftEvent("update", "published", "published", true)], ["published", "published", "updated"]);
 const card = draftCard({ event: "new", title: "[click](https://evil.example) **x**", summary: "", type: "news", category: "Digital government", author: "AI (a@b.c)", url: "https://savis-group.com/admin/collections/insights/1" }).attachments[0].content;
 eq("card text is never Markdown", [...new Set(card.body.map((b) => b.type))], ["RichTextBlock"]);
 eq("card names the section", (card.body[2] as any).inlines[0].text, "News · Digital government · AI (a@b.c)");
