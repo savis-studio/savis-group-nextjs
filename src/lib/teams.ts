@@ -5,10 +5,19 @@
  */
 import { categoryLabel } from "./insight-categories";
 
-/** "new": a new article saved as a draft. "revision": an assistant saved a draft over a published article. */
-export type DraftEvent = "new" | "revision";
+/**
+ * "new": a new article saved as a draft. "revision": an assistant saved a draft over a published article.
+ * "published": an assistant with the Publish directly key put a new or draft article live. "updated": it changed a live one.
+ */
+export type DraftEvent = "new" | "revision" | "published" | "updated";
 
 export function draftEvent(operation: string, status: unknown, previousStatus: unknown, byAssistant: boolean): DraftEvent | null {
+  // People publishing in the admin panel stay quiet; an assistant going live without review is always announced.
+  if (status === "published") {
+    if (!byAssistant) return null;
+    if (operation === "create") return "published";
+    return operation === "update" ? (previousStatus === "published" ? "updated" : "published") : null;
+  }
   if (status !== "draft") return null;
   if (operation === "create") return "new";
   // Only the first draft over the published article counts, so later saves of the same draft stay quiet.
@@ -35,10 +44,17 @@ const clip = (s: string, max: number) => {
 /** Plain text: unlike TextBlock, a TextRun reads no Markdown, so words from an article cannot become a link. */
 const words = (text: string, style: Record<string, unknown> = {}) => ({ type: "RichTextBlock", inlines: [{ type: "TextRun", text, ...style }] });
 
+const HEADLINE: Record<DraftEvent, string> = {
+  new: "Bản nháp mới chờ duyệt",
+  revision: "AI sửa một bài đã đăng: bản nháp chờ duyệt",
+  published: "AI đã đăng bài lên website, không qua duyệt",
+  updated: "AI đã sửa một bài đang đăng, thay đổi lên website ngay",
+};
+
 export function draftCard(n: DraftNotice) {
   const section = categoryLabel(n.type);
   const lines = [
-    words(n.event === "new" ? "Bản nháp mới chờ duyệt" : "AI sửa một bài đã đăng: bản nháp chờ duyệt", { weight: "Bolder", color: "Accent" }),
+    words(HEADLINE[n.event], { weight: "Bolder", color: n.event === "published" || n.event === "updated" ? "Attention" : "Accent" }),
     words(clip(n.title, 200) || "(chưa có tiêu đề)", { weight: "Bolder", size: "Medium" }),
     words(clip([section, n.category, n.author].filter(Boolean).join(" · "), 200), { isSubtle: true }),
     ...(n.summary.trim() ? [words(clip(n.summary, 400))] : []),
