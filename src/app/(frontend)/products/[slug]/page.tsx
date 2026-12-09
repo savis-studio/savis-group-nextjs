@@ -131,7 +131,7 @@ export default async function ProductPage({ params }: Props) {
       actions={
         <>
           <Button href="/contact" onBand>Request a Consultation</Button>
-          <Button href="/contact" variant="ghost" onBand>Download Brochure</Button>
+          <Button href="/contact?topic=brochure" variant="ghost" onBand>Download Brochure</Button>
         </>
       }
     >
@@ -144,7 +144,7 @@ export default async function ProductPage({ params }: Props) {
           <>
             {film && <Button href="#video" variant="ghost">Watch</Button>}
             {d && <Button href={`${path}/datasheet`} variant="ghost">Datasheet</Button>}
-            <Button href="/contact" variant="ghost">Get a quote</Button>
+            <Button href="/contact?topic=quote" variant="ghost">Get a quote</Button>
             <Button href="/contact">Request a demo</Button>
           </>
         }
@@ -247,7 +247,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Button href={`${path}/datasheet`} variant="ghost" onBand>View datasheet</Button>
-              <Button href="/contact" onBand>Request the pack</Button>
+              <Button href="/contact?topic=brochure" onBand>Request the pack</Button>
             </div>
           </div>
         </Section>

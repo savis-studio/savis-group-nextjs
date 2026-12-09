@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { PageShell } from "@/components/page/PageShell";
 import { Card, Section, SectionHead } from "@/components/ui";
 import company from "@/data/mockup/company.json";
+import { TOPIC_KEYS } from "@/lib/contact-options";
 import { buildMetadata } from "@/lib/seo";
 import { turnstileSiteKey } from "@/lib/turnstile";
 import { ContactForm } from "./ContactForm";
@@ -30,9 +31,13 @@ const OTHER: Array<[string, string, string]> = [
 
 type Region = { k: string; cities: string[][] };
 
-export default async function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[] }> }) {
   // Rendered per request so the Turnstile keys are read from the running server's environment, not at build time.
   await connection();
+  // A call to action elsewhere can preselect the topic: /contact?topic=quote.
+  const raw = (await searchParams).topic;
+  const key = (Array.isArray(raw) ? raw[0] : raw) ?? "";
+  const topic = Object.hasOwn(TOPIC_KEYS, key) ? TOPIC_KEYS[key] : undefined;
   const regions = company.regions as Region[];
   return (
     <PageShell
@@ -45,7 +50,7 @@ export default async function ContactPage() {
     >
       <Section>
         <div className="sv-contact">
-          <ContactForm turnstileSiteKey={turnstileSiteKey()} />
+          <ContactForm defaultTopic={topic} turnstileSiteKey={turnstileSiteKey()} />
           <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
             <div className="sv-card sv-info">
               <span className="sv-info__ico sv-info__ico--blue" aria-hidden="true">

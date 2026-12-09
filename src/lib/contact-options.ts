@@ -9,6 +9,17 @@ export const INQUIRY_TOPICS = [
   "Partnership",
 ] as const;
 
+/** Short keys for `/contact?topic=…`, so a call to action can preselect what the visitor asks for. */
+export const TOPIC_KEYS: Record<string, (typeof INQUIRY_TOPICS)[number]> = {
+  demo: "Request a demo",
+  quote: "Get a quote",
+  brochure: "Datasheets & brochure",
+  expert: "Talk to an expert",
+  support: "Customer support",
+  developer: "Developer / sandbox access",
+  partnership: "Partnership",
+};
+
 /** The "Timeline" choices. Like the topics and services, each one is also an option of a HubSpot property. */
 export const INQUIRY_TIMELINES = ["This quarter", "Within 6 months", "6–12 months", "Just exploring"] as const;
 

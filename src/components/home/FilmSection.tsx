@@ -13,6 +13,7 @@ export interface FilmSectionProps {
 export function FilmSection({ src, poster, caption }: FilmSectionProps) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   return (
     <figure className="sv-film">
@@ -26,13 +27,14 @@ export function FilmSection({ src, poster, caption }: FilmSectionProps) {
           src={src}
           aria-label={caption}
           onEnded={() => setPlaying(false)}
+          onError={() => setFailed(true)}
         />
         {!playing && (
           <button
             type="button"
             className="sv-film__play"
             aria-label={`Play: ${caption}`}
-            onClick={() => { setPlaying(true); void video.current?.play(); }}
+            onClick={() => { setPlaying(true); video.current?.play().catch(() => { /* a missing file is reported by onError */ }); }}
           >
             <span className="sv-film__ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
@@ -41,7 +43,7 @@ export function FilmSection({ src, poster, caption }: FilmSectionProps) {
           </button>
         )}
       </div>
-      <figcaption>{caption}</figcaption>
+      {failed ? <figcaption role="alert">{caption}: this video is not available right now. Please try again later.</figcaption> : <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

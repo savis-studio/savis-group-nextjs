@@ -8,6 +8,8 @@ const pick = (f: FilmId | Film): Film => (typeof f === "string" ? FILMS[f] : f);
 /** A video in a window over the page. Escape, the close button or a click outside close it. */
 export function VideoDialog({ film, onClose }: { film: FilmId | Film | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // The address of a video that could not be loaded, so the window says so instead of showing a dead player.
+  const [failed, setFailed] = useState<string | null>(null);
   useEffect(() => {
     if (film && ref.current && !ref.current.open) ref.current.showModal();
   }, [film]);
@@ -22,8 +24,8 @@ export function VideoDialog({ film, onClose }: { film: FilmId | Film | null; onC
         <button type="button" className="sv-vdlg__x" aria-label="Close video" onClick={close}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
-        <video src={src} poster={poster} controls autoPlay playsInline aria-label={label} />
-        <p>{label}</p>
+        <video src={src} poster={poster} controls autoPlay playsInline aria-label={label} onError={() => setFailed(src)} />
+        {failed === src ? <p role="alert">{label}: this video is not available right now. Please try again later.</p> : <p>{label}</p>}
       </div>
     </dialog>
   );

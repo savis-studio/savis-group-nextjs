@@ -84,7 +84,7 @@ export default async function GroupPage({ params }: Props) {
       }
       cta={false}
     >
-      <JumpBar pills links={links} actions={<Button href="/contact">Request the brief</Button>} />
+      <JumpBar pills links={links} actions={<Button href="/contact?topic=brochure">Request the brief</Button>} />
 
       <Section id="products">
         <SectionHead eyebrow="Products" title={`Products in ${name}`} />

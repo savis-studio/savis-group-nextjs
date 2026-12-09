@@ -76,6 +76,8 @@ function anchorFamily(key: string): string | null {
   const m = /^(services|about|insights|customers|use-cases)-(.+)$/.exec(key);
   // The pillars of the use case library are pages of their own.
   if (m && m[1] === "use-cases" && USE_CASE_PILLARS.has(m[2])) return `/${m[1]}/${m[2]}`;
+  // The About page names its sections ab-story, ab-strategy, ab-presence, ab-leadership.
+  if (m && m[1] === "about") return `/about#ab-${m[2]}`;
   if (m) return `/${m[1]}#${m[2]}`;
   if (key.startsWith("resources-")) return "/resources";
   // A single report has no page yet.
