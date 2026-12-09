@@ -1,5 +1,136 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-09",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "9 December 2026",
+  "iso": "2026-12-09",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 9 Dec 2026: ESSPASS in EUDI Wallet, UK immigration LFR, Turkey campus biometrics",
+  "sum": "EU states back social security papers in the EUDI Wallet, the Home Office uses live face scans in Manchester and Turkey halts campus biometrics.",
+  "tags": [
+   "ESSPASS",
+   "EUDI Wallet",
+   "EHIC",
+   "live facial recognition",
+   "KVKK",
+   "Diia"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech Wire – ESSPASS Council position",
+    "url": "https://idtechwire.com/eu-council-backs-digital-social-security-pass-for-the-eu-digital-identity-wallet/"
+   },
+   {
+    "name": "ID Tech Wire – Home Office LFR Manchester",
+    "url": "https://idtechwire.com/home-office-uses-live-facial-recognition-to-find-immigration-offenders-in-manchester/"
+   },
+   {
+    "name": "ID Tech Wire – Turkey KVKK biometric attendance",
+    "url": "https://idtechwire.com/turkeys-data-protection-authority-tells-universities-to-stop-biometric-attendance-checks/"
+   },
+   {
+    "name": "ZMINA – Diia for foreigners",
+    "url": "https://zmina.info/en/news-en/ukraine-to-expand-foreigners-access-to-diia-services/"
+   }
+  ],
+  "body": [
+   "<p>EU member states have agreed how social security documents should move into the European Digital Identity Wallet, while the UK widened the use of live facial recognition and Turkey's data protection authority drew a firm line on biometrics in universities.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>EU · ESSPASS position (7 Dec):</b> The Council agreed its negotiating mandate on the European Social Security Pass. People living or working in another EU country could request, store and present documents such as the European Health Insurance Card (EHIC) and the A1 form for posted workers in a common digital format usable in EUDI Wallets; deadlines for the A1 and EHIC were extended. The Commission must define a verification mechanism and may build reference implementations. The EESSI exchange already links about 3,500 institutions in 32 countries. Parliament must now set its position before negotiations. (<a href=\"https://idtechwire.com/eu-council-backs-digital-social-security-pass-for-the-eu-digital-identity-wallet/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>UK · Live facial recognition for immigration (7 Dec):</b> The Home Office ran a camera van in Manchester city center on 25 and 26 November to find immigration offenders, with another deployment set for 10 December. Watchlists are drawn up in advance and images of people not on the list are deleted at once. About a quarter of the 43 police forces in England and Wales now use the technology, and the government is preparing legislation and an oversight body. (<a href=\"https://idtechwire.com/home-office-uses-live-facial-recognition-to-find-immigration-offenders-in-manchester/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>Turkey · Campus biometrics halted (7 Dec):</b> The KVKK told universities to stop using fingerprints and face recognition for attendance and exam entry, finding it disproportionate under Law No. 6698 even with student consent. Universities must destroy stored biometric data and make sure third parties do the same. (<a href=\"https://idtechwire.com/turkeys-data-protection-authority-tells-universities-to-stop-biometric-attendance-checks/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li><li><b>Ukraine · Diia opening to foreigners (4 Dec):</b> The Ministry of Digital Transformation plans, within the coming months, to let foreigners use Diia remotely: an online tax number through e-residency, a digital resident card, English-language services and the Diia.AI assistant. Remote electronic identification will replace in-person checks at diplomatic missions; uResidency is to expand to more than 100 countries over time. (<a href=\"https://zmina.info/en/news-en/ukraine-to-expand-foreigners-access-to-diia-services/\" target=\"_blank\" rel=\"noopener\">ZMINA</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>ESSPASS is one of the first sector programs to write EUDI Wallet issuance and verification into EU law, so social security bodies will need to issue signed credentials and verifiers will need to check them across borders. That is the job of <a href=\"#p-digital-id-wallet\">digital ID wallets</a> and <a href=\"#p-eidas-readiness\">eIDAS readiness</a> work, while the UK and Turkish decisions show that <a href=\"#p-face-biometrics\">face biometrics</a> must be designed around proportionality and deletion from the start.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/eu-council-backs-digital-social-security-pass-for-the-eu-digital-identity-wallet/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (7 Dec 2026)</a>; <a href=\"https://idtechwire.com/home-office-uses-live-facial-recognition-to-find-immigration-offenders-in-manchester/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (7 Dec 2026)</a>; <a href=\"https://idtechwire.com/turkeys-data-protection-authority-tells-universities-to-stop-biometric-attendance-checks/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (7 Dec 2026)</a>; <a href=\"https://zmina.info/en/news-en/ukraine-to-expand-foreigners-access-to-diia-services/\" target=\"_blank\" rel=\"noopener\">ZMINA (4 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-anz-pacific-2026-12-09",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "9 December 2026",
+  "iso": "2026-12-09",
+  "scene": "gov",
+  "title": "ANZ & Pacific Digital Trust Radar, 9 Dec 2026: PNG NID in SevisWallet, myGov IDLock, NSW birth certificates",
+  "sum": "PNG links its national ID to the SevisWallet app, Australia pilots IDLock to lock ID documents and NSW will add children's digital birth certificates.",
+  "tags": [
+   "Papua New Guinea",
+   "SevisWallet",
+   "IDLock",
+   "Document Verification Service",
+   "digital birth certificate",
+   "BioCatch"
+  ],
+  "sources": [
+   {
+    "name": "PNG DICT – NID on SevisWallet",
+    "url": "https://www.ict.gov.pg/nid-to-be-available-on-the-seviswallet-app-following-new-dict-cir-agreement/"
+   },
+   {
+    "name": "Biometric Update – IDLock pilot",
+    "url": "https://www.biometricupdate.com/202612/australia-kickstarts-id-document-monitoring-management-pilot-after-breaches"
+   },
+   {
+    "name": "Service NSW – digital birth certificates",
+    "url": "https://www.service.nsw.gov.au/news/making-it-easier-for-nsw-parents-with-digital-birth-certificates"
+   },
+   {
+    "name": "ID Tech Wire – Visa completes BioCatch",
+    "url": "https://idtechwire.com/visa-completes-2-4-billion-acquisition-of-biocatch/"
+   }
+  ],
+  "body": [
+   "<p>Papua New Guinea moved to put its national ID into the government wallet, Australia began testing citizen control over identity document checks after a run of data breaches, and New South Wales set out the next step for digital birth certificates.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Papua New Guinea · NID to SevisWallet (7 Dec):</b> DICT and the PNG Civil and Identity Registry signed an MoU in Port Moresby to integrate the electronic National ID with the SevisWallet app, so citizens can use their NID as a verifiable digital credential with consent and security safeguards. The Registry stays custodian of the data, DICT provides cyber security, database and integration training, and a joint technical working group will steer the work. The MoU runs four years. Issuing the eNID as a credential, with the physical card collected later, still needs the Registrar General's approval. (<a href=\"https://www.ict.gov.pg/nid-to-be-available-on-the-seviswallet-app-following-new-dict-cir-agreement/\" target=\"_blank\" rel=\"noopener\">DICT</a>)</li><li><b>Australia · IDLock pilot in myGov (announced 6 Dec):</b> The Attorney-General's office launched a pilot of IDLock, which lets people see and block the use of their identity documents in the Document Verification Service. About 1,000 people get access over six weeks, with a national rollout planned for 2027. The DVS handled 127 million checks in the last financial year, and about one in four returned no match. (<a href=\"https://www.biometricupdate.com/202612/australia-kickstarts-id-document-monitoring-management-pilot-after-breaches\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>Australia (NSW) · Children's digital birth certificates (3 Dec):</b> From 2027, parents will be able to add digital birth certificates for children under 18 to the Service NSW app, extending the opt-in rollout for 16 to 21-year-olds born in NSW. More than 12,000 people have already added the credential, which has the same legal standing as the paper certificate. (<a href=\"https://www.service.nsw.gov.au/news/making-it-easier-for-nsw-parents-with-digital-birth-certificates\" target=\"_blank\" rel=\"noopener\">Service NSW</a>)</li><li><b>Australia & NZ · Visa closes BioCatch deal (1 Dec):</b> Visa completed its US$2.4 billion cash purchase of behavioral biometrics firm BioCatch, used by more than 400 financial institutions and analyzing 20 billion sessions a month. BioCatch becomes part of Visa's value-added services alongside its fraud, risk and security offerings. (<a href=\"https://idtechwire.com/visa-completes-2-4-billion-acquisition-of-biocatch/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Linking a civil registry to a wallet turns the foundational ID into a credential that banks and agencies can verify on the phone, which depends on sound <a href=\"#p-national-pki\">national PKI</a> and <a href=\"#p-digital-id-wallet\">wallet</a> design. IDLock means document checks can now be refused by the citizen, so relying parties will need stronger fallback options such as <a href=\"#p-id-verification\">biometric ID verification</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.ict.gov.pg/nid-to-be-available-on-the-seviswallet-app-following-new-dict-cir-agreement/\" target=\"_blank\" rel=\"noopener\">PNG DICT (7 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/australia-kickstarts-id-document-monitoring-management-pilot-after-breaches\" target=\"_blank\" rel=\"noopener\">Biometric Update (8 Dec 2026)</a>; <a href=\"https://www.service.nsw.gov.au/news/making-it-easier-for-nsw-parents-with-digital-birth-certificates\" target=\"_blank\" rel=\"noopener\">Service NSW (3 Dec 2026)</a>; <a href=\"https://idtechwire.com/visa-completes-2-4-billion-acquisition-of-biocatch/\" target=\"_blank\" rel=\"noopener\">ID Tech Wire (1 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-africa-digital-id-2026-12-09",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "9 December 2026",
+  "iso": "2026-12-09",
+  "scene": "globe",
+  "title": "Africa Digital ID Radar, 9 Dec 2026: Chad refugee NNI cards, Rwanda eKash Request to Pay, PI-SPI scale",
+  "sum": "Chad gives refugees biometric IDs with national ID numbers, Rwanda's eKash adds Request to Pay and shared QR, and BCEAO's PI-SPI nears 250,000 payments a day.",
+  "tags": [
+   "Chad",
+   "refugee ID",
+   "Rwanda eKash",
+   "Request to Pay",
+   "PI-SPI",
+   "BCEAO"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update – Chad refugee IDs",
+    "url": "https://www.biometricupdate.com/202612/chad-issues-biometric-ids-with-national-identification-numbers-to-refugees"
+   },
+   {
+    "name": "The New Times via AllAfrica – Rwanda eKash",
+    "url": "https://allafrica.com/stories/202612070132.html"
+   },
+   {
+    "name": "Wisevoter – PI-SPI volumes",
+    "url": "https://wisevoter.com/world/2026/12/06/pi-spi-west-africa-instant-payments-daily-transactions"
+   }
+  ],
+  "body": [
+   "<p>Refugee inclusion in Chad's national ID system and two instant payment milestones in East and West Africa mark the start of December.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Chad · Refugee IDs with national numbers (4 Dec):</b> At a ceremony in N'Djamena with UNHCR, the government handed out the first biometric ID cards carrying the National Identification Number (NNI) to refugees, who previously held a separate refugee number. ANATS records enrollment in its SIGPTS system. The aim is at least 15,000 refugees by the end of 2026 and 50,000 by project end, with kiosks in camps and host communities. The EU, World Bank and Mastercard Foundation are partners. (<a href=\"https://www.biometricupdate.com/202612/chad-issues-biometric-ids-with-national-identification-numbers-to-refugees\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>Rwanda · eKash adds Request to Pay and shared QR (6 Dec):</b> National Bank of Rwanda Governor Soraya Hakuziyaremye told Parliament the national switch will add Request to Pay and interoperable merchant QR codes, introduced gradually. eKash reached 8.88 million users by 2 December, more than four times July's level, with Rwf241 billion in transactions (up 136%); transfers up to Rwf10 million cost no more than Rwf20. (<a href=\"https://allafrica.com/stories/202612070132.html\" target=\"_blank\" rel=\"noopener\">The New Times</a>)</li><li><b>West Africa (UEMOA) · PI-SPI at scale (4 Dec):</b> The BCEAO said its regional instant payment system handles about 250,000 transactions a day worth more than XOF13 billion (about US$21.4 million), with 175 participants including banks, e-money issuers, payment institutions and microfinance institutions, reaching more than 65 million people. (<a href=\"https://wisevoter.com/world/2026/12/06/pi-spi-west-africa-instant-payments-daily-transactions\" target=\"_blank\" rel=\"noopener\">Wisevoter</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Putting refugees on the same national number as citizens lets them use the services that check that number, which relies on a sound <a href=\"#p-savis-idms\">identity management system</a> and <a href=\"#p-savis-abis\">biometric deduplication</a>. As interoperable switches add Request to Pay and QR, banks and wallets need strong <a href=\"#p-fraud-prevention\">fraud prevention</a> on every push payment.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/chad-issues-biometric-ids-with-national-identification-numbers-to-refugees\" target=\"_blank\" rel=\"noopener\">Biometric Update (8 Dec 2026)</a>; <a href=\"https://allafrica.com/stories/202612070132.html\" target=\"_blank\" rel=\"noopener\">The New Times via AllAfrica (6 Dec 2026)</a>; <a href=\"https://wisevoter.com/world/2026/12/06/pi-spi-west-africa-instant-payments-daily-transactions\" target=\"_blank\" rel=\"noopener\">Wisevoter (6 Dec 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-08",
   "cat": "Industry news",
   "type": "news",
