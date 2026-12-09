@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { PageShell } from "@/components/page/PageShell";
 import { Card, Section, SectionHead } from "@/components/ui";
 import company from "@/data/mockup/company.json";
 import { buildMetadata } from "@/lib/seo";
+import { turnstileSiteKey } from "@/lib/turnstile";
 import { ContactForm } from "./ContactForm";
 
 const PATH = "/contact";
@@ -28,7 +30,9 @@ const OTHER: Array<[string, string, string]> = [
 
 type Region = { k: string; cities: string[][] };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  // Rendered per request so the Turnstile keys are read from the running server's environment, not at build time.
+  await connection();
   const regions = company.regions as Region[];
   return (
     <PageShell
@@ -41,7 +45,7 @@ export default function ContactPage() {
     >
       <Section>
         <div className="sv-contact">
-          <ContactForm />
+          <ContactForm turnstileSiteKey={turnstileSiteKey()} />
           <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
             <div className="sv-card sv-info">
               <span className="sv-info__ico sv-info__ico--blue" aria-hidden="true">

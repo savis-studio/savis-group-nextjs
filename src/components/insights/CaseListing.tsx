@@ -4,11 +4,11 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { getCaseCategories, getCases } from "@/lib/content";
 import { cmsCases } from "@/lib/insight-groups";
-import type { ArticleDetail } from "@/lib/insights";
+import type { ArticleSummary } from "@/lib/insights";
 import { caseThumb } from "@/lib/thumbs";
 
 /** The case study library: stories written in the CMS first, then the bundled ones, with category filter and search. */
-export function CaseListing({ articles, jump, banded = false }: { articles: ArticleDetail[]; jump?: { label: string; href: string }; banded?: boolean }) {
+export function CaseListing({ articles, jump, banded = false }: { articles: ArticleSummary[]; jump?: { label: string; href: string }; banded?: boolean }) {
   const fromCms = cmsCases(articles);
   const cases = getCases();
   const cats = getCaseCategories() as Array<{ id: string; name: string }>;

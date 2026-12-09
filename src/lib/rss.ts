@@ -1,5 +1,5 @@
 import { categoryLabel } from "./insight-categories";
-import type { ArticleDetail } from "./insights";
+import type { ArticleSummary } from "./insights";
 import { SITE_NAME, absoluteUrl } from "./site";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -9,9 +9,9 @@ export const FEED_PATH = "/insights/rss.xml";
 export const FEED_LIMIT = 50;
 
 /** RSS 2.0 feed of the newest dated articles. */
-export function buildRss(articles: ArticleDetail[]): string {
+export function buildRss(articles: ArticleSummary[]): string {
   const dated = articles
-    .filter((a): a is ArticleDetail & { iso: string } => Boolean(a.iso))
+    .filter((a): a is ArticleSummary & { iso: string } => Boolean(a.iso))
     .sort((a, b) => b.iso.localeCompare(a.iso))
     .slice(0, FEED_LIMIT);
   const items = dated.map((a) => {

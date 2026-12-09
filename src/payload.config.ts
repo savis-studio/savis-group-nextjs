@@ -41,7 +41,12 @@ export default buildConfig({
   upload: { limits: { fileSize: 10 * 1024 * 1024 } },
   // SQLite for local work; set DATABASE_URL=postgres://... in staging and production.
   db: /^postgres(ql)?:/.test(databaseUrl)
-    ? postgresAdapter({ pool: { connectionString: databaseUrl }, migrationDir: path.resolve(dirname, "migrations") })
+    ? postgresAdapter({
+        // Give up on a connection (DNS lookup included, and waiting for a free pooled client) after 3 s, so a request
+        // fails fast while the database is down instead of waiting without limit.
+        pool: { connectionString: databaseUrl, connectionTimeoutMillis: 3000 },
+        migrationDir: path.resolve(dirname, "migrations"),
+      })
     : sqliteAdapter({ client: { url: databaseUrl } }),
   sharp,
 });

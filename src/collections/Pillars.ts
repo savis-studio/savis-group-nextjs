@@ -1,7 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { isAdmin, isStaff, publicRead } from "../access";
 import { auditChange, auditDelete } from "./audit";
-import { revalidateSite } from "./revalidate";
+import { revalidateSite, revalidateSiteAfterDelete } from "./revalidate";
 
 /** Solution pillar with its product groups. Drives the Solutions & Products menu and the footer. */
 export const Pillars: CollectionConfig = {
@@ -14,7 +14,7 @@ export const Pillars: CollectionConfig = {
   defaultSort: "n",
   access: { read: publicRead, create: isAdmin, update: isStaff, delete: isAdmin },
   versions: { maxPerDoc: 25 },
-  hooks: { afterChange: [revalidateSite, auditChange], afterDelete: [auditDelete] },
+  hooks: { afterChange: [revalidateSite, auditChange], afterDelete: [revalidateSiteAfterDelete, auditDelete] },
   fields: [
     { name: "n", label: "Number", type: "text", required: true, admin: { description: 'Display order, e.g. "01".' } },
     { name: "name", type: "text", required: true },

@@ -33,7 +33,7 @@ import { DEVELOPER_APIS } from "@/data/developers";
 import { INDUSTRY_GROUPS, getCases, groupsOfPillar, pillarById } from "@/lib/content";
 import { getCatalog, type Catalog } from "@/lib/cms";
 import { INSIGHT_GROUPS, cmsCases, newestFirst } from "@/lib/insight-groups";
-import { getArticles, type ArticleDetail } from "@/lib/insights";
+import { getArticles, type ArticleSummary } from "@/lib/insights";
 import { getReports, reportPath } from "@/lib/reports";
 import { resourceSets } from "@/lib/resources";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TAGLINE } from "@/lib/site";
@@ -43,7 +43,8 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variabl
 
 // Public pages are prerendered and refreshed in the background every 60 s (ISR). While the Docker image is built the CMS is
 // not reachable, so getCatalog() returns the bundled catalogue then; the first refresh after deploy brings in the CMS data.
-// Catalogue edits in the admin purge this cache at once (see collections/revalidate.ts).
+// Catalogue edits in the admin purge this cache at once (see collections/revalidate.ts). If the database cannot be read at
+// run time the render throws, and Next keeps serving the last good page (see lib/cms-fallback.ts).
 export const revalidate = 60;
 
 export const metadata: Metadata = {
@@ -90,15 +91,15 @@ const serviceGroups: ServiceGroup[] = servicesMenu.groups.map((g) => ({
 }));
 
 /** The two newest items of an Insights category, for the menu. */
-function stories(items: ArticleDetail[]): MenuStory[] {
+function stories(items: ArticleSummary[]): MenuStory[] {
   return items.slice(0, 2).map((n) => {
     const spec = newsThumb(n);
     return { id: n.id, href: `/insights/${n.id}`, title: n.title, cat: n.cat, date: n.date, photo: n.cover?.src, cls: spec.cls, art: n.cover ? "" : thumbArt(spec) };
   });
 }
 
-/** What the Insights menu lists first (News and Press Releases together) and under each category when it is pointed at. */
-function latestInsights(all: ArticleDetail[]): MenuLatest {
+/** What the Insights menu lists first (the newest of all categories) and under each category when it is pointed at. */
+function latestInsights(all: ArticleSummary[]): MenuLatest {
   const group = (id: string) => all.filter(INSIGHT_GROUPS.find((g) => g.id === id)!.pick).sort(newestFirst);
   // Case studies written in the CMS come first, then the bundled ones.
   const cases: MenuStory[] = [
@@ -109,7 +110,8 @@ function latestInsights(all: ArticleDetail[]): MenuLatest {
     }),
   ].slice(0, 2);
   return {
-    latest: stories([...group("news"), ...group("press")].sort(newestFirst)),
+    // Opening the menu lists the newest articles of any category, case studies written in the CMS included.
+    latest: stories([...INSIGHT_GROUPS.flatMap((g) => all.filter(g.pick)), ...cmsCases(all)].sort(newestFirst)),
     news: stories(group("news")),
     press: stories(group("press")),
     regulation: stories(group("regulation")),

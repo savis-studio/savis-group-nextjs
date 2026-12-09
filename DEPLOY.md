@@ -24,6 +24,7 @@ Mẫu ở `.env.example`. Không commit file này.
 | `TUNNEL_TOKEN` | Từ Cloudflare Zero Trust → Tunnels. |
 | `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_ID` | Tùy chọn. Có cả hai thì tin nhắn từ form liên hệ được gửi thêm sang form HubSpot (xem cột `hubspot` trong Leads → Inquiries: sent hoặc failed). Bỏ trống thì chỉ lưu trong Payload. |
 | `HUBSPOT_RESOURCE_FORM_ID` | Tùy chọn, cần cùng `HUBSPOT_PORTAL_ID`. Form HubSpot nhận yêu cầu xin report/whitepaper (xem mục "Report và whitepaper"). Bỏ trống thì yêu cầu chỉ lưu trong Payload (Leads → Document requests). |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Tùy chọn. Có cả hai thì form liên hệ và form xin report hiện Cloudflare Turnstile, server từ chối lần gửi không qua kiểm tra (xem mục "Chống spam form"). Thiếu một trong hai thì form chạy như cũ. Secret key là bí mật. |
 | `CLOUDFLARED_TAG` | Phiên bản `cloudflared` cố định, lấy ở trang releases của cloudflared. |
 | `SAVIS_IMAGE_TAG` | Do `deploy.sh` ghi. Không sửa tay. |
 
@@ -47,13 +48,18 @@ Mẫu ở `.env.example`. Không commit file này.
 4. Nhánh phải cập nhật theo `main` mới merge được (`gh pr update-branch`, chờ check chạy lại). Rồi squash merge.
 5. Chờ run trên `main` xanh: `check` chạy lại, sau đó job `images` đẩy image lên GHCR. `audit` không chạy lại (hiện "skipped"): nhánh đã cập nhật theo `main` và đạt `audit` ở pull request, nên mã sau squash merge chính là mã đã quét.
 6. Nếu bản này đổi `docker-compose.yml`, `deploy.sh` hoặc `backup.sh`: chép file mới lên `~/savis`.
-7. Trên VPS: `./deploy.sh <mã-commit>`, với mã là 7 ký tự đầu của commit **trên `main`** (không phải commit của nhánh). Mỗi lúc chỉ một người deploy. Nếu bản này mang theo bài viết thì không chạy lệnh này, mà làm theo mục "Bài viết và ảnh đi kèm bản phát hành".
+7. Trên VPS: `./deploy.sh <mã-commit>`, với mã là 7 ký tự đầu của commit **trên `main`** (không phải commit của nhánh). Mỗi lúc chỉ một người deploy. Nếu bản này mang theo bài viết mới có ảnh thì chép ảnh lên VPS trước (mục "Bài viết và ảnh đi kèm bản phát hành").
 8. Nếu đổi cách viết trong `src/lib/wording.ts` và nội dung trong CMS cũng phải đổi: `./backup.sh`, `docker compose run --rm tools npm run wording:cms` để xem trước, rồi chạy lại với `-e WRITE=1`.
 9. Mở website và `/admin`. Ở máy dev chạy `npm run audit -- https://savis-group.com`.
 
 Audit trong CI chỉ thấy nội dung đóng gói sẵn trong mã: không kiểm tra nội dung trên CMS, form, `/admin` hay giao diện.
 
-`deploy.sh` làm theo thứ tự: chụp `pg_dump` vào `backups/` → kéo image → chạy migration → nhập bài (chỉ khi có `--import-articles`) → khởi động lại → chờ `healthy` → ghi tag đang chạy (`.deploy-current`) và tag trước đó (`.deploy-previous`). Giữ 14 bản backup gần nhất.
+`deploy.sh` làm theo thứ tự: chụp `pg_dump` vào `backups/` → kéo image → chạy migration → nhập bài mới (mặc định; bỏ qua bằng `--skip-import`) → khởi động lại → chờ `healthy` → làm nóng trang → ghi tag đang chạy (`.deploy-current`) và tag trước đó (`.deploy-previous`). Giữ 14 bản backup gần nhất.
+
+- **Nhập bài** chỉ tạo bài trong `src/data/mockup/news.json` mà CMS chưa có; bài đã sửa hoặc xoá trong admin được bỏ qua. `--import-articles` vẫn được chấp nhận (trước đây phải bật bằng cờ này).
+- **`healthy`** nghĩa là `/healthz` trả 200: app đọc được database. Trang này trả 503 khi database lỗi, không có chi tiết, không được cache. Kiểm tra tay: `docker compose exec app node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>console.log(r.status))"`.
+- **Làm nóng:** image được build không có database, nên mỗi trang dựng sẵn mang dữ liệu đóng gói cho tới lần làm mới đầu tiên. `deploy.sh` gọi hai lần `/`, `/insights`, `/search-index`, `/sitemap.xml`, `/sitemap`, `/resources`, `/customers`, `/insights/rss.xml` (menu đi kèm mọi trang), rồi gọi một lần mỗi bài trong `sitemap.xml`. Lỗi ở bước này chỉ cảnh báo.
+- **Database lỗi khi website đang chạy:** bài viết và report không còn đổi sang dữ liệu đóng gói. Website tiếp tục phục vụ bản tốt gần nhất trong cache; trang chưa từng được dựng (hoặc `/search?q=`) trả 500 trong vài giây (tối đa khoảng 3 giây, sau đó gần như ngay lập tức) cho tới khi database trở lại. Riêng menu Solutions/Industries ở header và footer dùng danh mục đóng gói, không lưu vào cache dữ liệu, nên menu từ CMS quay lại ở lần đọc thành công kế tiếp. `docker compose ps` hiện app `unhealthy`.
 
 ### Khi khẩn cấp
 
@@ -102,12 +108,12 @@ Bài viết và ảnh nằm trong Payload (database và volume `media`), nên de
 scp -r src/data/insight-media <vps>:~/savis/
 ```
 
-2. Trên VPS, bài được nhập **trong lúc deploy**, trước khi bản web mới khởi động (nhập sau khi đã khởi động thì vài trang mới báo 404 trong một, hai phút):
+2. Trên VPS, bài được nhập **trong lúc deploy** (mặc định), trước khi bản web mới khởi động (nhập sau khi đã khởi động thì vài trang mới báo 404 trong một, hai phút). Chép ảnh trước khi deploy: bài nhập khi thiếu ảnh sẽ không có ảnh cho tới khi nhập lại với `UPDATE`.
 
 ```
 ./backup.sh
 SAVIS_IMAGE_TAG=<mã-commit> docker compose run --rm -e DRY=1 tools npm run import:insights  # xem trước bằng image mới
-./deploy.sh <mã-commit> --import-articles                                                   # deploy và tạo bài chưa có
+./deploy.sh <mã-commit>                                                                     # deploy và tạo bài chưa có
 rm -rf ~/savis/insight-media                                                                # ảnh đã nằm trong Payload
 ```
 
@@ -154,7 +160,7 @@ Chỉ link tới mục đã publish được đổi, nên có thể chạy lại
 
 ## Rollback
 
-- **Chỉ code:** `./deploy.sh "$(cat .deploy-previous)"`.
+- **Chỉ code:** `./deploy.sh "$(cat .deploy-previous)" --skip-import`.
 - **Bản lỗi đã chạy migration:** đổi code là không đủ. Khôi phục từ file `backups/pre-<tag-lỗi>-*.dump` chụp ngay trước lần đó. Bài viết và tin nhắn liên hệ tạo sau thời điểm đó sẽ mất, nên chụp thêm một bản trước:
   ```
   ./backup.sh
@@ -162,7 +168,7 @@ Chỉ link tới mục đã publish được đổi, nên có thể chạy lại
   docker compose exec -T postgres dropdb -U savis --force savis
   docker compose exec -T postgres createdb -U savis savis
   docker compose exec -T postgres pg_restore -U savis -d savis --no-owner --exit-on-error < backups/<file>.dump
-  ./deploy.sh "$(cat .deploy-previous)"
+  ./deploy.sh "$(cat .deploy-previous)" --skip-import
   ```
 
 Sau khi rollback, `.deploy-previous` trỏ vào bản lỗi: đừng chạy lại lệnh rollback.
@@ -208,6 +214,29 @@ Bật:
 3. Chép `docker-compose.yml` mới lên VPS nếu chưa có, rồi `docker compose up -d app`.
 
 Tắt: xoá dòng đó và chạy lại `docker compose up -d app`, hoặc tắt workflow trong Teams.
+
+## Chống spam form
+
+Form liên hệ (`/contact`) và form xin report (`/resources/reports/<slug>`) gửi bằng POST tới chính trang đó (server action). App đã có honeypot và giới hạn 5 lần / 10 phút cho mỗi IP (IPv6 tính theo dải /64), nhưng giới hạn này nằm trong bộ nhớ, mất khi khởi động lại. Hai lớp chặn thật nằm ở Cloudflare:
+
+**1. Rate limit trên Cloudflare** (Security → WAF → Rate limiting rules → Create rule):
+
+- Biểu thức (Edit expression):
+  `(http.request.method eq "POST" and (http.request.uri.path eq "/contact" or starts_with(http.request.uri.path, "/resources/reports/")))`
+- Đếm theo IP. Gói Free: 3 request / 10 giây, chặn (Block) 10 giây. Gói Pro trở lên: 5 request / 1 phút, chặn 10 phút.
+- Chỉ POST bị đếm, xem trang bình thường không ảnh hưởng.
+
+**2. Cloudflare Turnstile** (tùy chọn, bật bằng biến môi trường):
+
+1. Cloudflare dashboard → **Turnstile** → **Add widget**. Tên: `SAVIS forms`. Hostname: `savis-group.com` (thêm hostname staging nếu muốn thử ở đó). Widget mode: **Managed**. Không bật pre-clearance.
+2. Chép **Site key** và **Secret key**. Trên VPS, thêm vào `~/savis/.env`:
+   `TURNSTILE_SITE_KEY=<site key>` và `TURNSTILE_SECRET_KEY=<secret key>`. Secret key là bí mật, không gửi qua chat, không commit.
+3. Chép `docker-compose.yml` mới lên `~/savis` nếu chưa có, rồi `docker compose up -d app`.
+4. Kiểm tra: mở `/contact`, ô Turnstile hiện trên nút gửi; gửi thử một tin (ghi rõ là test trong nội dung) và xem nó vào Leads → Inquiries. Làm tương tự với một trang report.
+
+Tắt: xoá hai dòng đó (hoặc chỉ một) và chạy lại `docker compose up -d app`; form trở lại như trước. Ở máy dev, để thử có thể dùng cặp khoá thử của Cloudflare (luôn qua): site key `1x00000000000000000000AA`, secret key `1x0000000000000000000000000000000AA`.
+
+Lần gửi bị Turnstile từ chối không được lưu và không sang HubSpot; người dùng thấy "Please complete the security check and send again." và nội dung đã nhập vẫn giữ nguyên.
 
 ## Việc thường xuyên
 
