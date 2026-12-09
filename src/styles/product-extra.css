@@ -1,4 +1,7 @@
 /* Generated from the mockup: styles of the product detail extras. */
+/* A wide table scrolls inside its box on a phone instead of pushing the page sideways (article.css, which also sets
+   this, is not loaded on product pages). */
+.dt-tbl { overflow-x: auto; }
 @media (max-width: 640px) { .dt-tbl.reg-tbl { overflow: visible; } }
 @media (max-width: 640px) { .reg-tbl table, .reg-tbl tbody, .reg-tbl tr, .reg-tbl th, .reg-tbl td { display: block; width: 100% !important; min-width: 0px !important; } }
 @media (max-width: 640px) { .reg-tbl thead { display: none; } }

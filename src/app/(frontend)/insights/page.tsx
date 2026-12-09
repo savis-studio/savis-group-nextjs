@@ -56,7 +56,7 @@ function listing(group: InsightGroup, articles: ArticleSummary[]) {
     // A tab whose cards all carry one label (the Blog) has nothing to filter by.
     : used.size > 1 ? [...used].filter((c): c is string => Boolean(c)).sort((a, b) => a.localeCompare(b)) : [];
   const regions = byTopic ? NEWS_REGIONS.filter((r) => items.some((i) => i.region === r)) : [];
-  return <InsightListing items={items} categories={categories} regions={regions} rows={rows} />;
+  return <InsightListing items={items} categories={categories} regions={regions} rows={rows} view={group.id} />;
 }
 
 export default async function InsightsPage() {
@@ -222,7 +222,7 @@ export default async function InsightsPage() {
         <Section>
           <h2 className="sr-only">All case studies</h2>
           <p className="sv-view__intro">Customer stories: national trust infrastructure, bank CAs, remote signing, eKYC, open banking and digital government delivered by SAVIS.</p>
-          <CaseListing articles={all} />
+          <CaseListing articles={all} view="cases" />
         </Section>
         <NextSteps />
       </>
