@@ -11,22 +11,26 @@ export const isMcpRequest = (req: PayloadRequest): boolean =>
   req.payloadAPI === "MCP" || (req.user as { _strategy?: string } | null)?._strategy === "mcp-api-key";
 
 /**
- * An assistant may only save drafts; publishing stays with a person in the admin panel. Forced before Payload reads
- * the draft flag, so a draft saved over a published article leaves the live page as it is. It also may not write over
- * an article that someone has open in the editor.
+ * An assistant saves drafts: publishing stays with a person in the admin panel. Forced before Payload reads the draft
+ * flag, so a draft saved over a published article leaves the live page as it is. It also may not write over an article
+ * that someone has open in the editor.
+ *
+ * The exception is a key an administrator marked "Publish directly" (see `publishDirectField`): what it saves goes live
+ * at once, unless the call asks for `draft: true`. Every other limit below still applies to it, deleting included.
  */
 export const draftOnlyForMcp: CollectionBeforeOperationHook = ({ args, operation, req }) => {
   if (!isMcpRequest(req)) return args;
   if (operation === "delete") throw new APIError("Assistants cannot delete articles.", 403);
   if (operation !== "create" && operation !== "update") return args;
-  const incoming = args as { data?: Record<string, unknown> };
+  const incoming = args as { data?: Record<string, unknown>; draft?: boolean };
+  const publish = req.context?.mcpPublishDirect === true && incoming.draft !== true;
   return {
     ...args,
-    draft: true,
+    draft: !publish,
     overrideLock: false,
     publishAllLocales: false,
     unpublishAllLocales: false,
-    data: { ...incoming.data, _status: "draft" },
+    data: { ...incoming.data, _status: publish ? "published" : "draft" },
   };
 };
 
@@ -93,6 +97,19 @@ export const checkBodyForMcp: CollectionBeforeChangeHook = async ({ data, req })
   return data;
 };
 
+/** The key's switch for publishing straight to the website. Off unless an administrator turns it on, key by key. */
+const publishDirectField: Field = {
+  name: "publishDirect",
+  type: "checkbox",
+  label: "Publish directly",
+  defaultValue: false,
+  access: { create: adminOnlyField, update: adminOnlyField },
+  admin: {
+    position: "sidebar",
+    description: "Off: everything this key saves is a draft that a person publishes. On: articles it creates or updates go live on the website at once, without review (it still cannot delete). Turn on only for a key you trust.",
+  },
+};
+
 /** Lists images in the Media library, so an assistant can use an existing one instead of guessing an id. */
 const findMediaTool = {
   name: "findMedia",
@@ -119,7 +136,7 @@ const findMediaTool = {
 
 const ARTICLES = [
   "SAVIS website articles (research, regulatory news, press), written in English and shown at /insights/<slug>.",
-  "Everything saved here is a draft: a person reviews and publishes it in the admin panel. Deleting is not possible.",
+  "Unless your key is allowed to publish directly, everything saved here is a draft: a person reviews and publishes it in the admin panel; with that permission an article you save goes live on the website at once, so check it before sending, or pass draft: true to keep it as a draft. Deleting is not possible.",
   "Required: title; type (the article's Category on the website); summary (about 150 characters). cat is its Topic: required for news and press, left empty for the other categories.",
   `Allowed values: ${INSIGHT_SECTIONS.map((s) => `type ${s.value} (${s.label}) ${s.topics.length ? `with cat ${s.topics.join(" | ")}` : "with no cat"}`).join("; ")}.`,
   "slug (lowercase letters, digits and single hyphens, unique): send an empty string to have it made from the title.",
@@ -141,12 +158,18 @@ const ARTICLES = [
 export const savisMcp = mcpPlugin({
   collections: { insights: { description: ARTICLES, enabled: { find: true, create: true, update: true } } },
   mcp: { tools: [findMediaTool] },
+  // Remember on the request whether this key may publish; the article hook reads it.
+  overrideAuth: async (req, getDefaultMcpAccessSettings) => {
+    const settings = await getDefaultMcpAccessSettings();
+    req.context = { ...req.context, mcpPublishDirect: (settings as { publishDirect?: boolean }).publishDirect === true };
+    return settings;
+  },
   // Only administrators issue keys, and they choose which account a key acts as.
   overrideApiKeyCollection: (collection) => ({
     ...collection,
     access: { create: isAdmin, read: isAdmin, update: isAdmin, delete: isAdmin, unlock: isAdmin },
     hooks: { ...collection.hooks, afterChange: [auditChange], afterDelete: [auditDelete] },
-    fields: collection.fields.map((field): Field =>
+    fields: [...collection.fields, publishDirectField].map((field): Field =>
       field.type === "relationship" && field.name === "user"
         ? ({
             ...field,
