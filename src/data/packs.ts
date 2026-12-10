@@ -16,7 +16,7 @@ export const PACKS: Array<[name: string, who: string, what: string, products: st
   ["Fraud-Ready", "Banks and wallets with high fraud risk", "Transaction signing, FIDO2, Device Intelligence, Risk Engine, TrustShield, TrustSign Mobile", ["fraud-prevention", "trustshield", "device-intelligence"], ["fsi", "mob"]],
   ["Telco Identity & SIM Security", "Mobile operators and mobile money", "Remote subscriber onboarding with ID checks, anti SIM-swap OTP and device risk", ["trustonboard", "smartotp-plus", "device-intelligence"], ["mob", "fsi"]],
   ["Connected Vehicle & Device Security", "Automakers, fleets and transport operators", "Digital car keys, device identity and signed firmware, monitored by an AI SOC", ["digital-car-key", "iot-device-security", "savis-soc"], ["mob"]],
-  ["Quantum-Safe Data Center", "Data centres and large enterprises", "2 Quantum Safe Gateways, Zero Trust identity, certificate management, PQC assessment", ["quantum-safe-gateway", "crypto-agility", "quantum-readiness"], ["gov", "fsi", "mob"]],
+  ["Quantum-Safe Data Center", "Data centers and large enterprises", "2 Quantum Safe Gateways, Zero Trust identity, certificate management, PQC assessment", ["quantum-safe-gateway", "crypto-agility", "quantum-readiness"], ["gov", "fsi", "mob"]],
 ];
 
 /** Industry cluster of an industry page id (bfsi → fsi), or null when no pack is mapped. */

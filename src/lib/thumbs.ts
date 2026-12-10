@@ -125,10 +125,17 @@ const CARD_PAL = ["blue", "teal", "violet", "coral", "indigo", "amber", "cyan", 
 export const hashSeed = (x: string) => { let h = 7; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 export interface CardArt { art: string; pal: string; tag: string }
 
+/** Cards that link to a pillar page take the pillar's art, colour and tag (the mockup's `BYP`). */
+const PILLAR_CARD_ART: Record<string, [art: string, pal: string, tag: string]> = {
+  identity: ["face", "blue", "Identity"], cyber: ["shield", "cyan", "Security"], gov: ["gov", "indigo", "Government"],
+  finance: ["card", "teal", "Finance"], ai: ["ai", "violet", "AI & data"],
+};
+
 /** Cards of one row: the same colour never repeats on neighbours, as the mockup does. `index` is the card's place on the page. */
-export function pickCardArt(heading: string, text: string, index: number, prev?: CardArt): CardArt {
+export function pickCardArt(heading: string, text: string, index: number, prev?: CardArt, pillar?: string): CardArt {
   const seed = hashSeed(heading + index);
-  const hit = CARD_ART.find((r) => r[0].test(heading)) ?? CARD_ART.find((r) => r[0].test(text));
+  const byPillar = pillar ? PILLAR_CARD_ART[pillar] : undefined;
+  const hit = (byPillar && ([/(?:)/, ...byPillar] as const)) ?? CARD_ART.find((r) => r[0].test(heading)) ?? CARD_ART.find((r) => r[0].test(text));
   const alt = hit && CARD_ALT[hit[1]];
   let k: CardArt = hit
     ? { art: alt ? alt[seed % alt.length] : hit[1], pal: hit[2], tag: hit[3] }
@@ -145,4 +152,17 @@ export function productCardBanner(slug: string, section: string, i: number, head
   const rows = (productCards as unknown as Record<string, Array<[string, string, string, number, string, string]>>)[slug]?.filter((r) => r[0] === section);
   const r = heading ? rows?.find((x) => x[1] === heading) : rows?.[i];
   return r && { art: r[2], seed: r[3], pal: r[4], tag: r[5] };
+}
+
+/**
+ * Banners of the picture-less cards of a page, in page order, as the mockup's `vxCards` draws them: `pillar` for a card
+ * that links to a pillar page, otherwise the art comes from the heading and then the text.
+ */
+export function cardBanners(cards: Array<{ heading: string; text: string; pillar?: string }>): CardBanner[] {
+  let prev: CardArt | undefined;
+  return cards.map((c, i) => {
+    const k = pickCardArt(c.heading, c.text, i, prev, c.pillar);
+    prev = k;
+    return { ...k, seed: hashSeed(c.heading + i) };
+  });
 }
