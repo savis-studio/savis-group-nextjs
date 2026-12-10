@@ -1,10 +1,10 @@
 import type { CollectionConfig } from "payload";
-import { isAdmin, nobody } from "../access";
+import { hiddenFromRecruiters, isAdmin, nobody } from "../access";
 
 /** Append-only trail of content and account changes. Written by hooks only; admins can read it. */
 export const AuditLogs: CollectionConfig = {
   slug: "audit-logs",
-  admin: { useAsTitle: "label", group: "Security", defaultColumns: ["createdAt", "action", "collection", "label", "actor"] },
+  admin: { hidden: hiddenFromRecruiters, useAsTitle: "label", group: "Security", defaultColumns: ["createdAt", "action", "collection", "label", "actor"] },
   defaultSort: "-createdAt",
   access: { read: isAdmin, create: nobody, update: nobody, delete: nobody },
   fields: [

@@ -1,6 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionConfig, Field } from "payload";
-import { isAdmin, isStaff, publishedOrStaff } from "../access";
+import { canManageJobs, isAdmin, publishedOrJobStaff } from "../access";
 import { JOBS_TAG } from "../lib/cache-tags";
 import { DEFAULT_WORKING_HOURS, JOB_TEAMS, JOB_TYPES, STANDARD_OFFERS } from "../lib/job-options";
 import { validateSlug } from "../lib/slug";
@@ -45,7 +45,8 @@ export const Jobs: CollectionConfig = {
     description: "The open positions on /careers (Join the S-ers), each with its own page /careers/<slug>. Publish a job to show it; unpublish or delete it when it is filled.",
   },
   defaultSort: "order",
-  access: { read: publishedOrStaff, readVersions: isStaff, create: isStaff, update: isStaff, delete: isAdmin },
+  // Recruiters (HR) manage jobs as editors do. Deleting stays with admins: a filled job is unpublished instead.
+  access: { read: publishedOrJobStaff, readVersions: canManageJobs, create: canManageJobs, update: canManageJobs, delete: isAdmin },
   versions: { drafts: { validate: true }, maxPerDoc: 25 },
   defaultPopulate: { slug: true, title: true, _status: true },
   hooks: { afterChange: [afterChange, auditChange], afterDelete: [afterDelete, auditDelete] },

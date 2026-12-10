@@ -12,6 +12,7 @@ import * as migration_20261203_044522_mcp_find_media from './20261203_044522_mcp
 import * as migration_20261209_040000_mcp_publish_direct from './20261209_040000_mcp_publish_direct';
 import * as migration_20261210_060000_bulletins_from_3_nov from './20261210_060000_bulletins_from_3_nov';
 import * as migration_20261210_075122_jobs from './20261210_075122_jobs';
+import * as migration_20261210_092358_recruiter_role from './20261210_092358_recruiter_role';
 
 export const migrations = [
   {
@@ -77,11 +78,16 @@ export const migrations = [
   {
     up: migration_20261210_060000_bulletins_from_3_nov.up,
     down: migration_20261210_060000_bulletins_from_3_nov.down,
-    name: '20261210_060000_bulletins_from_3_nov'
+    name: '20261210_060000_bulletins_from_3_nov',
   },
   {
     up: migration_20261210_075122_jobs.up,
     down: migration_20261210_075122_jobs.down,
-    name: '20261210_075122_jobs'
+    name: '20261210_075122_jobs',
+  },
+  {
+    up: migration_20261210_092358_recruiter_role.up,
+    down: migration_20261210_092358_recruiter_role.down,
+    name: '20261210_092358_recruiter_role'
   },
 ];
