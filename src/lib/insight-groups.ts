@@ -1,3 +1,4 @@
+import { isRegulatory } from "./insight-facets";
 import type { ArticleSummary } from "./insights";
 
 // Mockup placeholders without a real date stay out of every tab.
@@ -21,8 +22,19 @@ export interface InsightGroup {
   lead: string;
   intro: string;
   latest: string;
+  /** The articles filed in this tab, one tab each: the link back from an article and the sitemap follow it. */
   pick: (n: ArticleSummary) => boolean;
+  /**
+   * The articles the tab lists, when more than its own. As in the mockup, News and Regulation also list the Tech
+   * bulletins on their subject, which keep their own tab as well.
+   */
+  lists?: (n: ArticleSummary) => boolean;
 }
+
+const bulletin = (n: ArticleSummary) => n.type === "bulletin" && dated(n);
+
+/** What a tab lists: its own articles and, for News and Regulation, the bulletins on their subject. */
+export const listedIn = (group: InsightGroup) => group.lists ?? group.pick;
 
 /** Tabs of the Insights area, in order (case studies sit before Blog). A tab with no articles is left out. */
 export const INSIGHT_GROUPS: InsightGroup[] = [
@@ -31,6 +43,7 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
     lead: "Industry and project news on digital identity, trust services and payments, from Vietnam and around the world.",
     intro: "Industry, regulation and project news from Vietnam and around the world - selected and summarised by SAVIS, with sources.",
     latest: "Latest news", pick: (n) => n.type === "news" && dated(n),
+    lists: (n) => (n.type === "news" && dated(n)) || (bulletin(n) && !isRegulatory(n)),
   },
   {
     id: "press", label: "Press Releases", title: "News from SAVIS Group", more: "All press releases",
@@ -43,6 +56,7 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
     lead: "Laws, standards and policy shaping digital identity, trust services and payments, in Vietnam and around the world.",
     intro: "Laws, decrees, standards and policy moves that change how identity, signatures and payments work.",
     latest: "Latest on regulation", pick: (n) => n.type === "regulation" && dated(n),
+    lists: (n) => (n.type === "regulation" && dated(n)) || (bulletin(n) && isRegulatory(n)),
   },
   {
     id: "insights", label: "Blog", title: "Expert analysis and guides", more: "All blog posts",
