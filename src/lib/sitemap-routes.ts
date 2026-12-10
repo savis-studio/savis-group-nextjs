@@ -72,5 +72,10 @@ export function dynamicRoutes(articles: NewsItem[] = getNews()): SitemapRoute[] 
 const reportRoutes = (slugs: string[]): SitemapRoute[] =>
   slugs.length ? [staticRoute("/resources/reports", true, 0.6), ...slugs.map((s) => staticRoute(`/resources/reports/${s}`, true, 0.5))] : [];
 
-export const readyRoutes = (articles?: NewsItem[], reports: string[] = []): SitemapRoute[] =>
-  [...STATIC_ROUTES, ...dynamicRoutes(articles), ...reportRoutes(reports)].filter((r) => r.ready);
+/** The open positions, one page each under /careers. */
+export interface JobRoute { slug: string; updatedAt?: string }
+const jobRoutes = (jobs: JobRoute[]): SitemapRoute[] =>
+  jobs.map((j) => ({ path: `/careers/${j.slug}`, ready: true, priority: 0.5, ...(j.updatedAt ? { lastModified: j.updatedAt } : {}) }));
+
+export const readyRoutes = (articles?: NewsItem[], reports: string[] = [], jobs: JobRoute[] = []): SitemapRoute[] =>
+  [...STATIC_ROUTES, ...dynamicRoutes(articles), ...reportRoutes(reports), ...jobRoutes(jobs)].filter((r) => r.ready);

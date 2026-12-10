@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import DATA from "@/data/mockup/careers-sections.json";
 import "@/styles/careers.css";
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-/** Everything of the Careers page under the hero, as the mockup draws it: life photos, what you would build, teams, perks, open positions (team filter and search) and life at SAVIS. */
-export function CareersBody() {
+/** Everything of the Careers page under the hero, as the mockup draws it: life photos, what you would build, teams, perks, open positions from the CMS (team filter and search) and life at SAVIS. */
+export function CareersBody({ html }: { html: string }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const sec = root.current?.querySelector<HTMLElement>("#open-roles");
@@ -34,6 +33,6 @@ export function CareersBody() {
     dep.addEventListener("change", run);
     q.addEventListener("input", run);
     return () => { dep.removeEventListener("change", run); q.removeEventListener("input", run); };
-  }, []);
-  return <div ref={root} dangerouslySetInnerHTML={{ __html: DATA.sections.join("\n") }} />;
+  }, [html]);
+  return <div ref={root} dangerouslySetInnerHTML={{ __html: html }} />;
 }

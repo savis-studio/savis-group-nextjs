@@ -9,6 +9,7 @@ import { AuditLogs } from "./collections/AuditLogs";
 import { DocumentRequests } from "./collections/DocumentRequests";
 import { Industries } from "./collections/Industries";
 import { Insights } from "./collections/Insights";
+import { Jobs } from "./collections/Jobs";
 import { Inquiries } from "./collections/Inquiries";
 import { Media } from "./collections/Media";
 import { Pillars } from "./collections/Pillars";
@@ -30,7 +31,7 @@ const origins = [serverURL, ...(process.env.ALLOWED_ORIGINS ?? "").split(",").ma
 export default buildConfig({
   serverURL,
   admin: { user: Users.slug, importMap: { baseDir: path.resolve(dirname) } },
-  collections: [Users, Media, Pillars, Industries, Insights, Reports, Inquiries, DocumentRequests, AuditLogs],
+  collections: [Users, Media, Pillars, Industries, Insights, Reports, Jobs, Inquiries, DocumentRequests, AuditLogs],
   editor: lexicalEditor(),
   plugins: [savisMcp],
   secret: process.env.PAYLOAD_SECRET ?? "",
