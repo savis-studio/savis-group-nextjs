@@ -57,7 +57,7 @@ async function build(): Promise<SearchEntry[]> {
   const reports = await getReports();
   if (reports.length) out.push({ t: "Reports", u: "/resources/reports", k: "Page", s: "Reports and whitepaper series from SAVIS experts.", x: "whitepapers research" });
   for (const r of reports) out.push({ t: r.title, u: reportPath(r.slug), k: r.kind, s: clip(r.subtitle, 140), x: `${r.topic} ${r.series?.name ?? ""}` });
-  for (const j of await getJobs()) out.push({ t: j.title, u: jobPath(j.slug), k: "Job", s: clip(j.summary, 140), x: `careers jobs hiring tuyen dung ${j.teamLabel} ${j.location}` });
+  for (const j of (await getJobs()) ?? []) out.push({ t: j.title, u: jobPath(j.slug), k: "Job", s: clip(j.summary, 140), x: `careers jobs hiring tuyen dung ${j.teamLabel} ${j.location}` });
   return out;
 }
 

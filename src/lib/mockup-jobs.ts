@@ -1,7 +1,6 @@
 /**
  * The open positions drawn in the mockup (src/data/mockup/careers-sections.json), read into the fields of the Payload
- * "jobs" collection. `npm run import:jobs` creates them in the CMS; the website shows them only while it cannot read the
- * CMS (during `next build` and in local development without a database).
+ * "jobs" collection, for `npm run import:jobs`. (While the CMS cannot be read, /careers shows the mockup's section itself.)
  */
 import DATA from "@/data/mockup/careers-sections.json";
 import type { Job } from "@/payload-types";

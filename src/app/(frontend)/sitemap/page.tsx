@@ -73,7 +73,7 @@ export default async function SitemapPage() {
       <Section>
         <SectionHead eyebrow="Company" title="Company and resources" />
         <Block title="Company and resources" entries={COMPANY} />
-        <Block title="Open positions" entries={jobs.map((j): Entry => [j.title, jobPath(j.slug)])} />
+        <Block title="Open positions" entries={(jobs ?? []).map((j): Entry => [j.title, jobPath(j.slug)])} />
       </Section>
     </PageShell>
   );

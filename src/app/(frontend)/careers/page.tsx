@@ -15,8 +15,9 @@ export const revalidate = 60;
 const OPEN_ROLES = /<section class="sv-section jb-sec" id="open-roles">/;
 const ROLES_LINK = /<p class="muted"[^>]*>Open roles: <a href="#open-roles"[^<]*<\/a><\/p>/;
 
-/** The page body: the mockup sections, with the open positions taken from the CMS. */
-function sections(jobs: JobPost[]): string {
+/** The page body: the mockup sections, with the open positions taken from the CMS (the mockup's own list while it cannot be read). */
+function sections(jobs: JobPost[] | null): string {
+  if (!jobs) return DATA.sections.join("\n");
   return DATA.sections
     .map((s) => (OPEN_ROLES.test(s) ? renderOpenRoles(jobs) : s.replace(ROLES_LINK, openRolesLink(jobs.length))))
     .join("\n");

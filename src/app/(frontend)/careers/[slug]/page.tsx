@@ -43,7 +43,7 @@ function Points({ title, items }: { title: string; items: readonly string[] }) {
 export default async function JobPage({ params }: Props) {
   const j = await getJob((await params).slug);
   if (!j) notFound();
-  const others = (await getJobs()).filter((o) => o.slug !== j.slug).sort((a, b) => Number(b.team === j.team) - Number(a.team === j.team)).slice(0, 3);
+  const others = ((await getJobs()) ?? []).filter((o) => o.slug !== j.slug).sort((a, b) => Number(b.team === j.team) - Number(a.team === j.team)).slice(0, 3);
   const facts: Array<[string, string]> = [
     ["Team", j.teamLabel],
     ["Location", j.location],

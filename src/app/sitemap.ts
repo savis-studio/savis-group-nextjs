@@ -9,7 +9,7 @@ export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [articles, reports, jobs] = await Promise.all([getArticles(), getReports(), getJobs()]);
-  return readyRoutes(articles, reports.map((r) => r.slug), jobs).map((r) => ({
+  return readyRoutes(articles, reports.map((r) => r.slug), jobs ?? []).map((r) => ({
     url: absoluteUrl(r.path),
     ...(r.lastModified ? { lastModified: r.lastModified } : {}),
     priority: r.priority,
