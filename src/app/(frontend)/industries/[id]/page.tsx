@@ -13,6 +13,7 @@ import { BannerCard, Thumb } from "@/components/ui/Thumb";
 import { cardBanners, productThumb } from "@/lib/thumbs";
 import { PILLAR_SCENES } from "@/data/pillar-scenes";
 import { productScene } from "@/data/product-scenes";
+import SCENES from "@/data/mockup/industry-scenes.json";
 import {
   casesOfIndustry, getCaseCategories, getIndustries, getIndustry, getProduct, pillarById, roleTags, useCasesOfIndustry,
 } from "@/lib/content";
@@ -55,8 +56,8 @@ export default async function IndustryPage({ params }: Props) {
   const focus = (FOCUS[ind.id] ?? featured.slice(0, 3).map((p) => ({ title: p.name, desc: p.desc, href: `/products/${p.slug}`, thumb: p.slug, cta: "See the product" })))
     .flatMap((f) => {
       const p = getProduct(f.thumb);
-      // The product's hero scene without its caption, as the mockup's "In focus" band draws it.
-      return p ? [{ ...f, desc: f.desc ?? p.desc, p, scene: productScene(p.slug)?.replace(/<span class="s3-label">[^<]*<\/span>/, "") }] : [];
+      // The scene the mockup's "In focus" band draws: the product's hero scene without its caption, or a scene taken from the band.
+      return p ? [{ ...f, desc: f.desc ?? p.desc, p, scene: (SCENES.focus as Record<string, string>)[p.slug] ?? productScene(p.slug)?.replace(/<span class="s3-label">[^<]*<\/span>/, "") }] : [];
     });
 
   // Picture-less cards (pillars, then use cases) get the mockup's generated banners, counted in page order.
