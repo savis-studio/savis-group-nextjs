@@ -36,12 +36,12 @@ export const NEWS_TOPIC_RULES: Array<[topic: string, words: RegExp]> = [
   ["Digital identity & trust", /./],
 ];
 
-/** The daily radar of Tech Bulletins starts on this day; earlier sourced news stays under News. */
-export const BULLETINS_FROM = "2026-11-18";
+/** Tech Bulletins start on this day, like the mockup; news without sources and any news before it stays under News. */
+export const BULLETINS_FROM = "2026-11-03";
 
 /**
  * The Category and Topic for an article recorded the old way (a section of blog, news or press and a free category),
- * as in the bundled mockup data. The database migration 20261202 applies the same rules.
+ * as in the bundled mockup data. The database migrations 20261202 and 20261210 apply the same rules.
  */
 export function fileArticle(a: { type: string; cat: string; iso?: string; sources?: unknown[]; topic?: string; text?: string }): { type: string; cat: string } {
   if (a.type === "news") {
