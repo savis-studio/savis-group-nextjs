@@ -1,6 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionConfig, Field } from "payload";
-import { adminOnlyField, isAdmin, isStaff, publishedOrStaff } from "../access";
+import { adminOnlyField, hiddenFromRecruiters, isAdmin, isStaff, publishedOrStaff } from "../access";
 import products from "../data/mockup/products.json";
 import { REPORTS_TAG } from "../lib/cache-tags";
 import { REPORT_KINDS, REPORT_PALETTES } from "../lib/report-options";
@@ -44,7 +44,7 @@ const textList = (name: string, label: string, singular: string, description?: s
 export const Reports: CollectionConfig = {
   slug: "reports",
   labels: { singular: "Report or whitepaper", plural: "Reports & whitepapers" },
-  admin: {
+  admin: { hidden: hiddenFromRecruiters,
     useAsTitle: "title",
     defaultColumns: ["title", "_status", "kind", "series.name", "publishedAt"],
     description: "The web pages under /resources/reports. Do not upload the documents here: files in Media are public.",

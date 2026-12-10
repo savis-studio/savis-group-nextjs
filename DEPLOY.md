@@ -173,6 +173,18 @@ Chỉ link tới mục đã publish được đổi, nên có thể chạy lại
 
 Sau khi rollback, `.deploy-previous` trỏ vào bản lỗi: đừng chạy lại lệnh rollback.
 
+## Vai trò trong admin
+
+Mỗi user có một hoặc nhiều vai trò. Chỉ Admin đổi được vai trò, kể cả của chính mình.
+
+| Vai trò | Được làm |
+|---|---|
+| **Admin** | Mọi thứ: user, khoá MCP, nhật ký, xoá nội dung. |
+| **Editor** | Mọi nội dung website (bài viết, report, ảnh, tin tuyển dụng, menu) và đọc leads. Không xoá được. |
+| **Recruiter** | Chỉ **Jobs (Careers)**: tạo, sửa, đăng, gỡ tin tuyển dụng. Các mục khác bị ẩn và không có quyền. Không xoá được tin: gỡ bằng cách chuyển về Draft. |
+
+Tạo tài khoản cho HR: **Security → Users → Create New**, nhập email và mật khẩu tạm, chọn vai trò **Recruiter (job postings only)**, bỏ **Editor**, **Save**. Gửi mật khẩu tạm qua kênh riêng và nhờ người đó đổi ngay.
+
 ## Bản nháp và MCP
 
 **Bản nháp.** Bài viết có `Save Draft` và `Publish changes`. Website chỉ đọc bài đã xuất bản. Migration `drafts_mcp` đánh dấu mọi bài đang có là đã xuất bản. Rollback qua migration này phải khôi phục database (mục Rollback): code cũ không biết trạng thái nháp nên sẽ hiện cả bài nháp.

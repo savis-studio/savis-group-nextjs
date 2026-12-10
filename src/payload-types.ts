@@ -160,7 +160,10 @@ export interface PayloadMcpApiKeyAuthOperations {
  */
 export interface User {
   id: number;
-  roles: ('admin' | 'editor')[];
+  /**
+   * Admin: everything. Editor: all website content. Recruiter: only Jobs (Careers), for HR.
+   */
+  roles: ('admin' | 'editor' | 'recruiter')[];
   updatedAt: string;
   createdAt: string;
   email: string;

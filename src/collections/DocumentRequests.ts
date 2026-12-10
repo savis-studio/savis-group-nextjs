@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { isAdmin, isStaff, nobody } from "../access";
+import { hiddenFromRecruiters, isAdmin, isStaff, nobody } from "../access";
 import { auditChange, auditDelete } from "./audit";
 
 /**
@@ -11,7 +11,7 @@ import { auditChange, auditDelete } from "./audit";
 export const DocumentRequests: CollectionConfig = {
   slug: "document-requests",
   labels: { singular: "Document request", plural: "Document requests" },
-  admin: { useAsTitle: "email", group: "Leads", defaultColumns: ["createdAt", "email", "company", "documentTitle", "status"] },
+  admin: { hidden: hiddenFromRecruiters, useAsTitle: "email", group: "Leads", defaultColumns: ["createdAt", "email", "company", "documentTitle", "status"] },
   defaultSort: "-createdAt",
   access: { read: isStaff, create: nobody, update: isStaff, delete: isAdmin },
   hooks: { afterChange: [auditChange], afterDelete: [auditDelete] },

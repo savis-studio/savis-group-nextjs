@@ -1,7 +1,7 @@
 import { BlocksFeature, HeadingFeature, LinkFeature, UploadFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
 import { revalidatePath, revalidateTag } from "next/cache";
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionBeforeChangeHook, CollectionConfig } from "payload";
-import { isAdmin, isStaff, publishedOrStaff } from "../access";
+import { hiddenFromRecruiters, isAdmin, isStaff, publishedOrStaff } from "../access";
 import { insightBlocks } from "../blocks/insights";
 import { INSIGHTS_TAG } from "../lib/cache-tags";
 import { INSIGHT_SECTIONS, topicsOf, validateTopic } from "../lib/insight-categories";
@@ -59,7 +59,7 @@ const clearTopic: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
 export const Insights: CollectionConfig = {
   slug: "insights",
   labels: { singular: "Article", plural: "Articles (Insights & News)" },
-  admin: { useAsTitle: "title", defaultColumns: ["title", "_status", "type", "cat", "publishedAt"] },
+  admin: { hidden: hiddenFromRecruiters, useAsTitle: "title", defaultColumns: ["title", "_status", "type", "cat", "publishedAt"] },
   defaultSort: "-publishedAt",
   access: { read: publishedOrStaff, readVersions: isStaff, create: isStaff, update: isStaff, delete: isAdmin },
   // "Save draft" keeps work off the site until "Publish changes". Drafts are validated like published articles.

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { adminOnlyField, isAdmin, isAdminOrSelf } from "../access";
+import { adminOnlyField, isAdmin, isAdminOrSelf, isPanelUser } from "../access";
 import { auditChange, auditDelete } from "./audit";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -14,8 +14,8 @@ export const Users: CollectionConfig = {
     cookies: { secure: isProd, sameSite: "Lax" },
   },
   access: {
-    // Only staff may open the admin panel.
-    admin: ({ req }) => isStaffUser(req.user),
+    // Only staff (admins, editors, recruiters) may open the admin panel.
+    admin: ({ req }) => isPanelUser(req.user),
     create: isAdmin,
     read: isAdminOrSelf,
     update: isAdminOrSelf,
@@ -47,13 +47,10 @@ export const Users: CollectionConfig = {
       options: [
         { label: "Admin", value: "admin" },
         { label: "Editor", value: "editor" },
+        { label: "Recruiter (job postings only)", value: "recruiter" },
       ],
+      admin: { description: "Admin: everything. Editor: all website content. Recruiter: only Jobs (Careers), for HR." },
       access: { create: adminOnlyField, update: adminOnlyField },
     },
   ],
 };
-
-function isStaffUser(user: unknown): boolean {
-  const roles = (user as { roles?: unknown } | null)?.roles;
-  return Array.isArray(roles) && (roles.includes("admin") || roles.includes("editor"));
-}

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { isAdmin, isStaff, nobody } from "../access";
+import { hiddenFromRecruiters, isAdmin, isStaff, nobody } from "../access";
 import { auditChange, auditDelete } from "./audit";
 import { INQUIRY_SERVICES, INQUIRY_TOPICS } from "../lib/contact-options";
 
@@ -12,7 +12,7 @@ export { INQUIRY_SERVICES, INQUIRY_TOPICS };
  */
 export const Inquiries: CollectionConfig = {
   slug: "inquiries",
-  admin: { useAsTitle: "email", group: "Leads", defaultColumns: ["createdAt", "name", "organization", "topic", "status"] },
+  admin: { hidden: hiddenFromRecruiters, useAsTitle: "email", group: "Leads", defaultColumns: ["createdAt", "name", "organization", "topic", "status"] },
   defaultSort: "-createdAt",
   access: { read: isStaff, create: nobody, update: isStaff, delete: isAdmin },
   hooks: { afterChange: [auditChange], afterDelete: [auditDelete] },

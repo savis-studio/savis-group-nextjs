@@ -1,5 +1,5 @@
 import type { CollectionAfterReadHook, CollectionConfig } from "payload";
-import { isAdmin, isStaff, publicRead } from "../access";
+import { hiddenFromRecruiters, isAdmin, isStaff, publicRead } from "../access";
 import { auditChange, auditDelete } from "./audit";
 import { revalidateMediaUsers, revalidateMediaUsersAfterDelete } from "./revalidate";
 
@@ -20,6 +20,7 @@ const publicFileUrls: CollectionAfterReadHook = ({ doc }) => {
 
 export const Media: CollectionConfig = {
   slug: "media",
+  admin: { hidden: hiddenFromRecruiters },
   access: { read: publicRead, create: isStaff, update: isStaff, delete: isAdmin },
   hooks: { afterChange: [revalidateMediaUsers, auditChange], afterDelete: [revalidateMediaUsersAfterDelete, auditDelete], afterRead: [publicFileUrls] },
   upload: {
