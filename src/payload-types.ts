@@ -74,6 +74,7 @@ export interface Config {
     industries: Industry;
     insights: Insight;
     reports: Report;
+    jobs: Job;
     inquiries: Inquiry;
     'document-requests': DocumentRequest;
     'audit-logs': AuditLog;
@@ -91,6 +92,7 @@ export interface Config {
     industries: IndustriesSelect<false> | IndustriesSelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
     reports: ReportsSelect<false> | ReportsSelect<true>;
+    jobs: JobsSelect<false> | JobsSelect<true>;
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     'document-requests': DocumentRequestsSelect<false> | DocumentRequestsSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
@@ -209,6 +211,8 @@ export interface Media {
   };
 }
 /**
+ * Solution pillars in the menus. Changes here only affect the header and footer menus. The pages themselves (/solutions/...) are not read from here, so a new entry links to a missing page and a changed name or slug does not change the page. Only an administrator can add entries.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pillars".
  */
@@ -241,6 +245,8 @@ export interface Pillar {
   createdAt: string;
 }
 /**
+ * Industry names in the menus. Changes here only affect the header and footer menus. The pages themselves (/industries/...) are not read from here, so a new entry links to a missing page and a changed name or slug does not change the page. Only an administrator can add entries.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "industries".
  */
@@ -270,6 +276,9 @@ export interface Insight {
    * The label on the article's card. Its choices follow the Category.
    */
   cat?: string | null;
+  /**
+   * Left empty on a published article, it is filled from the Date label, or with the day of publication.
+   */
   publishedAt?: string | null;
   /**
    * Shown on cards when no exact date is known, e.g. “Mar 2026”.
@@ -480,6 +489,75 @@ export interface Report {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * The open positions on /careers (Join the S-ers), each with its own page /careers/<slug>. Publish a job to show it; unpublish or delete it when it is filled.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs".
+ */
+export interface Job {
+  id: number;
+  title: string;
+  /**
+   * Address of the job page: /careers/<slug>. Leave empty to make it from the title when you save. Changing it later breaks shared links.
+   */
+  slug: string;
+  team: 'technology' | 'business' | 'corporate';
+  location: string;
+  employmentType: 'FULL_TIME' | 'PART_TIME' | 'CONTRACTOR' | 'INTERN' | 'TEMPORARY';
+  /**
+   * Number of people wanted.
+   */
+  openings?: number | null;
+  /**
+   * Shown as “Salary: …”. Empty hides it.
+   */
+  salary?: string | null;
+  /**
+   * Shown on the job page and to Google.
+   */
+  postedAt: string;
+  /**
+   * Optional. After this day the job leaves the site by itself.
+   */
+  validThrough?: string | null;
+  /**
+   * Lower numbers show first within the team.
+   */
+  order?: number | null;
+  /**
+   * Adds a red HOT label to the job.
+   */
+  hot?: boolean | null;
+  /**
+   * One or two sentences: under the title in the list, at the top of the job page and as its search description.
+   */
+  summary: string;
+  responsibilities: {
+    text: string;
+    id?: string | null;
+  }[];
+  requirements: {
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Leave empty for the standard SAVIS package (5 points: pay and bonuses, insurance, training, projects, culture).
+   */
+  offers?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Empty hides the “Working hours” part.
+   */
+  workingHours?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inquiries".
  */
@@ -594,6 +672,16 @@ export interface PayloadMcpApiKey {
      */
     update?: boolean | null;
   };
+  'payload-mcp-tool'?: {
+    /**
+     * Search the website's Media library (images and PDFs) by file name or alt text, newest first. Returns id, alt, file name, public url and size. Use the id for an article's cover or for an image or gallery photo in the body. Only images that are already in the library can be used.
+     */
+    findMedia?: boolean | null;
+  };
+  /**
+   * Off: everything this key saves is a draft that a person publishes. On: articles it creates or updates go live on the website at once, without review (it still cannot delete). Turn on only for a key you trust.
+   */
+  publishDirect?: boolean | null;
   updatedAt: string;
   createdAt: string;
   enableAPIKey?: boolean | null;
@@ -649,6 +737,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'reports';
         value: number | Report;
+      } | null)
+    | ({
+        relationTo: 'jobs';
+        value: number | Job;
       } | null)
     | ({
         relationTo: 'inquiries';
@@ -939,6 +1031,46 @@ export interface ReportsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs_select".
+ */
+export interface JobsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  team?: T;
+  location?: T;
+  employmentType?: T;
+  openings?: T;
+  salary?: T;
+  postedAt?: T;
+  validThrough?: T;
+  order?: T;
+  hot?: T;
+  summary?: T;
+  responsibilities?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  requirements?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  offers?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  workingHours?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inquiries_select".
  */
 export interface InquiriesSelect<T extends boolean = true> {
@@ -1008,6 +1140,12 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         create?: T;
         update?: T;
       };
+  'payload-mcp-tool'?:
+    | T
+    | {
+        findMedia?: T;
+      };
+  publishDirect?: T;
   updatedAt?: T;
   createdAt?: T;
   enableAPIKey?: T;

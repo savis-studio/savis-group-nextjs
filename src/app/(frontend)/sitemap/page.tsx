@@ -6,6 +6,7 @@ import { Section, SectionHead } from "@/components/ui";
 import { getCases, getDetailSlugs, getIndustries, getPillars, getProduct, getProducts, getUseCases, groupsOfPillar } from "@/lib/content";
 import { INSIGHT_GROUPS, cmsCases, newestFirst } from "@/lib/insight-groups";
 import { getArticles } from "@/lib/insights";
+import { getJobs, jobPath } from "@/lib/jobs";
 import { getReports, reportPath } from "@/lib/reports";
 import { buildMetadata } from "@/lib/seo";
 
@@ -40,7 +41,7 @@ function Block({ title, entries }: { title: string; entries: Entry[] }) {
 }
 
 export default async function SitemapPage() {
-  const [articles, reports] = await Promise.all([getArticles(), getReports()]);
+  const [articles, reports, jobs] = await Promise.all([getArticles(), getReports(), getJobs()]);
   const pillars = getPillars();
   const solutions: Entry[] = [["All solutions", "/solutions"], ...pillars.flatMap((p): Entry[] => [
     [p.name, `/solutions/${p.id}`],
@@ -72,6 +73,7 @@ export default async function SitemapPage() {
       <Section>
         <SectionHead eyebrow="Company" title="Company and resources" />
         <Block title="Company and resources" entries={COMPANY} />
+        <Block title="Open positions" entries={(jobs ?? []).map((j): Entry => [j.title, jobPath(j.slug)])} />
       </Section>
     </PageShell>
   );

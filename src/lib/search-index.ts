@@ -4,8 +4,9 @@ import products from "@/data/mockup/products.json";
 import useCases from "@/data/mockup/use-cases.json";
 import { getCases, getPillars } from "./content";
 import { getArticles } from "./insights";
-import { INSIGHTS_TAG, REPORTS_TAG } from "./cache-tags";
+import { INSIGHTS_TAG, JOBS_TAG, REPORTS_TAG } from "./cache-tags";
 import { isBuilding } from "./cms-fallback";
+import { getJobs, jobPath } from "./jobs";
 import { getReports, reportPath } from "./reports";
 import { clip } from "./seo";
 import type { SearchEntry } from "./search";
@@ -56,10 +57,11 @@ async function build(): Promise<SearchEntry[]> {
   const reports = await getReports();
   if (reports.length) out.push({ t: "Reports", u: "/resources/reports", k: "Page", s: "Reports and whitepaper series from SAVIS experts.", x: "whitepapers research" });
   for (const r of reports) out.push({ t: r.title, u: reportPath(r.slug), k: r.kind, s: clip(r.subtitle, 140), x: `${r.topic} ${r.series?.name ?? ""}` });
+  for (const j of (await getJobs()) ?? []) out.push({ t: j.title, u: jobPath(j.slug), k: "Job", s: clip(j.summary, 140), x: `careers jobs hiring tuyen dung ${j.teamLabel} ${j.location}` });
   return out;
 }
 
-const cached = unstable_cache(build, ["search-index"], { tags: [INSIGHTS_TAG, REPORTS_TAG], revalidate: 3600 });
+const cached = unstable_cache(build, ["search-index"], { tags: [INSIGHTS_TAG, REPORTS_TAG, JOBS_TAG], revalidate: 3600 });
 
 /** The search index. While `next build` runs there is no database, so it is built uncached from the bundled data. */
 export const getSearchIndex = (): Promise<SearchEntry[]> => (isBuilding() ? build() : cached());

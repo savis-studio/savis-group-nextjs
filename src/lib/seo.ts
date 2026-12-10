@@ -145,3 +145,28 @@ export const softwareLd = (p: { name: string; description: string; path: string;
   applicationCategory: p.category ?? "SecurityApplication",
   publisher: orgRef(),
 });
+
+/**
+ * A job for Google for Jobs. The description is the job's text as HTML (Google asks for the full description);
+ * `validThrough` ends the listing on its closing day.
+ */
+export const jobPostingLd = (j: {
+  title: string; descriptionHtml: string; path: string; datePosted: string; validThrough?: string;
+  employmentType: string; openings: number;
+  /** A full street address, or only a place name. */
+  address: { streetAddress?: string; addressLocality: string; addressCountry?: string };
+}): Json => ({
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: j.title,
+  description: j.descriptionHtml,
+  identifier: { "@type": "PropertyValue", name: SITE_NAME, value: j.path.split("/").pop() },
+  datePosted: j.datePosted.slice(0, 10),
+  ...(j.validThrough ? { validThrough: `${j.validThrough.slice(0, 10)}T23:59:59+07:00` } : {}),
+  employmentType: j.employmentType,
+  totalJobOpenings: j.openings,
+  hiringOrganization: { "@type": "Organization", name: SITE_NAME, sameAs: SITE_ORIGIN, logo: absoluteUrl("/brand/savis-mark.png") },
+  jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", ...j.address } },
+  directApply: false,
+  url: absoluteUrl(j.path),
+});
