@@ -22,6 +22,7 @@
     "seed": "payload run src/seed/index.ts",
     "import:insights": "payload run scripts/import-insights.ts",
     "backfill:published-at": "payload run scripts/backfill-published-at.ts",
+    "import:jobs": "payload run scripts/import-jobs.ts",
     "import:reports": "payload run scripts/import-reports.ts",
     "link:reports": "payload run scripts/link-reports.ts",
     "check:insights": "payload run scripts/check-insights.tsx",
