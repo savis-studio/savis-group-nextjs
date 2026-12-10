@@ -119,8 +119,20 @@ fi
 [[ -n "$CURRENT" && "$CURRENT" != "$TAG" ]] && echo "$CURRENT" > .deploy-previous
 echo "$TAG" > .deploy-current
 
-# 7. Housekeeping: keep the last 14 backups, drop dangling images.
+# 7. Housekeeping: keep the last 14 backups. Of the SAVIS images keep the newest KEEP_IMAGES tags (default 3) and the
+#    running and previous ones; older tags are still in GHCR, so an older rollback pulls its tag again. Each deploy
+#    adds about 0.7 GB and `docker image prune` alone removes only untagged images (on 10 December 2026, 118 old tags
+#    held 37 GB). Cleaning never fails the deploy.
 ls -1t backups/*.dump 2>/dev/null | tail -n +15 | xargs -r rm --
+KEEP_IMAGES="${KEEP_IMAGES:-3}"
+PREVIOUS="$(cat .deploy-previous 2>/dev/null || true)"
+for repo in ghcr.io/savis-studio/savis-app ghcr.io/savis-studio/savis-tools; do
+  docker images "$repo" --format '{{.CreatedAt}}|{{.Tag}}' | sort -r | cut -d'|' -f2 | tail -n +"$((KEEP_IMAGES + 1))" |
+    while read -r old; do
+      [[ -z "$old" || "$old" == "$TAG" || "$old" == "$PREVIOUS" ]] && continue
+      docker rmi "$repo:$old" >/dev/null 2>&1 || echo "Could not remove $repo:$old (still in use?)" >&2
+    done
+done
 docker image prune -f >/dev/null
 
 echo "Deployed ${TAG}."
