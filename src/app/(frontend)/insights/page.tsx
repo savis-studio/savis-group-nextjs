@@ -14,7 +14,7 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { getCaseCategories, getCases } from "@/lib/content";
 import { NEWS_REGIONS, NEWS_TOPICS, newsFacets } from "@/lib/insight-facets";
-import { EXPERT_SERIES, INSIGHT_GROUPS, cmsCases, newestFirst, type InsightGroup } from "@/lib/insight-groups";
+import { EXPERT_SERIES, INSIGHT_GROUPS, cmsCases, listedIn, newestFirst, type InsightGroup } from "@/lib/insight-groups";
 import { getArticles, type ArticleSummary } from "@/lib/insights";
 import { listArt } from "@/lib/list-art";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
@@ -62,18 +62,11 @@ function listing(group: InsightGroup, articles: ArticleSummary[]) {
 export default async function InsightsPage() {
   const all = await getArticles();
   const groups = INSIGHT_GROUPS
-    .map((group) => ({ group, articles: all.filter(group.pick).sort(newestFirst) }))
+    .map((group) => ({ group, articles: all.filter(listedIn(group)).sort(newestFirst) }))
     .filter((g) => g.articles.length > 0);
   const tabs = groups.map((g) => g.group);
   const byId = new Map(groups.map((g) => [g.group.id, g]));
-  // As in the mockup, the News and Regulation rows also take the newest bulletins, which have their own tab as well.
-  const regulatory = (n: ArticleSummary) => newsFacets(n).topic === "Regulation & Policy";
-  const bulletinItems = byId.get("bulletins")?.articles ?? [];
-  const rows = OVERVIEW.flatMap((id) => byId.get(id) ?? []).map((row) => {
-    if (row.group.id !== "news" && row.group.id !== "regulation") return row;
-    const extra = bulletinItems.filter((n) => regulatory(n) === (row.group.id === "regulation"));
-    return { ...row, articles: [...row.articles, ...extra].sort(newestFirst) };
-  });
+  const rows = OVERVIEW.flatMap((id) => byId.get(id) ?? []);
   const bulletins = byId.get("bulletins");
   const expert = EXPERT_SERIES.flatMap(([slug, sector]) => {
     const item = all.find((n) => n.id === slug);

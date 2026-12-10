@@ -188,7 +188,7 @@ export default async function ProductPage({ params }: Props) {
               return { prev: k, cards: acc.cards };
             }, { cards: [] }).cards}
           </div>}
-          {ov && <div dangerouslySetInnerHTML={{ __html: ov.extra }} />}
+          {ov && <div className="sv-pextra" dangerouslySetInnerHTML={{ __html: ov.extra }} />}
           {tables?.map((t, i) => t.columns && t.rows ? (
             <div key={i} style={{ marginTop: "var(--space-30)" }}>
               {t.title && <h3 style={{ margin: "0 0 12px", fontSize: 20 }}>{t.title}</h3>}

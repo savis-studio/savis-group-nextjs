@@ -54,7 +54,7 @@ Mẫu ở `.env.example`. Không commit file này.
 
 Audit trong CI chỉ thấy nội dung đóng gói sẵn trong mã: không kiểm tra nội dung trên CMS, form, `/admin` hay giao diện.
 
-`deploy.sh` làm theo thứ tự: chụp `pg_dump` vào `backups/` → kéo image → chạy migration → nhập bài mới (mặc định; bỏ qua bằng `--skip-import`) → khởi động lại → chờ `healthy` → làm nóng trang → ghi tag đang chạy (`.deploy-current`) và tag trước đó (`.deploy-previous`). Giữ 14 bản backup gần nhất.
+`deploy.sh` làm theo thứ tự: chụp `pg_dump` vào `backups/` → kéo image → chạy migration → nhập bài mới (mặc định; bỏ qua bằng `--skip-import`) → khởi động lại → chờ `healthy` → làm nóng trang → ghi tag đang chạy (`.deploy-current`) và tag trước đó (`.deploy-previous`). Giữ 14 bản backup gần nhất và 3 bản image SAVIS mới nhất (cùng bản đang chạy và bản trước đó; đổi số bằng `KEEP_IMAGES=5 ./deploy.sh ...`). Bản image cũ hơn vẫn còn trên GHCR, rollback về đó thì `deploy.sh` kéo lại.
 
 - **Nhập bài** chỉ tạo bài trong `src/data/mockup/news.json` mà CMS chưa có; bài đã sửa hoặc xoá trong admin được bỏ qua. `--import-articles` vẫn được chấp nhận (trước đây phải bật bằng cờ này).
 - **`healthy`** nghĩa là `/healthz` trả 200: app đọc được database. Trang này trả 503 khi database lỗi, không có chi tiết, không được cache. Kiểm tra tay: `docker compose exec app node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>console.log(r.status))"`.
@@ -241,7 +241,7 @@ Lần gửi bị Turnstile từ chối không được lưu và không sang HubS
 ## Việc thường xuyên
 
 - Backup hằng ngày chạy tự động và đẩy lên Google Drive (mục Backup định kỳ). Chưa có cảnh báo khi lỗi: xem `~/savis/backups/backup.log`. Thử khôi phục định kỳ.
-- `docker image prune` đã nằm trong `deploy.sh`. Theo dõi dung lượng đĩa.
+- `deploy.sh` tự xoá image SAVIS cũ (giữ 3 bản). Theo dõi dung lượng đĩa: `df -h /` và `docker system df`. Bộ nhớ đệm build (`docker builder prune -f`) và log hệ thống (`journalctl --vacuum-size=500M`) không tự dọn. Ngày 10/12/2026 ổ đầy 96%: 37 GB image cũ, 10 GB bộ nhớ đệm build, 3,5 GB log; dọn xong còn 62%.
 - Tunnel đứt: `docker compose restart cloudflared`.
 - Bị khoá khỏi admin: thêm email vào policy Access. Mất toàn bộ admin: đặt lại bằng Local API từ container `tools`.
 

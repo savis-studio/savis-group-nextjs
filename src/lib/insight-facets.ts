@@ -19,7 +19,7 @@ export const NEWS_TOPICS = TOPIC_RULES.map(([topic]) => topic);
 export const NEWS_REGIONS = ["Vietnam", "International"];
 
 const recorded = new Map(
-  (news as Array<{ id: string; topic?: string; region?: string }>).map((n) => [n.id, n]),
+  (news as Array<{ id: string; cat?: string; topic?: string; region?: string }>).map((n) => [n.id, n]),
 );
 
 export function newsFacets(n: ArticleSummary): { topic: string; region: string } {
@@ -31,3 +31,6 @@ export function newsFacets(n: ArticleSummary): { topic: string; region: string }
     region: known?.region ?? (VIETNAM.test(text) ? "Vietnam" : "International"),
   };
 }
+
+/** Whether a news item is about regulation, as the mockup decides it: filed as Regulation, or on that topic. */
+export const isRegulatory = (n: ArticleSummary) => recorded.get(n.id)?.cat === "Regulation" || newsFacets(n).topic === REGULATION_TOPIC;
