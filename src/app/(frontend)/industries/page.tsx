@@ -9,6 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PAGE_HERO_SCENES } from "@/data/page-hero-scenes";
 import { IndustryThumb } from "@/components/ui/Thumb";
 import { industryThumb } from "@/lib/thumbs";
+import SCENES from "@/data/mockup/industry-scenes.json";
 
 const PATH = "/industries";
 const SPOTLIGHT = ["government", "bfsi", "telco"];
@@ -41,15 +42,17 @@ export default function IndustriesPage() {
         <div className="sv-wrap">
           <SectionHead eyebrow="Spotlight" title="Where SAVIS runs at national scale" />
           <div className="sv-cols3">
-            {SPOTLIGHT.map((id, i) => {
+            {SPOTLIGHT.map((id) => {
               const ind = getIndustry(id);
               if (!ind) return null;
               return (
-                <SmartLink key={id} href={`/industries/${id}`} className="sv-spot__c">
-                  <IndustryThumb {...industryThumb(ind.name, i)} />
-                  <b>{ind.name}</b>
-                  <span>{ind.pitch}</span>
-                  <span className="sv-go">Explore →</span>
+                <SmartLink key={id} href={`/industries/${id}`} className="sv-spot__c sv-spot__c--scene">
+                  <span className="sv-spot__v" aria-hidden="true" dangerouslySetInnerHTML={{ __html: (SCENES.spotlight as Record<string, string>)[id] ?? "" }} />
+                  <span className="sv-spot__t">
+                    <b>{ind.name}</b>
+                    <span>{ind.pitch}</span>
+                    <span className="sv-go">Explore →</span>
+                  </span>
                 </SmartLink>
               );
             })}
@@ -71,7 +74,7 @@ export default function IndustriesPage() {
                     <IndustryThumb {...industryThumb(ind.name, i)} />
                     <h3>{ind.name}</h3>
                     <p>{ind.pitch}</p>
-                    <span className="sv-pillar__tags">{ind.pillars.flatMap((pid) => pillarById(pid) ?? []).map((pl) => <Chip key={pl.id}>{pl.name}</Chip>)}</span>
+                    <span className="sv-pillar__tags">{ind.pillars.slice(0, 3).flatMap((pid) => pillarById(pid) ?? []).map((pl) => <Chip key={pl.id}>{pl.name}</Chip>)}</span>
                     <span className="sv-go">Explore your industry →</span>
                   </SmartLink>,
                 ];
