@@ -1,16 +1,17 @@
 import "server-only";
 import type { ProductFilm } from "@/data/films";
-import { getProducts, useCasesOfIndustry } from "@/lib/content";
+import { getProducts, pillarById, useCasesOfIndustry } from "@/lib/content";
 import { productFilms } from "@/lib/films-server";
 
 /**
- * The product videos behind a page, as in the mockup's "Watch" strip: the product keys are listed in order, only
- * those that have a video are kept, each once, at most eight.
+ * The product videos behind a page, as in the mockup's "Watch" strip: the first eight keys that have a video, shown in
+ * the order of the film list, each captioned with its pillar.
  */
 export function watchFilms(keys: string[]): ProductFilm[] {
   const all = productFilms();
-  const picked = [...new Set(keys)].flatMap((k) => all.find((f) => f.product === k) ?? []);
-  return picked.slice(0, 8);
+  const withFilm = new Set<string | undefined>(all.map((f) => f.product));
+  const chosen = new Set<string | undefined>([...new Set(keys)].filter((k) => withFilm.has(k)).slice(0, 8));
+  return all.filter((f) => chosen.has(f.product)).map((f) => ({ ...f, text: pillarById(f.pillar ?? "")?.name ?? f.text }));
 }
 
 /** Products of the use cases that serve an industry. */

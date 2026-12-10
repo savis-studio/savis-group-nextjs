@@ -1,19 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { animateThumbs } from "@/components/ui/VxActivate";
+import { useState } from "react";
 import { Section, SectionHead } from "@/components/ui";
+import { Icon3d } from "@/components/ui/Icon3d";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { PACKS, PACK_INDUSTRIES } from "@/data/packs";
 
-export interface PackArt { cls: string; html: string }
-
 /** Pack cards. `fixed` shows one industry cluster without the filter; `names` maps product slugs to names. */
-export function SolutionPacks({ names, art, fixed, tone = "surface" }: { names: Record<string, string>; art?: Record<string, PackArt>; fixed?: string; tone?: "surface" }) {
+export function SolutionPacks({ names, fixed, tone = "surface" }: { names: Record<string, string>; fixed?: string; tone?: "surface" }) {
   const [filter, setFilter] = useState(fixed ?? "");
   const label = (k: string) => PACK_INDUSTRIES.find(([key]) => key === k)?.[1] ?? k;
-  // Cards that appear after a filter change are unknown to VxActivate: start their art here.
-  useEffect(() => animateThumbs(), [filter]);
   const shown = PACKS.filter((p) => !filter || p[4].includes(filter));
   return (
     <Section tone={tone} id="packs">
@@ -30,14 +26,10 @@ export function SolutionPacks({ names, art, fixed, tone = "surface" }: { names: 
         </div>
       )}
       <div className="sv-cols4 sv-pk__grid">
-        {shown.map(([name, who, what, products, clusters]) => (
+        {shown.map(([name, who, what, products, clusters], i) => (
           <div key={name} className="sv-card sv-pk">
-            {art?.[name] ? (
-              <span className={`uc-th uc-th-${art[name].cls}`} aria-hidden="true">
-                <span dangerouslySetInnerHTML={{ __html: art[name].html }} />
-              </span>
-            ) : <span aria-hidden="true" />}
             <h3>{name}</h3>
+            <Icon3d text={`${who} ${(name + who + what + clusters.map(label).join("") + products.filter((s) => names[s]).map((s) => names[s]).join("")).slice(0, 80)}`} index={i} />
             <span className="sv-eyebrow">{who}</span>
             <p>{what}</p>
             <div className="sv-pk__tags">

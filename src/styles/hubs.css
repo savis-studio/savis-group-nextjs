@@ -55,3 +55,14 @@
 .sv-hf__bar a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
 .sv-hf__bar a[aria-current="page"] i{color:#CFE0FF}
 .sv-spot__v{display:block;border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,rgba(0,82,255,.28),transparent 70%)}
+/* Industry "In focus" cards: the product's hero scene above the text, as the mockup's 3D band */
+.sv-spot__c--scene{padding:0;gap:0;border-radius:22px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.sv-spot__c--scene:hover{transform:translateY(-6px);border-color:rgba(111,227,255,.5);box-shadow:0 24px 50px rgba(0,20,80,.45)}
+.sv-spot__c--scene .sv-spot__v{display:flex;justify-content:center;align-items:center;padding:28px 18px 8px;min-height:250px;border-radius:0}
+.sv-spot__c--scene .sv-spot__v>.s3{width:380px;zoom:.86}
+.sv-spot__t{display:flex;flex-direction:column;gap:8px;padding:18px 22px 24px;margin-top:auto}
+.sv-spot__t>span{font-size:14.5px;line-height:1.5;color:var(--on-band-muted)}
+.sv-spot__t .sv-go{color:#C4F3FF;font-weight:600;font-size:14px}
+@media (prefers-reduced-motion:reduce){.sv-spot__c--scene,.sv-spot__c--scene:hover{transition:none;transform:none}}
+/* Industry pillar cards: banner, number, name */
+.sv-indpl h3{margin:6px 0 0;font-size:21px}
