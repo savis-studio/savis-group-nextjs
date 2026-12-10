@@ -10,6 +10,7 @@ import * as migration_20261127_101523_reports_and_document_requests from './2026
 import * as migration_20261202_085215_insight_category_topic from './20261202_085215_insight_category_topic';
 import * as migration_20261203_044522_mcp_find_media from './20261203_044522_mcp_find_media';
 import * as migration_20261209_040000_mcp_publish_direct from './20261209_040000_mcp_publish_direct';
+import * as migration_20261210_060000_bulletins_from_3_nov from './20261210_060000_bulletins_from_3_nov';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261209_040000_mcp_publish_direct.up,
     down: migration_20261209_040000_mcp_publish_direct.down,
     name: '20261209_040000_mcp_publish_direct'
+  },
+  {
+    up: migration_20261210_060000_bulletins_from_3_nov.up,
+    down: migration_20261210_060000_bulletins_from_3_nov.down,
+    name: '20261210_060000_bulletins_from_3_nov'
   },
 ];

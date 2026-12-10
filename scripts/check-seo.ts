@@ -27,8 +27,10 @@ eq("a category without topics takes none", validateTopic("Event", "insight") ===
 eq("a category without topics may be empty", [validateTopic("", "regulation"), validateTopic(null, "bulletin")], [true, true]);
 eq("bundled articles file under listed topics", bundledNews.filter((n) => { const f = fileArticle({ ...n, sources: (n as { sources?: unknown[] }).sources, text: n.title + " " + n.sum }); return validateTopic(f.cat, f.type) !== true; }).map((n) => n.id), []);
 eq("old regulation news moves to Regulation & Policy", fileArticle({ type: "news", cat: "Regulation", iso: "2026-11-01" }), { type: "regulation", cat: "" });
-eq("sourced news from the radar period is a bulletin", fileArticle({ type: "news", cat: "Industry news", iso: "2026-11-18", sources: [{}] }), { type: "bulletin", cat: "" });
-eq("older sourced news stays news", fileArticle({ type: "news", cat: "Industry news", iso: "2026-11-17", sources: [{}], topic: "Digital government" }), { type: "news", cat: "Digital government" });
+eq("sourced news from the first bulletin day is a bulletin", fileArticle({ type: "news", cat: "Industry news", iso: "2026-11-03", sources: [{}] }), { type: "bulletin", cat: "" });
+eq("sourced regulation news in the bulletin period is a bulletin", fileArticle({ type: "news", cat: "Regulation", iso: "2026-11-17", sources: [{}] }), { type: "bulletin", cat: "" });
+eq("unsourced news in the bulletin period stays news", fileArticle({ type: "news", cat: "Industry news", iso: "2026-11-10", sources: [], topic: "Digital government" }), { type: "news", cat: "Digital government" });
+eq("sourced news before 3 Nov stays news", fileArticle({ type: "news", cat: "Industry news", iso: "2026-11-02", sources: [{}], topic: "Digital government" }), { type: "news", cat: "Digital government" });
 eq("old press categories", ["Company", "Press release", "Event", "Case study"].map((cat) => fileArticle({ type: "press", cat })), [{ type: "press", cat: "Corporate" }, { type: "press", cat: "Corporate" }, { type: "press", cat: "Event" }, { type: "case-study", cat: "" }]);
 
 eq("breadcrumb positions",(breadcrumbLd([{ name: "Solutions", path: "/solutions" }, { name: "Identity", path: "/solutions/identity" }]) as any).itemListElement.map((i: any) => i.position + ":" + i.item), ["1:https://savis-group.com/","2:https://savis-group.com/solutions","3:https://savis-group.com/solutions/identity"]);
