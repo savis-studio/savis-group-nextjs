@@ -1,7 +1,8 @@
 /**
- * Open positions on /careers: the jobs published in the CMS. While `next build` runs (no database) and in local
- * development without a database the page keeps the roles of the bundled mockup (`null`); an empty CMS means no open
- * positions. In a production server a read error is thrown so the last good page stays (see cms-fallback.ts).
+ * Open positions: the jobs published in the CMS whose closing date has not passed, listed on /careers and each shown at
+ * /careers/<slug>. While the CMS cannot be read during `next build` or in local development, the mockup's roles stand in
+ * (lib/mockup-jobs.ts); an empty CMS means no open positions. In a production server a read error is thrown so the last
+ * good page stays (see cms-fallback.ts).
  */
 import config from "@payload-config";
 import { unstable_cache } from "next/cache";
@@ -9,15 +10,18 @@ import { getPayload } from "payload";
 import type { Job } from "@/payload-types";
 import { JOBS_TAG } from "./cache-tags";
 import { fallBackOrThrow, isBuilding as building, withDatabase } from "./cms-fallback";
-import { JOB_TEAMS, type JobTeam } from "./job-options";
+import { JOB_TEAMS, JOB_TYPES, isOpen, type JobTeam, type JobType } from "./job-options";
+import { mockupJobs, type JobFields } from "./mockup-jobs";
 
 export interface JobPost {
   slug: string;
   title: string;
   team: JobTeam;
+  teamLabel: string;
   hot: boolean;
   location: string;
-  type: string;
+  type: JobType;
+  typeLabel: string;
   openings: number;
   salary?: string;
   summary: string;
@@ -26,19 +30,26 @@ export interface JobPost {
   /** Empty: the standard package. */
   offers: string[];
   workingHours?: string;
+  /** ISO dates. Missing only for the mockup's stand-in roles. */
+  postedAt?: string;
+  validThrough?: string;
+  updatedAt?: string;
 }
 
 const texts = (rows: Array<{ text: string }> | null | undefined): string[] => (rows ?? []).map((r) => r.text);
-const TEAMS = new Set<string>(JOB_TEAMS.map((t) => t.value));
 
-function toPost(d: Job): JobPost {
+function toPost(d: JobFields & Partial<Pick<Job, "postedAt" | "validThrough" | "updatedAt">>): JobPost {
+  const team = JOB_TEAMS.find((t) => t.value === d.team) ?? JOB_TEAMS[0];
+  const type = JOB_TYPES.find((t) => t.value === d.employmentType) ?? JOB_TYPES[0];
   return {
     slug: d.slug,
     title: d.title,
-    team: TEAMS.has(d.team) ? d.team : "corporate",
+    team: team.value,
+    teamLabel: team.label,
     hot: !!d.hot,
     location: d.location,
-    type: d.employmentType,
+    type: type.value,
+    typeLabel: type.label,
     openings: d.openings ?? 1,
     salary: d.salary?.trim() || undefined,
     summary: d.summary,
@@ -46,10 +57,13 @@ function toPost(d: Job): JobPost {
     requirements: texts(d.requirements),
     offers: texts(d.offers),
     workingHours: d.workingHours?.trim() || undefined,
+    postedAt: d.postedAt ?? undefined,
+    validThrough: d.validThrough ?? undefined,
+    updatedAt: d.updatedAt ?? undefined,
   };
 }
 
-/** Throws when the database is unreachable, so a failure is never cached. */
+/** Every published job, closed ones included (the cache cannot know the day it is read). Throws when the database is unreachable. */
 const readJobs = unstable_cache(
   (): Promise<JobPost[]> =>
     withDatabase(async () => {
@@ -67,13 +81,24 @@ const readJobs = unstable_cache(
   { tags: [JOBS_TAG], revalidate: 60 },
 );
 
-/** Published jobs in page order, or null while building or in local development without a database. */
-export async function getJobs(): Promise<JobPost[] | null> {
-  if (building()) return null;
+async function allJobs(): Promise<JobPost[]> {
+  if (building()) return mockupJobs().map(toPost);
   try {
     return await readJobs();
   } catch (err) {
-    fallBackOrThrow(err, "the bundled open positions");
-    return null;
+    fallBackOrThrow(err, "the mockup's open positions");
+    return mockupJobs().map(toPost);
   }
 }
+
+/** Open positions in page order. */
+export async function getJobs(): Promise<JobPost[]> {
+  return (await allJobs()).filter((j) => isOpen(j));
+}
+
+/** One open position, or null (draft, deleted, closed or unknown). */
+export async function getJob(slug: string): Promise<JobPost | null> {
+  return (await getJobs()).find((j) => j.slug === slug) ?? null;
+}
+
+export { jobPath } from "./job-options";

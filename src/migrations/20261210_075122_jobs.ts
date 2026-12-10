@@ -3,8 +3,10 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
    CREATE TYPE "public"."enum_jobs_team" AS ENUM('technology', 'business', 'corporate');
+  CREATE TYPE "public"."enum_jobs_employment_type" AS ENUM('FULL_TIME', 'PART_TIME', 'CONTRACTOR', 'INTERN', 'TEMPORARY');
   CREATE TYPE "public"."enum_jobs_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__jobs_v_version_team" AS ENUM('technology', 'business', 'corporate');
+  CREATE TYPE "public"."enum__jobs_v_version_employment_type" AS ENUM('FULL_TIME', 'PART_TIME', 'CONTRACTOR', 'INTERN', 'TEMPORARY');
   CREATE TYPE "public"."enum__jobs_v_version_status" AS ENUM('draft', 'published');
   CREATE TABLE "jobs_responsibilities" (
   	"_order" integer NOT NULL,
@@ -33,9 +35,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"slug" varchar,
   	"team" "enum_jobs_team",
   	"location" varchar DEFAULT 'Hanoi, Vietnam (Duy Tan, Cau Giay)',
-  	"employment_type" varchar DEFAULT 'Full time',
+  	"employment_type" "enum_jobs_employment_type" DEFAULT 'FULL_TIME',
   	"openings" numeric DEFAULT 1,
   	"salary" varchar DEFAULT 'negotiable',
+  	"posted_at" timestamp(3) with time zone,
+  	"valid_through" timestamp(3) with time zone,
   	"order" numeric,
   	"hot" boolean DEFAULT false,
   	"summary" varchar,
@@ -76,9 +80,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"version_slug" varchar,
   	"version_team" "enum__jobs_v_version_team",
   	"version_location" varchar DEFAULT 'Hanoi, Vietnam (Duy Tan, Cau Giay)',
-  	"version_employment_type" varchar DEFAULT 'Full time',
+  	"version_employment_type" "enum__jobs_v_version_employment_type" DEFAULT 'FULL_TIME',
   	"version_openings" numeric DEFAULT 1,
   	"version_salary" varchar DEFAULT 'negotiable',
+  	"version_posted_at" timestamp(3) with time zone,
+  	"version_valid_through" timestamp(3) with time zone,
   	"version_order" numeric,
   	"version_hot" boolean DEFAULT false,
   	"version_summary" varchar,
@@ -150,7 +156,9 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP INDEX "payload_locked_documents_rels_jobs_id_idx";
   ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "jobs_id";
   DROP TYPE "public"."enum_jobs_team";
+  DROP TYPE "public"."enum_jobs_employment_type";
   DROP TYPE "public"."enum_jobs_status";
   DROP TYPE "public"."enum__jobs_v_version_team";
+  DROP TYPE "public"."enum__jobs_v_version_employment_type";
   DROP TYPE "public"."enum__jobs_v_version_status";`)
 }

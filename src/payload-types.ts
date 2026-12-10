@@ -489,7 +489,7 @@ export interface Report {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * The open positions on /careers (Join the S-ers). Publish a job to show it, unpublish or delete it when it is filled.
+ * The open positions on /careers (Join the S-ers), each with its own page /careers/<slug>. Publish a job to show it; unpublish or delete it when it is filled.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "jobs".
@@ -498,12 +498,12 @@ export interface Job {
   id: number;
   title: string;
   /**
-   * Link to the job: /careers#job-<slug>. Leave empty to make it from the title when you save.
+   * Address of the job page: /careers/<slug>. Leave empty to make it from the title when you save. Changing it later breaks shared links.
    */
   slug: string;
   team: 'technology' | 'business' | 'corporate';
   location: string;
-  employmentType: string;
+  employmentType: 'FULL_TIME' | 'PART_TIME' | 'CONTRACTOR' | 'INTERN' | 'TEMPORARY';
   /**
    * Number of people wanted.
    */
@@ -513,6 +513,14 @@ export interface Job {
    */
   salary?: string | null;
   /**
+   * Shown on the job page and to Google.
+   */
+  postedAt: string;
+  /**
+   * Optional. After this day the job leaves the site by itself.
+   */
+  validThrough?: string | null;
+  /**
    * Lower numbers show first within the team.
    */
   order?: number | null;
@@ -521,7 +529,7 @@ export interface Job {
    */
   hot?: boolean | null;
   /**
-   * One or two sentences shown first when the job is opened.
+   * One or two sentences: under the title in the list, at the top of the job page and as its search description.
    */
   summary: string;
   responsibilities: {
@@ -1033,6 +1041,8 @@ export interface JobsSelect<T extends boolean = true> {
   employmentType?: T;
   openings?: T;
   salary?: T;
+  postedAt?: T;
+  validThrough?: T;
   order?: T;
   hot?: T;
   summary?: T;

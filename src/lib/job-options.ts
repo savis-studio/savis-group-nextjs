@@ -7,6 +7,12 @@ export const JOB_TEAMS = [
 
 export type JobTeam = (typeof JOB_TEAMS)[number]["value"];
 
+export const jobPath = (slug: string) => `/careers/${slug}`;
+
+/** Open on `now`: no closing date, or one that is today or later in Vietnam (the whole closing day counts). */
+export const isOpen = (j: { validThrough?: string | null }, now = new Date()): boolean =>
+  !j.validThrough || j.validThrough.slice(0, 10) >= new Date(now.getTime() + 7 * 3600_000).toISOString().slice(0, 10);
+
 export const JOB_APPLY_EMAIL = "careers@savis-group.com";
 export const JOB_OFFICE = "9th floor, Viet A Tower, 9 Duy Tan, Cau Giay, Hanoi";
 
@@ -20,3 +26,21 @@ export const STANDARD_OFFERS = [
 ] as const;
 
 export const DEFAULT_WORKING_HOURS = "Monday to Friday, 8:00-12:00 and 13:30-17:30, plus Saturday morning.";
+
+/** Employment types; values are the schema.org JobPosting ones, labels what a visitor sees. */
+export const JOB_TYPES = [
+  { value: "FULL_TIME", label: "Full time" },
+  { value: "PART_TIME", label: "Part time" },
+  { value: "CONTRACTOR", label: "Contract" },
+  { value: "INTERN", label: "Internship" },
+  { value: "TEMPORARY", label: "Temporary" },
+] as const;
+
+export type JobType = (typeof JOB_TYPES)[number]["value"];
+
+/** The Hanoi office, for the job's place of work in structured data. */
+export const HANOI_OFFICE = {
+  streetAddress: "9th floor, Viet A Tower, 9 Duy Tan",
+  addressLocality: "Cau Giay, Hanoi",
+  addressCountry: "VN",
+} as const;

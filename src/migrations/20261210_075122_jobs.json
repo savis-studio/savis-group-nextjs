@@ -4696,10 +4696,11 @@
         },
         "employment_type": {
           "name": "employment_type",
-          "type": "varchar",
+          "type": "enum_jobs_employment_type",
+          "typeSchema": "public",
           "primaryKey": false,
           "notNull": false,
-          "default": "'Full time'"
+          "default": "'FULL_TIME'"
         },
         "openings": {
           "name": "openings",
@@ -4714,6 +4715,18 @@
           "primaryKey": false,
           "notNull": false,
           "default": "'negotiable'"
+        },
+        "posted_at": {
+          "name": "posted_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "valid_through": {
+          "name": "valid_through",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
         },
         "order": {
           "name": "order",
@@ -5141,10 +5154,11 @@
         },
         "version_employment_type": {
           "name": "version_employment_type",
-          "type": "varchar",
+          "type": "enum__jobs_v_version_employment_type",
+          "typeSchema": "public",
           "primaryKey": false,
           "notNull": false,
-          "default": "'Full time'"
+          "default": "'FULL_TIME'"
         },
         "version_openings": {
           "name": "version_openings",
@@ -5159,6 +5173,18 @@
           "primaryKey": false,
           "notNull": false,
           "default": "'negotiable'"
+        },
+        "version_posted_at": {
+          "name": "version_posted_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_valid_through": {
+          "name": "version_valid_through",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
         },
         "version_order": {
           "name": "version_order",
@@ -7104,6 +7130,17 @@
         "corporate"
       ]
     },
+    "public.enum_jobs_employment_type": {
+      "name": "enum_jobs_employment_type",
+      "schema": "public",
+      "values": [
+        "FULL_TIME",
+        "PART_TIME",
+        "CONTRACTOR",
+        "INTERN",
+        "TEMPORARY"
+      ]
+    },
     "public.enum_jobs_status": {
       "name": "enum_jobs_status",
       "schema": "public",
@@ -7119,6 +7156,17 @@
         "technology",
         "business",
         "corporate"
+      ]
+    },
+    "public.enum__jobs_v_version_employment_type": {
+      "name": "enum__jobs_v_version_employment_type",
+      "schema": "public",
+      "values": [
+        "FULL_TIME",
+        "PART_TIME",
+        "CONTRACTOR",
+        "INTERN",
+        "TEMPORARY"
       ]
     },
     "public.enum__jobs_v_version_status": {
@@ -7197,6 +7245,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "1d0d3b10-f47e-4ad0-8a56-68bfab17c434",
+  "id": "4d9dd61c-baab-43bf-8a3a-baa23da6e0b2",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

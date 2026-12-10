@@ -28,6 +28,7 @@ Source of truth for Phase 1–6. Data lives in `src/data/mockup/*.json`, extract
 | `#culture` `#esg` `#integrity` | `/about/culture`, `/about/esg`, `/about/integrity` | 5 |
 | `#partners`, `#partner-portal` | `/partners` | 5 |
 | `#careers` | `/careers` | 5 |
+| `/careers#job-<slug>` (old job links) | the row in the list on `/careers`, which links to the job page `/careers/[slug]` (CMS collection `jobs`) | 5 |
 | `#contact` | `/contact` | 5 |
 | `#investors` | `/investors` | 5 |
 | `#trust-center` | `/trust-center` | 5 |
