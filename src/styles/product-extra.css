@@ -1,7 +1,14 @@
 /* Generated from the mockup: styles of the product detail extras. */
-/* A wide table scrolls inside its box on a phone instead of pushing the page sideways (article.css, which also sets
-   this, is not loaded on product pages). */
-.dt-tbl { overflow-x: auto; }
+/* Tables in the product detail extras, as in the mockup. article.css has the same rules but is not loaded on product
+   pages, so they are repeated here under .sv-pextra to leave articles untouched. A wide table scrolls inside its box. */
+.sv-pextra .dt-tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); }
+.sv-pextra .dt-tbl table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; line-height: 1.45; }
+.sv-pextra .dt-tbl.specs table { min-width: 0px; }
+.sv-pextra .dt-tbl thead th { background: rgb(11, 31, 77); color: rgb(255, 255, 255); text-align: left; padding: 12px 14px; font-size: 14px; }
+.sv-pextra .dt-tbl td, .sv-pextra .dt-tbl tbody th { padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+.sv-pextra .dt-tbl tbody th { color: var(--ink); font-weight: 700; background: var(--surface); white-space: nowrap; }
+.sv-pextra .dt-h3 { font: 700 24px/1.25 var(--font-display); color: var(--ink); }
+.sv-pextra .chip { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); }
 @media (max-width: 640px) { .dt-tbl.reg-tbl { overflow: visible; } }
 @media (max-width: 640px) { .reg-tbl table, .reg-tbl tbody, .reg-tbl tr, .reg-tbl th, .reg-tbl td { display: block; width: 100% !important; min-width: 0px !important; } }
 @media (max-width: 640px) { .reg-tbl thead { display: none; } }
