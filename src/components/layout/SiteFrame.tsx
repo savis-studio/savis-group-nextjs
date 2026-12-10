@@ -32,7 +32,7 @@ import { PROFESSIONAL_SERVICES, SUPPORT_SERVICES, serviceOfferings } from "@/dat
 import { DEVELOPER_APIS } from "@/data/developers";
 import { INDUSTRY_GROUPS, getCases, groupsOfPillar, pillarById } from "@/lib/content";
 import { getCatalog, type Catalog } from "@/lib/cms";
-import { INSIGHT_GROUPS, cmsCases, newestFirst } from "@/lib/insight-groups";
+import { INSIGHT_GROUPS, cmsCases, listedIn, newestFirst } from "@/lib/insight-groups";
 import { getArticles, type ArticleSummary } from "@/lib/insights";
 import { getReports, reportPath } from "@/lib/reports";
 import { resourceSets } from "@/lib/resources";
@@ -85,7 +85,7 @@ function stories(items: ArticleSummary[]): MenuStory[] {
 
 /** What the Insights menu lists first (the newest of all categories) and under each category when it is pointed at. */
 function latestInsights(all: ArticleSummary[]): MenuLatest {
-  const group = (id: string) => all.filter(INSIGHT_GROUPS.find((g) => g.id === id)!.pick).sort(newestFirst);
+  const group = (id: string) => all.filter(listedIn(INSIGHT_GROUPS.find((g) => g.id === id)!)).sort(newestFirst);
   // Case studies written in the CMS come first, then the bundled ones.
   const cases: MenuStory[] = [
     ...stories(cmsCases(all)),
