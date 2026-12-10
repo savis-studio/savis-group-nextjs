@@ -1,5 +1,181 @@
 [
  {
+  "id": "radar-eu-digital-id-2026-12-10",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "10 December 2026",
+  "iso": "2026-12-10",
+  "scene": "globe",
+  "title": "EU Digital Identity Radar, 10 Dec 2026: Regula verifies EUDI credentials, UK under-16 rules, OSIA ABIS",
+  "sum": "Regula adds EUDI Wallet verification, the UK lays under-16 social media age-check rules, Innovatrics gains OSIA status and Munich Re restarts systems.",
+  "tags": [
+   "EUDI Wallet",
+   "age verification",
+   "OSIA",
+   "biometrics",
+   "Munich Re",
+   "Ukraine"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update – Regula",
+    "url": "https://www.biometricupdate.com/202612/regula-adds-eudi-wallet-credential-verification-to-idv-tools"
+   },
+   {
+    "name": "ID Tech – UK age rules",
+    "url": "https://idtechwire.com/uk-lays-regulations-to-bar-under-16s-from-social-media-from-may-2027-with-mandatory-age-checks/"
+   },
+   {
+    "name": "ID Tech – Innovatrics",
+    "url": "https://idtechwire.com/innovatrics-biometric-platform-for-id-issuance-earns-osia-qualification-for-face-fingerprint-and-iris/"
+   },
+   {
+    "name": "Biometric Update – Ukraine",
+    "url": "https://www.biometricupdate.com/202612/ukraines-biometric-data-bank-rollout-remains-unclear"
+   },
+   {
+    "name": "Beinsure",
+    "url": "https://beinsure.com/news/munich-re-cyberattacks-force-global-shutdown-at-ergo-and-meag/"
+   }
+  ],
+  "body": [
+   "<p>Vendors are getting ready to verify wallet credentials ahead of the 24 December EUDI Wallet date, the UK set firm dates for under-16 age checks on social media, and a cyber attack forced one of Europe's largest insurers offline.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Latvia · Regula verifies EUDI credentials (9 Dec):</b> Regula added EUDI Wallet support to its IDV Platform and Document Reader SDK, checking signatures and issuer trust for PID and electronic attestations of attributes, with optional liveness step-up. It supports remote presentation of SD-JWT VC and mdoc over OpenID4VP and proximity mdoc under ISO/IEC 18013-5, tested with the EU reference wallet, Germany's d-you, France Identité and Austria's A-SIT Valera. (<a href=\"https://www.biometricupdate.com/202612/regula-adds-eudi-wallet-credential-verification-to-idv-tools\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>UK · Under-16 social media rules laid (8 Dec):</b> Regulations laid in Parliament raise the minimum age for social media accounts to 16 from 26 May 2027, with \"highly effective age checks\" required. The largest services must refer themselves to Ofcom by 29 April 2027; fines reach £18 million or 10% of worldwide revenue. Discord and Pinterest are expected to be covered. (<a href=\"https://idtechwire.com/uk-lays-regulations-to-bar-under-16s-from-social-media-from-may-2027-with-mandatory-age-checks/\" target=\"_blank\" rel=\"noopener\">ID Tech</a>)</li><li><b>Slovakia · Innovatrics ABIS gains OSIA qualification (8 Dec):</b> Innovatrics' Biometric Platform for ID Issuance 1.1.0 passed GlobalPlatform's OSIA qualification for face, fingerprint and iris under OSIA Release 6.1.0 (Biometrics Services interface 1.5.1), joining IDEMIA, IN Smart Identity France, X Infotech and Thales. (<a href=\"https://idtechwire.com/innovatrics-biometric-platform-for-id-issuance-earns-osia-qualification-for-face-fingerprint-and-iris/\" target=\"_blank\" rel=\"noopener\">ID Tech</a>)</li><li><b>Ukraine · Biometric data bank still at feasibility stage (8 Dec):</b> The Interior Ministry's planned National Bank of Biometric Data, meant to replace the DAKTO-2000 fingerprint system in use since 2002, remains at preliminary feasibility stage in the DREAM register. Thales CABIS 7 is the proposed platform, scaling from 14 to 20 million fingerprint records and up to 5 million face images, with EES and Prüm links planned. (<a href=\"https://www.biometricupdate.com/202612/ukraines-biometric-data-bank-rollout-remains-unclear\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>Germany · Munich Re takes systems offline (7–9 Dec):</b> After cyber attacks on several group companies, Munich Re took all internet-facing systems offline worldwide on 7 December and began a staged restart; some ERGO and DKV services were still down on 9 December. No data theft or ransom demand had been confirmed; Bamberg prosecutors and the Bavarian state police are investigating. (<a href=\"https://beinsure.com/news/munich-re-cyberattacks-force-global-shutdown-at-ergo-and-meag/\" target=\"_blank\" rel=\"noopener\">Beinsure</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Banks and platforms that must check ages or onboard customers can now accept wallet credentials alongside documents, but only with sound <a href=\"#p-eidas-readiness\">eIDAS readiness</a> and <a href=\"#p-id-verification\">identity verification</a> that handles both. Open interfaces such as OSIA make it easier for governments to swap components of a <a href=\"#p-savis-abis\">biometric identification system</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/regula-adds-eudi-wallet-credential-verification-to-idv-tools\" target=\"_blank\" rel=\"noopener\">Biometric Update (9 Dec 2026)</a>; <a href=\"https://idtechwire.com/uk-lays-regulations-to-bar-under-16s-from-social-media-from-may-2027-with-mandatory-age-checks/\" target=\"_blank\" rel=\"noopener\">ID Tech (8 Dec 2026)</a>; <a href=\"https://idtechwire.com/innovatrics-biometric-platform-for-id-issuance-earns-osia-qualification-for-face-fingerprint-and-iris/\" target=\"_blank\" rel=\"noopener\">ID Tech (8 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/ukraines-biometric-data-bank-rollout-remains-unclear\" target=\"_blank\" rel=\"noopener\">Biometric Update (8 Dec 2026)</a>; <a href=\"https://beinsure.com/news/munich-re-cyberattacks-force-global-shutdown-at-ergo-and-meag/\" target=\"_blank\" rel=\"noopener\">Beinsure (9 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "radar-africa-digital-id-2026-12-10",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Digital identity & trust",
+  "region": "International",
+  "date": "10 December 2026",
+  "iso": "2026-12-10",
+  "scene": "gov",
+  "title": "Africa Digital ID Radar, 10 Dec 2026: Algeria certification body, Uganda ID clean-up, Kenya award row",
+  "sum": "Algeria formalises its e-certification authority, Uganda opens an ID surrender window for refugees and Laxton contests Kenya's election tech award.",
+  "tags": [
+   "Algeria",
+   "Uganda NIRA",
+   "Kenya IEBC",
+   "Botswana",
+   "digital trust services",
+   "instant payments"
+  ],
+  "sources": [
+   {
+    "name": "Biometric Update – Algeria",
+    "url": "https://www.biometricupdate.com/202612/algeria-creates-data-center-and-software-agencies-formalizes-certification-authority"
+   },
+   {
+    "name": "Nile Post",
+    "url": "https://nilepost.co.ug/news/393549/nira-gives-refugees-six-months-to-surrender-illegally-obtained-national-ids"
+   },
+   {
+    "name": "ID Tech – Kenya",
+    "url": "https://idtechwire.com/laxton-challenges-kenyas-sh14-3-billion-election-technology-award-to-miru-systems/"
+   },
+   {
+    "name": "Mmegi",
+    "url": "https://www.mmegi.bw/ampArticle/124929"
+   }
+  ],
+  "body": [
+   "<p>North Africa gained a formal trust-services authority, East Africa moved to clean up identity registers and contest a major biometric election system award, and Botswana set out plans for an interoperable payments switch.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li><b>Algeria · National Electronic Certification Authority formalized (8 Dec):</b> A presidential decree of 10 November set the organization and operation of the authority responsible for electronic certification and digital trust services. Decrees of 15 November created national agencies for data centers and for information systems and digital solutions. All three report to the High Commissioner for Digitalization, and the framework is meant to link with the biometric national ID card. (<a href=\"https://www.biometricupdate.com/202612/algeria-creates-data-center-and-software-agencies-formalizes-certification-authority\" target=\"_blank\" rel=\"noopener\">Biometric Update</a>)</li><li><b>Uganda · Refugee ID surrender window (8 Dec):</b> NIRA said refugees holding Ugandan national ID cards it considers improperly obtained can surrender them free of charge between 1 January and 30 June 2027. NIRA will record each surrender, issue a receipt and then a cancellation notice, to improve the accuracy of the National Identification Register. (<a href=\"https://nilepost.co.ug/news/393549/nira-gives-refugees-six-months-to-surrender-illegally-obtained-national-ids\" target=\"_blank\" rel=\"noopener\">Nile Post</a>)</li><li><b>Kenya · Election technology award challenged (8 Dec):</b> Laxton asked the Public Procurement Administrative Review Board to overturn the IEBC's intended award of the Integrated Electoral Management System to Miru Systems at KSh14.3 billion. Laxton, which bid KSh10.37 billion, was disqualified on 30 November over changes to price-schedule quantities; it cites the IEBC's commitment to a minimum of 50,000 biometric devices. The system is for the August 2027 general election. (<a href=\"https://idtechwire.com/laxton-challenges-kenyas-sh14-3-billion-election-technology-award-to-miru-systems/\" target=\"_blank\" rel=\"noopener\">ID Tech</a>)</li><li><b>Botswana · National Retail Payment Switch (7 Dec):</b> Bank of Botswana Deputy Governor Kealeboga Masalila said the switch will connect banks, mobile money operators and fintechs on one 24/7 real-time platform, with a common rulebook. AfricaNenda's 2026 SIIPS report found 40% of surveyed digital payment users had experienced fraud and recommended mandatory recipient verification. (<a href=\"https://www.mmegi.bw/ampArticle/124929\" target=\"_blank\" rel=\"noopener\">Mmegi</a>)</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>A formal certification authority is the anchor for <a href=\"#p-national-pki\">national PKI</a> and e-signatures, while register clean-ups depend on a reliable <a href=\"#p-savis-idms\">identity management system</a>. As instant payment switches spread, recipient checks and <a href=\"#p-fraud-prevention\">fraud prevention</a> become baseline requirements.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://www.biometricupdate.com/202612/algeria-creates-data-center-and-software-agencies-formalizes-certification-authority\" target=\"_blank\" rel=\"noopener\">Biometric Update (8 Dec 2026)</a>; <a href=\"https://nilepost.co.ug/news/393549/nira-gives-refugees-six-months-to-surrender-illegally-obtained-national-ids\" target=\"_blank\" rel=\"noopener\">Nile Post (8 Dec 2026)</a>; <a href=\"https://idtechwire.com/laxton-challenges-kenyas-sh14-3-billion-election-technology-award-to-miru-systems/\" target=\"_blank\" rel=\"noopener\">ID Tech (8 Dec 2026)</a>; <a href=\"https://www.mmegi.bw/ampArticle/124929\" target=\"_blank\" rel=\"noopener\">Mmegi (7 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "australia-post-cyber-attack-5-million-customers-300000-staff",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "9 December 2026",
+  "iso": "2026-12-09",
+  "scene": "cyber",
+  "title": "Australia Post hack exposes data of over 5 million customers and 300,000 staff",
+  "sum": "Australia Post says hackers took customer and staff contact data; the Attorney-General says she learned of the attack from the media.",
+  "tags": [
+   "Australia Post",
+   "data breach",
+   "Australia cyber security",
+   "breach notification",
+   "identity fraud",
+   "scams"
+  ],
+  "sources": [
+   {
+    "name": "ABC News",
+    "url": "https://abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526"
+   }
+  ],
+  "body": [
+   "<p>Australia Post has confirmed a cyber attack that exposed personal information of more than 5 million customers and more than 300,000 current and former staff. The government-owned postal operator said it became aware of the intrusion on Friday 4 December.</p>",
+   "<p>For customers, the stolen data covers names, addresses, phone numbers and email addresses. For staff, it also includes next-of-kin details and salary information. Australia Post said no credit card, banking, passport or date-of-birth data was taken, no ransom demand has been received, and deliveries and core systems are running normally. Chief executive Paul Graham apologized and said the company had followed all reporting and notification protocols.</p>",
+   "<p>Attorney-General Michelle Rowland said she found out about the attack from the media, and the federal government is looking into whether Australia Post breached reporting guidelines. Some customers have reported unexpected Australia Post charges on their cards; the company said one case it examined was unrelated to the hack. The breach follows the Woolworths incident earlier in December.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>More than 5 million customers and more than 300,000 past and present staff affected.</li><li>Customer data: names, addresses, phone numbers, emails. Staff data also includes next of kin and salary.</li><li>No card, bank, passport or date-of-birth data taken, according to Australia Post.</li><li>Breach detected 4 December 2026; no ransom demand and no attribution yet.</li><li>Federal government examining whether reporting guidelines were followed.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Contact and address data from successive retail and government breaches gives scammers what they need for convincing impersonation, which pushes banks and agencies away from knowledge-based checks towards <a href=\"#p-fraud-prevention\">fraud prevention</a> and <a href=\"#p-id-verification\">strong identity verification</a>. It also puts timely detection and reporting through a <a href=\"#p-savis-soc\">security operations center</a> back under scrutiny.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526\" target=\"_blank\" rel=\"noopener\">ABC News (9 Dec 2026)</a></p>"
+  ]
+ },
+ {
+  "id": "estonia-eudi-wallet-p-256-post-quantum-cryptography-letter",
+  "cat": "Industry news",
+  "type": "news",
+  "topic": "Cybersecurity & quantum-safe",
+  "region": "International",
+  "date": "9 December 2026",
+  "iso": "2026-12-09",
+  "scene": "cyber",
+  "title": "Estonia questions EUDI Wallet plans over P-256, urges post-quantum shift",
+  "sum": "Estonia's digital minister asks whether EU wallets should rely on P-256 cryptography and urges a post-quantum move for trust services.",
+  "tags": [
+   "EUDI Wallet",
+   "Estonia",
+   "P-256",
+   "post-quantum cryptography",
+   "eIDAS 2.0",
+   "trust services"
+  ],
+  "sources": [
+   {
+    "name": "ID Tech",
+    "url": "https://idtechwire.com/estonia-questions-eu-digital-identity-wallet-plans-over-warnings-about-p-256-cryptography/"
+   },
+   {
+    "name": "Mobile ID World",
+    "url": "http://mobileidworld.com/europes-digital-identity-wallet-faces-calls-for-a-rethink-over-the-cryptography-meant-to-protect-it/"
+   },
+   {
+    "name": "Sulat",
+    "url": "https://news.sulat.com/2026/12/04/chrome-p256-ca-keys/"
+   },
+   {
+    "name": "Biometric Update",
+    "url": "https://www.biometricupdate.com/202612/regula-adds-eudi-wallet-credential-verification-to-idv-tools"
+   }
+  ],
+  "body": [
+   "<p>Estonia has asked the European Commission whether its plans for the European Digital Identity Wallet still hold, given warnings that the widely used P-256 elliptic-curve standard may be at risk. Speaking at a conference in Brussels on 7 December, digital affairs minister Liisa-Ly Pakosta called the standard \"the old one, the pre-quantum one\" and questioned spending money on wallets built on it, Politico reported.</p>",
+   "<p>A draft Estonian letter seen by Politico asks what the warnings mean for implementation and urges the Commission to treat the move to post-quantum cryptography for trust services, including digital signatures and digital identity, as a strategic and urgent priority. P-256 appears throughout EU technical guidance under eIDAS 2.0. Thomas Lohninger of Austrian group epicenter.works said governments should pause the wallet launch, while Renew MEP Bart Groothuis said his group wants a Parliament debate and faster post-quantum adoption. The Commission did not respond to requests for comment.</p>",
+   "<p>The debate comes days after the Chrome Security Team said on 3 December that Chrome intends to stop trusting certificate authority keys using ECDSA P-256 from 15 March 2027, the same day the maximum TLS certificate lifetime falls from 200 to 100 days. Little has been published about the research behind the warnings.</p>",
+   "<div class=\"af-key\"><b>Key facts</b><ul><li>Estonia's minister raised P-256 concerns in Brussels on 7 December 2026; a draft letter to the Commission followed.</li><li>The letter asks for post-quantum migration in trust services to be a strategic priority; it does not ask for a delay.</li><li>Member states must offer at least one EUDI Wallet by 24 December 2026.</li><li>Chrome plans to distrust P-256 CA keys from 15 March 2027.</li><li>The Commission had not commented at the time of reporting.</li></ul></div>",
+   "<h2 class=\"af-h\">Why it matters</h2>",
+   "<p>Wallet issuers, relying parties and qualified trust service providers may have to change algorithms on live systems sooner than planned, which rewards <a href=\"#p-crypto-agility\">crypto-agility</a>, early <a href=\"#p-quantum-readiness\">quantum readiness</a> assessments and a tested <a href=\"#p-pqc-suite\">post-quantum cryptography suite</a>.</p>",
+   "<p class=\"af-note\">Sources: <a href=\"https://idtechwire.com/estonia-questions-eu-digital-identity-wallet-plans-over-warnings-about-p-256-cryptography/\" target=\"_blank\" rel=\"noopener\">ID Tech (9 Dec 2026)</a>; <a href=\"http://mobileidworld.com/europes-digital-identity-wallet-faces-calls-for-a-rethink-over-the-cryptography-meant-to-protect-it/\" target=\"_blank\" rel=\"noopener\">Mobile ID World (9 Dec 2026)</a>; <a href=\"https://news.sulat.com/2026/12/04/chrome-p256-ca-keys/\" target=\"_blank\" rel=\"noopener\">Sulat (4 Dec 2026)</a>; <a href=\"https://www.biometricupdate.com/202612/regula-adds-eudi-wallet-credential-verification-to-idv-tools\" target=\"_blank\" rel=\"noopener\">Biometric Update (9 Dec 2026)</a></p>"
+  ]
+ },
+ {
   "id": "radar-eu-digital-id-2026-12-09",
   "cat": "Industry news",
   "type": "news",
