@@ -177,5 +177,25 @@ import { existsSync } from "node:fs";
   const fixed = [...REDIRECTS, ...LEGACY_REDIRECTS].filter((r) => !r.to.includes(":"));
   eq("every redirect lands on a page", fixed.filter((r) => !live.has(r.to.split("#")[0])).map((r) => `${r.from} -> ${r.to}`), []);
   eq("renamed product hashes land on a page", ["#ds-smart-ekyc", "#ds-digital-id-mobile", "#p-digital-id-mobile"].map(hashToPath).filter((p) => !live.has(p)), []);
+  eq("job pages are in the sitemap", readyRoutes([], [], [{ slug: "a", updatedAt: "2026-12-10" }]).filter((r) => r.path.startsWith("/careers/")).map((r) => [r.path, r.lastModified]), [["/careers/a", "2026-12-10"]]);
   eq("old group URLs go to the group page", LEGACY_REDIRECTS.find((r) => r.from === "/en/solutions/digital-identity-trust/biometrics")?.to, "/solutions/identity/biometrics");
+}
+
+// Open positions (/careers and /careers/<slug>).
+import { mockupJobs } from "../src/lib/mockup-jobs";
+import { isOpen } from "../src/lib/job-options";
+import { jobPostingLd } from "../src/lib/seo";
+import { renderOpenRoles } from "../src/components/careers/open-roles";
+{
+  const jobs = mockupJobs();
+  eq("mockup jobs are read", [jobs.length, jobs.filter((j) => j.hot).length, jobs.every((j) => j.summary && j.responsibilities?.length && j.requirements?.length)], [9, 2, true]);
+  eq("standard offers are not stored", jobs.filter((j) => !j.offers?.length).length > 0, true);
+  const post = { slug: "a-b", title: "R&D <lead>", team: "technology" as const, teamLabel: "Technology", hot: true, location: "Hanoi", type: "FULL_TIME" as const, typeLabel: "Full time", openings: 2, summary: "S", responsibilities: [], requirements: [], offers: [] };
+  const html = renderOpenRoles([post]);
+  eq("open roles link to job pages and escape text", [html.includes('href="/careers/a-b"'), html.includes('id="job-a-b"'), html.includes("R&amp;D &lt;lead&gt;"), html.includes("2 openings"), html.includes("1 open position in Hanoi")], [true, true, true, true, true]);
+  eq("no open roles", renderOpenRoles([]).includes("no open positions"), true);
+  const now = new Date("2026-12-10T20:00:00Z"); // 11 December in Hanoi
+  eq("closing date ends a job after its day in Hanoi", [isOpen({}, now), isOpen({ validThrough: "2026-12-11T00:00:00.000Z" }, now), isOpen({ validThrough: "2026-12-10T00:00:00.000Z" }, now)], [true, true, false]);
+  const ld = jobPostingLd({ title: "t", descriptionHtml: "<p>d</p>", path: "/careers/t", datePosted: "2026-12-10T03:00:00.000Z", validThrough: "2026-12-31T00:00:00.000Z", employmentType: "FULL_TIME", openings: 1, address: { addressLocality: "Hanoi", addressCountry: "VN" } }) as any;
+  eq("job posting structured data", [ld["@type"], ld.datePosted, ld.validThrough, ld.hiringOrganization.name, ld.jobLocation.address.addressCountry, ld.url], ["JobPosting", "2026-12-10", "2026-12-31T23:59:59+07:00", "SAVIS Group", "VN", "https://savis-group.com/careers/t"]);
 }
