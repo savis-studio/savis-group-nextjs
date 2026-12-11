@@ -90,6 +90,12 @@
 .biz-p a { font: 600 12px var(--body); padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
 .biz-p a:hover { border-color: var(--brand); color: var(--brand); }
 .biz-card .go { font-weight: 600; color: var(--brand); }
+/* The site's .sv-go pushes itself to the card bottom; here the product chips (.biz-p) do, and the link follows them. */
+.biz-card .sv-go { margin-top: 0; }
+/* Mission, signature and values have no heading: they close "Our story", so they sit one section gap (88px) under it, not two. */
+#ab-story + .sv-section { padding-top: 0; }
+/* The film caption is styled for a dark band; the About film sits on the light surface band. */
+#ab-film .sv-film figcaption { color: var(--muted); }
 .biz-h { margin: 40px 0px 14px; font-size: 24px; }
 .biz-dir { list-style: none; margin: 0px; padding: 0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; counter-reset: d 0; }
 .biz-dir li { counter-increment: d 1; border-left: 4px solid var(--brand); padding: 6px 14px; display: flex; flex-direction: column; gap: 4px; }
