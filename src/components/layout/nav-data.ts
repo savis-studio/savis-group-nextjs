@@ -185,7 +185,7 @@ export const footerCompany: Link[] = [
   { label: "Culture", href: "#culture" },
   { label: "Careers", href: "#careers" },
   { label: "Partners", href: "#partners" },
-  { label: "Partner Portal", href: "#partner-portal" },
+  { label: "Partner Portal", href: "/partners#partner-portal" },
   { label: "Contact", href: "#contact" },
   { label: "Tech bulletins", href: "#tech-bulletins" },
 ];

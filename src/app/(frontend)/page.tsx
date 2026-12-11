@@ -20,10 +20,16 @@ import {
 
 const PILLAR_ICON: Record<string, string> = { identity: "face", cyber: "shield", gov: "gov", finance: "root", ai: "chip" };
 
+const HOME_META = buildMetadata({ title: SITE_TAGLINE, description: SITE_DESCRIPTION, path: "/" });
+// The clipped tagline would end in an ellipsis; share cards use a short title that fits 60 characters.
+const SHARE_TITLE = `Trusted Digital Infrastructure | ${SITE_NAME}`;
+
 export const metadata: Metadata = {
-  ...buildMetadata({ title: SITE_TAGLINE, description: SITE_DESCRIPTION, path: "/" }),
+  ...HOME_META,
   // The home title stands alone; the layout template would repeat the site name.
   title: { absolute: `${SITE_NAME} - Digital Trust, Identity & Secure Platforms` },
+  openGraph: { ...HOME_META.openGraph, title: SHARE_TITLE },
+  twitter: { ...HOME_META.twitter, title: SHARE_TITLE },
 };
 
 const STATS = [

@@ -79,7 +79,13 @@ export const organizationLd = (): Json => ({
   name: SITE_NAME,
   url: SITE_ORIGIN,
   slogan: SITE_TAGLINE,
+  foundingDate: "2004-11-04",
   logo: absoluteUrl("/brand/savis-mark.png"),
+  sameAs: [
+    "https://www.linkedin.com/company/savis-technology-group/",
+    "https://www.facebook.com/savisgroup1",
+    "https://www.pkic.org/members/savis/",
+  ],
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: SALES_EMAIL }],
 });
 
