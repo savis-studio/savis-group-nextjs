@@ -42,7 +42,7 @@ export default function InvestorsPage() {
       }
       cta={false}
     >
-      <div dangerouslySetInnerHTML={{ __html: withPaths(DATA.sections.join("\n")) }} />
+      <div className="mk-html" dangerouslySetInnerHTML={{ __html: withPaths(DATA.sections.join("\n")) }} />
     </PageShell>
   );
 }

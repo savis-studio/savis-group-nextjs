@@ -1,7 +1,9 @@
 /* Header and footer content, taken from the final savis.vn V3 mockup.
    Every href is a "#" placeholder until the real routes exist. */
+import type { FilmId } from "@/data/films";
+
 export interface Link { label: string; href: string }
-export interface FeatureCard { photo?: string; /** Shows a play button on the picture. */ video?: boolean; tag: string; title: string; /** Empty for a card that shows no call to action. */ cta: string; href: string; art?: { cls: string; icon: string; lbl?: string } }
+export interface FeatureCard { photo?: string; /** Shows a play button on the picture. */ video?: boolean; /** Opens this film in the video window instead of following `href`. */ film?: FilmId; tag: string; title: string; /** Empty for a card that shows no call to action. */ cta: string; href: string; art?: { cls: string; icon: string; lbl?: string } }
 
 export const utilityLinks: Link[] = [
   { label: "Who are you?", href: "#who" },
@@ -60,7 +62,7 @@ export const servicesMenu = {
   all: { label: "Explore all services →", href: "#services" },
   talk: { label: "Talk to an expert →", href: "#contact" },
   cards: [
-    { tag: "Video", title: "Assess, design, deploy and operate.", cta: "Watch the film →", href: "#services-watch", photo: "/images/company/film-services.jpg", video: true },
+    { tag: "Video", title: "Assess, design, deploy and operate.", cta: "Watch the film →", href: "/resources/videos", film: "services", photo: "/images/company/film-services.jpg", video: true },
     { tag: "Professional Services", title: "Advisory, integration, engineering, cloud, managed and trust services.", cta: "See professional services →", href: "#services-pro", art: { cls: "ai", icon: "compass", lbl: "~mx-pro" } },
     { tag: "Customer Support", title: "One support team for every SAVIS product, from first ticket to root cause.", cta: "See customer support →", href: "#services-support", art: { cls: "finance", icon: "headset", lbl: "~mx-support" } },
   ] as FeatureCard[],

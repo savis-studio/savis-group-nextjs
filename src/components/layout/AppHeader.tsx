@@ -51,19 +51,25 @@ const drawerSections: Array<{ id: MenuId; label: string; links: Link[]; groups?:
   { id: "company", label: "Company", links: companyMenu.links, groups: companyDrawer, more: { label: "Company overview →", href: companyMenu.all.href } },
 ];
 
-function Cards({ cards, art, onNavigate }: { cards: FeatureCard[]; art: Record<string, string>; onNavigate: () => void }) {
+function Cards({ cards, art, onNavigate, onFilm }: { cards: FeatureCard[]; art: Record<string, string>; onNavigate: () => void; onFilm?: (film: FilmId) => void }) {
   return (
     <div className="sv-mx__cards">
-      {cards.map((c) => (
-        <SmartLink key={c.title} href={c.href} className="sv-mx__card" onClick={onNavigate}>
+      {cards.map((c) => {
+        const body = (
+          <>
           <span className={`sv-mx__thumb${c.art ? ` uc-th-${c.art.cls}` : ""}`} aria-hidden="true">{c.photo ? <img src={c.photo} alt="" loading="lazy" className="sv-mx__photo" /> : art[c.title] && <span dangerouslySetInnerHTML={{ __html: art[c.title] }} />}{c.video && <span className="sv-mx__play" />}</span>
           <span className="sv-mx__body">
             <em>{c.tag}</em>
             <b>{c.title}</b>
             {c.cta && <i>{c.cta}</i>}
           </span>
-        </SmartLink>
-      ))}
+          </>
+        );
+        const film = c.film;
+        return film && onFilm
+          ? <button key={c.title} type="button" className="sv-mx__card" aria-haspopup="dialog" onClick={() => onFilm(film)}>{body}</button>
+          : <SmartLink key={c.title} href={c.href} className="sv-mx__card" onClick={onNavigate}>{body}</SmartLink>;
+      })}
     </div>
   );
 }
@@ -237,7 +243,7 @@ export function AppHeader({ pillars, sectors, cardArt, latest, serviceGroups, re
                 <ServicesMenu
                   groups={serviceGroups}
                   onNavigate={close}
-                  featured={<><div className="sv-mx__head"><span className="sv-mx__k">Featured</span><SmartLink href={servicesMenu.all.href} onClick={close}>{servicesMenu.all.label}</SmartLink></div><Cards cards={servicesMenu.cards} art={cardArt} onNavigate={close} /></>}
+                  featured={<><div className="sv-mx__head"><span className="sv-mx__k">Featured</span><SmartLink href={servicesMenu.all.href} onClick={close}>{servicesMenu.all.label}</SmartLink></div><Cards cards={servicesMenu.cards} art={cardArt} onNavigate={close} onFilm={play} /></>}
                 />
               )}
 

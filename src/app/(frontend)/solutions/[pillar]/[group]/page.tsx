@@ -9,6 +9,7 @@ import { InfoCard, JumpBar, LinkPills, Roadmap } from "@/components/solutions/Bl
 import { Button, Card, ProductCard, Section, SectionHead } from "@/components/ui";
 import { filmOfProduct } from "@/lib/films-server";
 import { PILLAR_SCENES } from "@/data/pillar-scenes";
+import { groupScene } from "@/data/page-heroes";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Thumb } from "@/components/ui/Thumb";
 import { GROUP_PILLAR, groupPath } from "@/data/group-paths";
@@ -73,7 +74,7 @@ export default async function GroupPage({ params }: Props) {
       path={groupPath(g.slug)}
       eyebrow={`${p.n} · ${p.name}`}
       title={name}
-      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PILLAR_SCENES[p.id] ?? "" }} />}
+      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: groupScene(g.slug) ?? PILLAR_SCENES[p.id] ?? "" }} />}
       lead={t?.intro ?? p.pitch}
       trail={[{ label: "Solutions & Products", href: "/solutions" }, { label: p.name, href: `/solutions/${p.id}` }]}
       actions={

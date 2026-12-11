@@ -242,3 +242,9 @@ select.sv-field__control{appearance:none;padding-right:40px;background-image:lin
 
 .sv-sec-head--28 h2{font-size:28px}
 .sv-sec-head--30 h2{font-size:30px}
+/* Pages that render mockup HTML (About, Careers, Investors): the mockup styles every h1-h3 as display type and keeps the
+   browser's heading sizes, which Tailwind's preflight resets. Zero specificity, so each section's own rules still win. */
+:where(.mk-html h1, .mk-html h2, .mk-html h3) { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+:where(.mk-html h2) { font-size: 1.5em; }
+:where(.mk-html h3) { font-size: 1.17em; }
+:where(.mk-html h4) { font-weight: 700; }

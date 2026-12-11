@@ -34,5 +34,5 @@ export function CareersBody({ html }: { html: string }) {
     q.addEventListener("input", run);
     return () => { dep.removeEventListener("change", run); q.removeEventListener("input", run); };
   }, [html]);
-  return <div ref={root} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div ref={root} className="mk-html" dangerouslySetInnerHTML={{ __html: html }} />;
 }
