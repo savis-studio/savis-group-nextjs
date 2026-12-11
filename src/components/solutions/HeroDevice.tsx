@@ -6,8 +6,9 @@ const HERO = graphics.heroDev as unknown as Record<string, [string[], string]>;
 /** Renders of the hardware, shown in the hero of the products that have them. */
 export const heroDeviceOf = (slug: string) => HERO[slug];
 
-export function HeroDevice({ slug }: { slug: string }) {
-  const h = HERO[slug];
+/** Hardware renders with a caption. `slug` picks a product's renders; `device` gives them directly ([keys, caption]). */
+export function HeroDevice({ slug, device }: { slug?: string; device?: [string[], string] }) {
+  const h = device ?? (slug ? HERO[slug] : undefined);
   if (!h) return null;
   const [keys, label] = h;
   return (

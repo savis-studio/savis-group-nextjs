@@ -78,7 +78,7 @@ export function AboutBody({ film }: { film: ReactNode }) {
     return () => cleanup.forEach((c) => c());
   }, []);
   return (
-    <div ref={root} style={{ display: "contents" }}>
+    <div ref={root} className="mk-html" style={{ display: "contents" }}>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: DATA.nav }} />
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={html(DATA.before)} />
       {film}

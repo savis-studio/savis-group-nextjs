@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/film.css";
 import "@/styles/services.css";
-import { FilmSection } from "@/components/home/FilmSection";
 import { DeferredNetwork } from "@/components/home/Deferred";
 import { PageShell } from "@/components/page/PageShell";
 import { Offerings } from "@/components/services/Offerings";
@@ -82,16 +81,6 @@ export default function ServicesPage() {
         ]}
         actions={<Button href="/contact">Talk to an expert</Button>}
       />
-
-      <Section id="watch">
-        <div className="sv-watch">
-          <div>
-            <SectionHead eyebrow="Watch" title="Assess, design, deploy and operate" />
-            <p className="sv-watch__lead">How one accountable team takes you from readiness to 24/7 operations.</p>
-          </div>
-          <FilmSection src="/video/film-services.mp4" poster="/images/company/film-services.jpg" caption="SAVIS Services: Assess, design, deploy and operate" />
-        </div>
-      </Section>
 
       <Section id="stages">
         <SectionHead eyebrow="How we work with you" title="Four stages, from first assessment to daily operation" />

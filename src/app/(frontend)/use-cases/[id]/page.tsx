@@ -4,6 +4,8 @@ import { ArchGraph } from "@/components/datasheet/ArchGraph";
 import { UxDemo } from "@/components/solutions/UxDemo";
 import { ZoneGraph } from "@/components/solutions/ZoneGraph";
 import { PILLAR_SCENES } from "@/data/pillar-scenes";
+import { useCaseDevice, useCaseScene } from "@/data/page-heroes";
+import { HeroDevice } from "@/components/solutions/HeroDevice";
 import { logicalToArch } from "@/lib/uc-arch";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -52,13 +54,16 @@ export default async function UseCasePage({ params }: Props) {
   const logical = logicalToArch(u);
   const films = watchFilms(u.products.filter((s): s is string => typeof s === "string"));
   const related = getUseCases().filter((x) => x.pillar === u.pillar && x.id !== u.id).slice(0, 3);
+  const device = useCaseDevice(u.id);
 
   return (
     <PageShell
       path={`/use-cases/${u.id}`}
       eyebrow={pillar ? `Use case · Pillar ${pillar.n}` : "Use case"}
       title={u.name}
-      aside={<div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PILLAR_SCENES[u.pillar] ?? "" }} />}
+      aside={device
+        ? <HeroDevice device={device} />
+        : <div className="sv-scene-hero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: useCaseScene(u.id) ?? PILLAR_SCENES[u.pillar] ?? "" }} />}
       lead={u.tagline}
       trail={[
         { label: "Solutions & Products", href: "/solutions" },
