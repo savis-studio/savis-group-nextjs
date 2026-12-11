@@ -34,7 +34,7 @@ export default function AboutPage() {
     >
       <AboutBody
         film={
-          <section className="sv-section sv-home__film" id="ab-film">
+          <section className="sv-section sv-section--surface" id="ab-film">
             <div className="sv-wrap">
               <SectionHead eyebrow="Our story in motion" title="From Hanoi 2004 to Vision 2030" />
               <FilmSection src={FILMS.brand.src} poster={FILMS.brand.poster} caption={FILMS.brand.label} />

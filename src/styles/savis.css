@@ -248,3 +248,10 @@ select.sv-field__control{appearance:none;padding-right:40px;background-image:lin
 :where(.mk-html h2) { font-size: 1.5em; }
 :where(.mk-html h3) { font-size: 1.17em; }
 :where(.mk-html h4) { font-weight: 700; }
+/* The mockup also keeps the browser's default spacing (section padding from its own `section` rule, paragraph and list
+   margins, list indent) that preflight sets to zero. */
+:where(.mk-html section) { padding-block: 88px; }
+:where(.mk-html p) { margin-block: 1em; }
+:where(.mk-html ul, .mk-html ol) { margin-block: 1em; padding-inline-start: 40px; list-style: disc; }
+:where(.mk-html ol) { list-style: decimal; }
+:where(.mk-html h4) { margin-block: 1.33em; }
